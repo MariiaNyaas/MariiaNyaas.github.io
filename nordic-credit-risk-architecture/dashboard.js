@@ -8,7 +8,7 @@ const capital = 'FB.BNK.CAPA.ZS';
 const modules = [
   ['Executive Risk Cockpit', 'Compare selected-year levels and annual changes across the primary and comparison markets.', [npl, unemployment, growth, credit]],
   ['Nordic Risk Landscape', 'Compare annual banking and macroeconomic indicators across markets. Breaks in lines identify missing observations.'],
-  ['Risk Appetite Calibration Lab', 'Explore historical benchmarks for setting monitoring thresholds. The breach count uses your illustrative threshold across available observations since the selected start year.', [npl, unemployment, credit]],
+  ['Risk Appetite Calibration Lab', 'Compare illustrative thresholds on years with observations for both selected markets. Historical exceedances describe the sample and do not establish a risk appetite limit.', [npl, unemployment, credit]],
   ['Early Warning Intelligence', 'Review labour, consumption, inflation and output signals alongside reported NPLs. Annual revised observations support retrospective monitoring.', [unemployment, 'NE.CON.PRVT.KD.ZG', 'FP.CPI.TOTL.ZG', growth, npl]],
   ['Credit Origination & Underwriting', 'Review lending-rate and household-demand context. Assessing approval rates, affordability, vintages and score cutoffs requires origination records.', [rates, 'NE.CON.PRVT.KD.ZG', unemployment]],
   ['Rating & IRB Diagnostics', 'Track reported system-wide NPL and capital ratios for context. PD calibration and rank-order validation require obligor predictions and realised outcomes.', [npl, capital]],
@@ -31,7 +31,7 @@ function initialise(data) {
   let active = 0;
   let indicator;
   let selectedYear = years.at(-1);
-  let threshold = 3;
+  const thresholds = new Map();
   const scenario = [100, 2, 40, 1, 10, 0];
   const controls = ['market', 'peer', 'start', 'end'];
   for (const id of controls) {
@@ -62,6 +62,7 @@ function initialise(data) {
       `<tr><th scope="row">${label}</th>${cells.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     const source = key => `<a href="${series[key].source}">${series[key].label}</a>`;
     const header = markets.map(code => data.countries[code]);
+    const commonYears = key => period.filter(year => markets.every(code => value(key, code, year) !== null));
     $('panel').onclick = null;
     if (active === 11) {
       $('panel').innerHTML = table(['Series', 'Catalogue date', ...header], metrics.map(key =>
@@ -107,15 +108,20 @@ function initialise(data) {
       <details id="history"><summary>Historical observations</summary>${table(['Year', ...header], period.map(year =>
         [year, ...markets.map(code => fmt(value(indicator, code, year)))]))}</details>`;
     if (active === 3) {
-      const rows = metrics.filter(key => key !== npl).flatMap(key => [0, 1, 2].map(lag => [
-        `${series[key].label} · ${lag}y lead`,
-        ...markets.map(code => {
-          const pairs = period.filter(year => period.includes(year + lag)).map(year => [
-            delta(value(key, code, year), value(key, code, year - 1)),
-            delta(value(npl, code, year + lag), value(npl, code, year + lag - 1))
-          ]).filter(pair => pair.every(item => item !== null));
+      const lags = [0, 1, 2];
+      const annualChange = (key, code, year) => delta(value(key, code, year), value(key, code, year - 1));
+      const rows = metrics.filter(key => key !== npl).flatMap(key => {
+        const comparable = period.slice(1, -2).filter(year => markets.every(code =>
+          annualChange(key, code, year) !== null &&
+          lags.every(lag => annualChange(npl, code, year + lag) !== null)));
+        return lags.map(lag => [
+          `${series[key].label} · ${lag}y lead`,
+          ...markets.map(code => {
+            const pairs = comparable.map(year => [
+              annualChange(key, code, year), annualChange(npl, code, year + lag)
+            ]);
           const count = pairs.length;
-          if (count < 5) return `— (n=${count})`;
+          if (count < 8) return `— (n=${count})`;
           const mean = column => pairs.reduce((sum, pair) => sum + pair[column], 0) / count;
           const a = mean(0);
           const b = mean(1);
@@ -125,19 +131,27 @@ function initialise(data) {
           const covariance = centred.reduce((sum, [left, right]) => sum + left * right, 0);
           return `${fmt(denominator > 0 ? covariance / denominator : null)} (n=${count})`;
         })
-      ]));
+        ]);
+      });
       $('panel').insertAdjacentHTML('beforeend', `<h3>Lead–lag diagnostics</h3>
-        <p>Pearson correlation of annual percentage-point changes with contemporaneous or later changes in NPL. Five paired observations are required. Revised data, small samples and overlapping tests limit inference.</p>
+        <p>Pearson correlation of annual percentage-point changes with contemporaneous or later changes in NPL. Each signal uses identical starting years across lags and selected markets. Correlations appear from eight paired observations and remain exploratory. Revised data and multiple comparisons limit inference. No real-time or out-of-sample validation is performed.</p>
         ${table(['Signal and lead', ...header], rows)}`);
     }
     if (active === 2) {
-      $('panel').insertAdjacentHTML('beforeend', `<label>Illustrative threshold (%)<input id="threshold" type="number" step="0.1" value="${threshold}"></label><output id="breaches"></output>`);
+      const yearsWithData = commonYears(indicator);
+      const threshold = thresholds.get(indicator) ?? '';
+      $('panel').insertAdjacentHTML('beforeend', `<label>Illustrative threshold (%)<input id="threshold" type="number" step="any" value="${threshold}"></label><p>Common coverage: ${yearsWithData.length} of ${period.length} selected years.</p><output id="breaches"></output>`);
       const update = () => {
-        threshold = $('threshold').valueAsNumber;
-        $('breaches').textContent = Number.isFinite(threshold) ? markets.map(code => {
-          const observed = period.map(year => value(indicator, code, year)).filter(v => v !== null);
-          return `${data.countries[code]}: ${observed.filter(v => v > threshold).length} of ${observed.length} observed years above threshold`;
-        }).join(' · ') : 'Enter a threshold.';
+        const cutoff = $('threshold').valueAsNumber;
+        thresholds.set(indicator, Number.isFinite(cutoff) ? cutoff : '');
+        if (!yearsWithData.length) {
+          $('breaches').textContent = 'No common observations in the selected period.';
+          return;
+        }
+        $('breaches').textContent = Number.isFinite(cutoff) ? markets.map(code => {
+          const count = yearsWithData.filter(year => value(indicator, code, year) > cutoff).length;
+          return `${data.countries[code]}: ${count}/${yearsWithData.length} years (${fmt(100 * count / yearsWithData.length)}%) above threshold`;
+        }).join(' · ') : 'Enter a threshold for this indicator.';
       };
       $('threshold').oninput = update;
       update();
@@ -145,7 +159,7 @@ function initialise(data) {
     if (active === 9) {
       const labels = ['EAD (local currency, millions)', 'Baseline PD (%)', 'Baseline LGD (%)', 'PD shock (pp)', 'LGD shock (pp)', 'EAD shock (%)'];
       $('panel').insertAdjacentHTML('beforeend', `<h3>Illustrative loss sensitivity</h3><form id="scenario">${labels.map((label, i) =>
-        `<label>${label}<input required type="number" step="any" min="${i < 3 ? 0 : -100}" ${i ? 'max="100"' : ''} value="${scenario[i]}"></label>`).join('')}</form><output id="loss"></output><p>The decomposition applies PD, then LGD, then EAD. Interactions are allocated to the factor applied later.</p>`);
+        `<label>${label}<input required type="number" step="any" min="${i < 3 ? 0 : -100}" ${i ? 'max="100"' : ''} value="${scenario[i]}"></label>`).join('')}</form><output id="loss"></output><p>Uses a single 12-month PD and one performing exposure bucket. The decomposition applies PD, then LGD, then EAD. Interactions are allocated to the factor applied later. Outputs are sensitivity estimates, with no provisions, risk-weighted assets or capital-ratio projection.</p>`);
       const update = () => {
         $('scenario').querySelectorAll('input').forEach((input, i) => { scenario[i] = input.valueAsNumber; });
         const [ead, pd, lgd, pdShock, lgdShock, eadShock] = scenario;
