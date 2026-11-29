@@ -1,66 +1,199 @@
-const fmt = (value) => value === null ? '—' : value.toFixed(2);
+const $ = id => document.getElementById(id);
 const npl = 'FB.AST.NPER.ZS';
-const labour = 'SL.UEM.TOTL.ZS';
-const colors = ['#ceb382', '#82d4dd', '#f4f1eb', '#e4a6be'];
-const statusLine = document.querySelector('#status');
+const unemployment = 'SL.UEM.TOTL.ZS';
+const growth = 'NY.GDP.MKTP.KD.ZG';
+const credit = 'FS.AST.PRVT.GD.ZS';
+const rates = 'FR.INR.LEND';
+const capital = 'FB.BNK.CAPA.ZS';
+const modules = [
+  ['Executive Risk Cockpit', 'Compare selected-year levels and annual changes across the primary and comparison markets.', [npl, unemployment, growth, credit]],
+  ['Nordic Risk Landscape', 'Compare annual banking and macroeconomic indicators across markets. Breaks in lines identify missing observations.'],
+  ['Risk Appetite Calibration Lab', 'Explore historical benchmarks for setting monitoring thresholds. The breach count uses your illustrative threshold across available observations since the selected start year.', [npl, unemployment, credit]],
+  ['Early Warning Intelligence', 'Review labour, consumption, inflation and output signals alongside reported NPLs. Annual revised observations support retrospective monitoring.', [unemployment, 'NE.CON.PRVT.KD.ZG', 'FP.CPI.TOTL.ZG', growth, npl]],
+  ['Credit Origination & Underwriting', 'Review lending-rate and household-demand context. Assessing approval rates, affordability, vintages and score cutoffs requires origination records.', [rates, 'NE.CON.PRVT.KD.ZG', unemployment]],
+  ['Rating & IRB Diagnostics', 'Track reported system-wide NPL and capital ratios for context. PD calibration and rank-order validation require obligor predictions and realised outcomes.', [npl, capital]],
+  ['Credit Migration Intelligence', 'Track annual changes in the system-wide stock of nonperforming loans relative to gross loans. Transition matrices require matched borrower ratings at consecutive dates.', [npl]],
+  ['High-Risk Exposures & Default', 'Review reported NPL stocks against conditions in the labour market. Cures, write-offs and inflows require separate stock-flow data.', [npl, unemployment]],
+  ['Corporate & Sector Credit Risk', 'Compare manufacturing and export intensity alongside aggregate bank credit. Sector credit concentrations require exposure by industry.', ['NV.IND.MANF.ZS', 'NE.EXP.GNFS.ZS', credit]],
+  ['Stress Testing & Capital Resilience', 'Apply independent PD, LGD and EAD shocks to an illustrative portfolio. The calculator uses expected loss = EAD × PD × LGD. Historical capital-to-assets ratios are shown for context.', [capital, npl, growth]],
+  ['ESG Credit Risk Transmission', 'Explore historical fossil-fuel energy dependence as context for transition risk. Quantifying credit losses requires borrower exposure and sensitivity data.', ['EG.USE.COMM.FO.ZS', 'NV.IND.MANF.ZS']],
+  ['Regulatory & 2LoD Governance', 'Inspect series coverage, missing observations and source catalogue dates for the selected markets and period.']
+];
+const fmt = value => value == null ? '—' : value.toFixed(2);
+const delta = (a, b) => a == null || b == null ? null : a - b;
 
-function render(data) {
+function initialise(data) {
+  const series = data.series;
+  const keys = Object.keys(series);
   const countries = Object.entries(data.countries);
-  const select = document.querySelector('#indicator');
-  for (const [code, series] of Object.entries(data.series)) {
-    select.add(new Option(series.label, code));
-    document.querySelector('#sources').insertAdjacentHTML('beforeend',
-      `<li><a href="${series.source}">${series.label} (${code})</a> · Source catalogue updated ${series.source_updated}</li>`);
+  const years = series[npl].countries.DNK.map(([year]) => year);
+  const value = (key, market, year) => series[key].countries[market][year - years[0]]?.[1] ?? null;
+  let active = 0;
+  let indicator;
+  let selectedYear = years.at(-1);
+  let threshold = 3;
+  const scenario = [100, 2, 40, 1, 10, 0];
+  const controls = ['market', 'peer', 'start', 'end'];
+  for (const id of controls) {
+    const choices = ['market', 'peer'].includes(id) ? countries : years.map(year => [year, year]);
+    for (const [code, name] of choices) $(id).add(new Option(name, code));
   }
-  for (const [code, country] of countries) {
-    const metrics = [npl, labour].flatMap(key => {
-      const [, prior] = data.series[key].countries[code].at(-2);
-      const [, current] = data.series[key].countries[code].at(-1);
-      return [current, prior === null || current === null ? null : current - prior];
-    });
-    document.querySelector('#snapshot tbody').insertAdjacentHTML('beforeend',
-      `<tr><th scope="row">${country}</th>${metrics.map(value => `<td>${fmt(value)}</td>`).join('')}</tr>`);
-  }
+  $('market').value = 'FIN';
+  $('peer').value = 'SWE';
+  $('end').value = years.at(-1);
+  $('modules').innerHTML = modules.map(([name], index) =>
+    `<button type="button" data-module="${index}">${name}</button>`).join('');
+
   function draw() {
-    const series = data.series[select.value];
-    const years = series.countries.DNK.map(([year]) => year);
-    const values = Object.values(series.countries).flat().map(([, value]) => value).filter(value => value !== null);
-    const min = Math.min(0, ...values);
-    const max = Math.max(1, ...values);
-    const x = year => 65 + 650 * (year - years[0]) / (years.at(-1) - years[0]);
-    const y = value => 230 - 200 * (value - min) / (max - min);
-    const ticks = Array.from({length: 5}, (_, i) => min + i * (max - min) / 4);
-    const grid = ticks.map(value => `<path d="M65 ${y(value)} H715" stroke="#536175"/><text x="58" y="${y(value) + 4}" text-anchor="end">${value.toFixed(1)}</text>`).join('');
-    const lines = countries.map(([code], i) => {
-      let penDown = false;
-      const path = series.countries[code].map(([year, value]) => {
-        if (value === null) {
-          penDown = false;
-          return '';
-        }
-        const command = penDown ? 'L' : 'M';
-        penDown = true;
-        return `${command}${x(year)} ${y(value)}`;
-      }).join(' ');
-      return `<path d="${path}" fill="none" stroke="${colors[i]}" stroke-width="3"/>`;
+    const [market, peer, first, last] = controls.map(id => $(id).value);
+    const period = years.filter(year => year >= Number(first) && year <= Number(last));
+    const markets = [...new Set([market, peer])];
+    const [name, scope, subset] = modules[active];
+    const metrics = (subset ?? keys).filter(key => key in series);
+    indicator = metrics.includes(indicator) ? indicator : metrics[0];
+    selectedYear = period.includes(selectedYear) ? selectedYear : period.at(-1);
+    $('title').textContent = name;
+    $('scope').textContent = scope;
+    for (const button of $('modules').children) {
+      button.setAttribute('aria-current', Number(button.dataset.module) === active ? 'page' : 'false');
+    }
+    const table = (head, rows) => `<div class="scroll"><table><thead><tr>${head.map(item =>
+      `<th scope="col">${item}</th>`).join('')}</tr></thead><tbody>${rows.map(([label, ...cells]) =>
+      `<tr><th scope="row">${label}</th>${cells.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+    const source = key => `<a href="${series[key].source}">${series[key].label}</a>`;
+    const header = markets.map(code => data.countries[code]);
+    $('panel').onclick = null;
+    if (active === 11) {
+      $('panel').innerHTML = table(['Series', 'Catalogue date', ...header], metrics.map(key =>
+        [source(key), series[key].source_updated, ...markets.map(code =>
+          `${period.filter(year => value(key, code, year) !== null).length}/${period.length}`)]));
+      $('status').textContent = '';
+      return;
+    }
+    const points = markets.flatMap(code => period.map(year => value(indicator, code, year))).filter(v => v !== null);
+    const lo = Math.min(0, ...points);
+    const hi = Math.max(1, ...points);
+    const x = i => 60 + 650 * i / Math.max(1, period.length - 1);
+    const y = v => 210 - 175 * (v - lo) / (hi - lo);
+    const colors = ['#e1c591', '#82d4dd'];
+    const grid = Array.from({length: 5}, (_, i) => lo + i * (hi - lo) / 4).map(v =>
+      `<path d="M60 ${y(v)} H710" stroke="#536175"/><text x="52" y="${y(v) + 4}" text-anchor="end">${v.toFixed(1)}</text>`).join('');
+    const traces = markets.map((code, index) => {
+      let previous = null;
+      const color = colors[index];
+      return period.map((year, i) => {
+        const observation = value(indicator, code, year);
+        const line = previous !== null && observation !== null
+          ? `<path d="M${x(i - 1)} ${y(previous)} L${x(i)} ${y(observation)}" stroke="${color}" stroke-width="2"/>` : '';
+        previous = observation;
+        return observation === null ? '' : line + `<circle cx="${x(i)}" cy="${y(observation)}"
+          r="${year === selectedYear ? 7 : 4}" fill="${color}" data-year="${year}"><title>${data.countries[code]} · ${year} · ${fmt(observation)}%</title></circle>`;
+      }).join('');
     }).join('');
-    const labels = [2008, 2012, 2016, 2020, 2025].map(year =>
-      `<text x="${x(year)}" y="256" text-anchor="middle">${year}</text>`).join('');
-    document.querySelector('#chart').innerHTML =
-      `<svg viewBox="0 0 750 275" role="img" aria-label="${series.label}, annual country series. Exact values are in the chart data table." fill="#f4f1eb" font-size="16">${grid}${lines}${labels}</svg>`;
-    document.querySelector('#legend').innerHTML = countries.map(([, country], i) =>
-      `<span style="color:${colors[i]}">● ${country}</span>`).join(' · ');
-    document.querySelector('#history').innerHTML = `<caption>${series.label}</caption><thead><tr><th scope="col">Year</th>${countries.map(([, country]) => `<th scope="col">${country}</th>`).join('')}</tr></thead><tbody>${years.map((year, i) =>
-      `<tr><th scope="row">${year}</th>${countries.map(([code]) => `<td>${fmt(series.countries[code][i][1])}</td>`).join('')}</tr>`).join('')}</tbody>`;
-    statusLine.textContent = series.label;
+    const snapshot = table(['Indicator', ...header.flatMap(country => [`${country} (%)`, 'Annual Δ (pp)'])],
+      metrics.map(key => [source(key), ...markets.flatMap(code => {
+        const current = value(key, code, selectedYear);
+        return [fmt(current), fmt(delta(current, value(key, code, selectedYear - 1)))];
+      })]));
+    $('panel').innerHTML = `<form><label>Chart indicator<select id="indicator">${metrics.map(key =>
+      `<option value="${key}" ${key === indicator ? 'selected' : ''}>${series[key].label}</option>`).join('')}</select></label>
+      <label>Inspect year<select id="year">${period.map(year =>
+      `<option ${year === selectedYear ? 'selected' : ''}>${year}</option>`).join('')}</select></label></form>
+      <p>${header.map((country, i) => `<span style="color:${colors[i]}">● ${country}</span>`).join(' · ')}</p>
+      ${points.length ? `<svg viewBox="0 0 750 250" fill="currentColor" font-size="14" aria-label="Historical series in percent">${grid}${traces}
+      ${period.map((year, i) => i % Math.ceil(period.length / 6) === 0 || i === period.length - 1
+        ? `<text x="${x(i)}" y="236" text-anchor="middle">${year}</text>` : '').join('')}</svg>` : '<p>No observations for this selection.</p>'}
+      <h3>${selectedYear} market comparison</h3>${snapshot}
+      <details id="history"><summary>Historical observations</summary>${table(['Year', ...header], period.map(year =>
+        [year, ...markets.map(code => fmt(value(indicator, code, year)))]))}</details>`;
+    if (active === 3) {
+      const rows = metrics.filter(key => key !== npl).flatMap(key => [0, 1, 2].map(lag => [
+        `${series[key].label} · ${lag}y lead`,
+        ...markets.map(code => {
+          const pairs = period.filter(year => period.includes(year + lag)).map(year => [
+            delta(value(key, code, year), value(key, code, year - 1)),
+            delta(value(npl, code, year + lag), value(npl, code, year + lag - 1))
+          ]).filter(pair => pair.every(item => item !== null));
+          const count = pairs.length;
+          if (count < 5) return `— (n=${count})`;
+          const mean = column => pairs.reduce((sum, pair) => sum + pair[column], 0) / count;
+          const a = mean(0);
+          const b = mean(1);
+          const centred = pairs.map(([left, right]) => [left - a, right - b]);
+          const ss = column => centred.reduce((sum, row) => sum + row[column] ** 2, 0);
+          const denominator = Math.sqrt(ss(0) * ss(1));
+          const covariance = centred.reduce((sum, [left, right]) => sum + left * right, 0);
+          return `${fmt(denominator > 0 ? covariance / denominator : null)} (n=${count})`;
+        })
+      ]));
+      $('panel').insertAdjacentHTML('beforeend', `<h3>Lead–lag diagnostics</h3>
+        <p>Pearson correlation of annual percentage-point changes with contemporaneous or later changes in NPL. Five paired observations are required. Revised data, small samples and overlapping tests limit inference.</p>
+        ${table(['Signal and lead', ...header], rows)}`);
+    }
+    if (active === 2) {
+      $('panel').insertAdjacentHTML('beforeend', `<label>Illustrative threshold (%)<input id="threshold" type="number" step="0.1" value="${threshold}"></label><output id="breaches"></output>`);
+      const update = () => {
+        threshold = $('threshold').valueAsNumber;
+        $('breaches').textContent = Number.isFinite(threshold) ? markets.map(code => {
+          const observed = period.map(year => value(indicator, code, year)).filter(v => v !== null);
+          return `${data.countries[code]}: ${observed.filter(v => v > threshold).length} of ${observed.length} observed years above threshold`;
+        }).join(' · ') : 'Enter a threshold.';
+      };
+      $('threshold').oninput = update;
+      update();
+    }
+    if (active === 9) {
+      const labels = ['EAD (local currency, millions)', 'Baseline PD (%)', 'Baseline LGD (%)', 'PD shock (pp)', 'LGD shock (pp)', 'EAD shock (%)'];
+      $('panel').insertAdjacentHTML('beforeend', `<h3>Illustrative loss sensitivity</h3><form id="scenario">${labels.map((label, i) =>
+        `<label>${label}<input required type="number" step="any" min="${i < 3 ? 0 : -100}" ${i ? 'max="100"' : ''} value="${scenario[i]}"></label>`).join('')}</form><output id="loss"></output><p>The decomposition applies PD, then LGD, then EAD. Interactions are allocated to the factor applied later.</p>`);
+      const update = () => {
+        $('scenario').querySelectorAll('input').forEach((input, i) => { scenario[i] = input.valueAsNumber; });
+        const [ead, pd, lgd, pdShock, lgdShock, eadShock] = scenario;
+        const stressedPD = pd + pdShock;
+        const stressedLGD = lgd + lgdShock;
+        const base = ead * pd * lgd / 10000;
+        const stressedEAD = ead * (1 + eadShock / 100);
+        const afterPD = ead * stressedPD * lgd / 10000;
+        const afterLGD = ead * stressedPD * stressedLGD / 10000;
+        const stress = stressedEAD * stressedPD * stressedLGD / 10000;
+        $('loss').textContent = $('scenario').checkValidity() && [stressedPD, stressedLGD].every(v => v >= 0 && v <= 100)
+          ? `Baseline ${fmt(base)}m · Stressed ${fmt(stress)}m · Change ${fmt(stress - base)}m. Sequential contributions: PD ${fmt(afterPD - base)}m, LGD ${fmt(afterLGD - afterPD)}m, EAD ${fmt(stress - afterLGD)}m.`
+          : 'Enter valid exposures and keep baseline and stressed probabilities and loss rates within 0–100%.';
+      };
+      $('scenario').oninput = update;
+      $('scenario').onsubmit = event => event.preventDefault();
+      update();
+    }
+    $('indicator').onchange = event => { indicator = event.target.value; draw(); $('indicator').focus(); };
+    const selectYear = year => { selectedYear = year; draw(); $('year').focus(); };
+    $('year').onchange = event => selectYear(Number(event.target.value));
+    $('panel').onclick = event => {
+      if (event.target.dataset.year) selectYear(Number(event.target.dataset.year));
+    };
+    $('status').textContent = `${period.length} annual periods · — indicates missing data · Changes use unrounded observations`;
   }
-  select.addEventListener('change', draw);
+
+  $('modules').onclick = event => {
+    if (!event.target.matches('[data-module]')) return;
+    active = Number(event.target.dataset.module);
+    indicator = undefined;
+    draw();
+  };
+  $('filters').onchange = event => {
+    if (+$('start').value > +$('end').value) {
+      const other = event.target.id === 'start' ? 'end' : 'start';
+      $(other).value = event.target.value;
+    }
+    if (event.target.id === 'end') selectedYear = Number($('end').value);
+    draw();
+  };
   draw();
 }
 
 fetch('observations.json').then(response => {
   if (!response.ok) throw new Error('Dataset unavailable');
   return response.json();
-}).then(render).catch(() => {
-  statusLine.textContent = 'The chart data could not be loaded. Download the CSV in Methods and Data.';
+}).then(initialise).catch(error => {
+  console.error(error);
+  $('status').textContent = 'The dataset could not be loaded. The full CSV is available below.';
 });
