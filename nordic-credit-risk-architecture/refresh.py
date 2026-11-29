@@ -3,9 +3,17 @@ import csv
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import json
-from urllib.request import urlopen
+from subprocess import check_output
 
 SERIES = {
+    "FP.CPI.TOTL.ZG": "Consumer price inflation (annual %)",
+    "NE.CON.PRVT.KD.ZG": "Household consumption growth (annual %)",
+    "FR.INR.LEND": "Lending interest rate (%)",
+    "NV.IND.MANF.ZS": "Manufacturing value added (% of GDP)",
+    "NE.EXP.GNFS.ZS": "Exports of goods and services (% of GDP)",
+    "FB.BNK.CAPA.ZS": "Bank capital to assets (%)",
+    "EG.USE.COMM.FO.ZS": "Fossil fuel energy consumption (% of total)",
+
     "FB.AST.NPER.ZS": "Bank nonperforming loans (% of gross loans)",
     "SL.UEM.TOTL.ZS": "Unemployment (% of labour force, modelled ILO estimate)",
     "NY.GDP.MKTP.KD.ZG": "Real GDP growth (annual %)",
@@ -17,8 +25,8 @@ ROOT = Path(__file__).resolve().parent
 
 def download(code):
     url = f"{BASE}{code}?date=2008:2025&format=json&per_page=100"
-    with urlopen(url, timeout=20) as response:
-        meta, observations = json.load(response)
+    meta, observations = json.loads(check_output(
+        ["curl", "-fsSL", "--retry", "2", "--max-time", "12", url]))
     assert meta["pages"] == 1
     values = {}
     for row in observations:
