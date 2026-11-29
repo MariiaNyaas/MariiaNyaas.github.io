@@ -9,5 +9,10 @@
 <form id="filters"><label>Market<select id="market"></select></label><label>Comparison<select id="peer"></select></label><label>From<select id="start"></select></label><label>To<select id="end"></select></label></form>
 <div class="workspace"><nav id="modules" aria-label="Research dashboards"></nav>
 <section aria-labelledby="title"><h2 id="title"></h2><p id="scope"></p><div id="panel"></div><p id="status" role="status"></p></section></div>
-<footer><a href="observations.csv" download>Download full CSV</a> · <a href="observations.json">Source register</a> · <a href="refresh.py">Reproduce data extract</a></footer>
+<details id="methods"><summary>Methodology and interpretation</summary>
+<p>The NPL ratio is a stock measure of gross nonperforming loans divided by gross loans. Loan growth, cures, disposals and write-offs can move it independently of new defaults. National banking-system reporting perimeters and classifications can differ.</p>
+<p>The dashboards use revised annual observations. Annual changes are differences between consecutive calendar years. Missing source values remain missing and may reduce the shared analysis sample.</p>
+<p>Origination, IRB, migration and sector views provide public context. Portfolio-level validation requires time-stamped applications, ratings, transitions and realised defaults or losses, aligned by exposure and observation window.</p>
+<p><a href="https://databank.worldbank.org/metadataglossary/world-development-indicators/series/FB.AST.NPER.ZS">World Bank NPL definition</a> · <a href="https://www.bis.org/basel_framework/chapter/CRE/35.htm">Basel Framework CRE35</a></p>
+</details><footer><a href="observations.csv" download>Download full CSV</a> · <a href="observations.json">Source register</a> · <a href="refresh.py">Reproduce data extract</a></footer>
 </main></body></html>
