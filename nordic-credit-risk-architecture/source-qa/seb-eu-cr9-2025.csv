@@ -1,0 +1,256 @@
+worksheet_row,approach,exposure_class,band_level,pd_band_percent,previous_year_obligors,defaulted_during_year,observed_default_rate_percent,exposure_weighted_pd_percent,average_pd_percent,historical_default_rate_percent
+10,A-IRB,Corporates - Other,band,0.00 to <0.15,1352,,,0.0878,0.1025,0.0632
+11,A-IRB,Corporates - Other,sub_band,0.00 to < 0.10,641,,,0.0642,0.0681,0.1276
+12,A-IRB,Corporates - Other,sub_band,0.10 to < 0.15,711,,,0.1302,0.1336,
+13,A-IRB,Corporates - Other,band,0.15 to <0.25,2543,2,0.0786,0.2116,0.2041,0.0943
+14,A-IRB,Corporates - Other,band,0.25 to <0.50,5494,4,0.0728,0.3424,0.3462,0.0843
+15,A-IRB,Corporates - Other,band,0.50 to <0.75,4698,18,0.3831,0.5896,0.6191,0.3592
+16,A-IRB,Corporates - Other,band,0.75 to <2.50,4204,28,0.666,1.1613,1.2256,0.5467
+17,A-IRB,Corporates - Other,sub_band,0.75 to <1.75,3736,23,0.6156,1.1438,1.1116,0.4817
+18,A-IRB,Corporates - Other,sub_band,1.75 to <2.50,468,5,1.0684,2.0485,2.1398,1.225
+19,A-IRB,Corporates - Other,band,2.50 to <10.00,4976,29,0.5828,4.7257,4.0852,1.6238
+20,A-IRB,Corporates - Other,sub_band,2.5 to <5.00,4797,18,0.3752,3.1163,3.9665,0.7865
+21,A-IRB,Corporates - Other,sub_band,5.00 to <10.00,179,11,6.1453,7.8833,7.4619,14.9947
+22,A-IRB,Corporates - Other,band,10.00 to <100.00,193,17,8.8083,15.316,14.8352,14.965
+23,A-IRB,Corporates - Other,sub_band,10.00 to <20.00,120,8,6.6667,11,11.2054,10.178
+24,A-IRB,Corporates - Other,sub_band,20.00 to <30.00,73,9,12.3288,22.0375,21.1875,19.0169
+25,A-IRB,Corporates - Other,sub_band,30.00 to <100.00,,,,,,
+26,A-IRB,Corporates - Other,band,100.00 (Default),263,,,100,100,
+32,A-IRB,Corporates - Specialised lending,band,0.00 to <0.15,16,,,0.0876,0.0586,
+33,A-IRB,Corporates - Specialised lending,sub_band,0.00 to < 0.10,11,,,0.0506,0.0357,
+34,A-IRB,Corporates - Specialised lending,sub_band,0.10 to < 0.15,5,,,0.1097,0.1089,
+35,A-IRB,Corporates - Specialised lending,band,0.15 to <0.25,5,,,0.1831,0.1831,
+36,A-IRB,Corporates - Specialised lending,band,0.25 to <0.50,25,,,0.3174,0.3222,
+37,A-IRB,Corporates - Specialised lending,band,0.50 to <0.75,17,,,0.5438,0.5369,
+38,A-IRB,Corporates - Specialised lending,band,0.75 to <2.50,7,,,1.3744,1.3835,1.25
+39,A-IRB,Corporates - Specialised lending,sub_band,0.75 to <1.75,7,,,1.3744,1.3835,1.25
+40,A-IRB,Corporates - Specialised lending,sub_band,1.75 to <2.50,,,,,,
+41,A-IRB,Corporates - Specialised lending,band,2.50 to <10.00,3,,,8,6.2287,6.6667
+42,A-IRB,Corporates - Specialised lending,sub_band,2.5 to <5.00,,,,,,
+43,A-IRB,Corporates - Specialised lending,sub_band,5.00 to <10.00,2,,,8,8,
+44,A-IRB,Corporates - Specialised lending,band,10.00 to <100.00,,,,21,,
+45,A-IRB,Corporates - Specialised lending,sub_band,10.00 to <20.00,,,,,,
+46,A-IRB,Corporates - Specialised lending,sub_band,20.00 to <30.00,,,,21,,
+47,A-IRB,Corporates - Specialised lending,sub_band,30.00 to <100.00,,,,,,
+48,A-IRB,Corporates - Specialised lending,band,100.00 (Default),,,,,,
+54,A-IRB,Retail exposures - Purchased receivables,band,0.00 to <0.15,,,,,,
+55,A-IRB,Retail exposures - Purchased receivables,sub_band,0.00 to < 0.10,,,,,,
+56,A-IRB,Retail exposures - Purchased receivables,sub_band,0.10 to < 0.15,,,,,,
+57,A-IRB,Retail exposures - Purchased receivables,band,0.15 to <0.25,,,,,,
+58,A-IRB,Retail exposures - Purchased receivables,band,0.25 to <0.50,,,,,,
+59,A-IRB,Retail exposures - Purchased receivables,band,0.50 to <0.75,,,,,,
+60,A-IRB,Retail exposures - Purchased receivables,band,0.75 to <2.50,,,,,,
+61,A-IRB,Retail exposures - Purchased receivables,sub_band,0.75 to <1.75,,,,,,
+62,A-IRB,Retail exposures - Purchased receivables,sub_band,1.75 to <2.50,,,,,,
+63,A-IRB,Retail exposures - Purchased receivables,band,2.50 to <10.00,,,,,,
+64,A-IRB,Retail exposures - Purchased receivables,sub_band,2.5 to <5.00,,,,,,
+65,A-IRB,Retail exposures - Purchased receivables,sub_band,5.00 to <10.00,,,,,,
+66,A-IRB,Retail exposures - Purchased receivables,band,10.00 to <100.00,,,,,,
+67,A-IRB,Retail exposures - Purchased receivables,sub_band,10.00 to <20.00,,,,,,
+68,A-IRB,Retail exposures - Purchased receivables,sub_band,20.00 to <30.00,,,,,,
+69,A-IRB,Retail exposures - Purchased receivables,sub_band,30.00 to <100.00,,,,,,
+70,A-IRB,Retail exposures - Purchased receivables,band,100.00 (Default),,,,,,
+76,A-IRB,Retail exposures - Secured by residential real estate,band,0.00 to <0.15,339617,,,0.0653,0.0938,0.0014
+77,A-IRB,Retail exposures - Secured by residential real estate,sub_band,0.00 to < 0.10,310184,,,0.0566,0.0897,0.0014
+78,A-IRB,Retail exposures - Secured by residential real estate,sub_band,0.10 to < 0.15,29433,,,0.1163,0.1369,
+79,A-IRB,Retail exposures - Secured by residential real estate,band,0.15 to <0.25,276775,18,0.0065,0.1809,0.1591,0.009
+80,A-IRB,Retail exposures - Secured by residential real estate,band,0.25 to <0.50,107740,23,0.0213,0.4891,0.3173,0.0245
+81,A-IRB,Retail exposures - Secured by residential real estate,band,0.50 to <0.75,39265,21,0.0535,0.532,0.6584,0.0724
+82,A-IRB,Retail exposures - Secured by residential real estate,band,0.75 to <2.50,67834,25,0.0369,1.3055,1.3258,0.1206
+83,A-IRB,Retail exposures - Secured by residential real estate,sub_band,0.75 to <1.75,50709,20,0.0394,0.9533,1.1115,0.104
+84,A-IRB,Retail exposures - Secured by residential real estate,sub_band,1.75 to <2.50,17125,5,0.0292,1.9812,1.9602,0.6255
+85,A-IRB,Retail exposures - Secured by residential real estate,band,2.50 to <10.00,31591,77,0.2437,7.5361,4.4493,0.4494
+86,A-IRB,Retail exposures - Secured by residential real estate,sub_band,2.5 to <5.00,21335,31,0.1453,3.1832,3.2278,0.2977
+87,A-IRB,Retail exposures - Secured by residential real estate,sub_band,5.00 to <10.00,10256,46,0.4485,8.4363,6.9901,0.88
+88,A-IRB,Retail exposures - Secured by residential real estate,band,10.00 to <100.00,13852,540,3.8984,35.1875,31.0038,4.5628
+89,A-IRB,Retail exposures - Secured by residential real estate,sub_band,10.00 to <20.00,6082,44,0.7234,17.7531,14.5146,2.1031
+90,A-IRB,Retail exposures - Secured by residential real estate,sub_band,20.00 to <30.00,435,24,5.5172,27.3417,26.794,3.7601
+91,A-IRB,Retail exposures - Secured by residential real estate,sub_band,30.00 to <100.00,7335,472,6.4349,44.8279,44.9259,8.3675
+92,A-IRB,Retail exposures - Secured by residential real estate,band,100.00 (Default),1462,,,100,100,0
+98,A-IRB,Corporates - Purchased receivables,band,0.00 to <0.15,11,,,0.0636,0.0125,
+99,A-IRB,Corporates - Purchased receivables,sub_band,0.00 to < 0.10,11,,,0.0521,0.0125,
+100,A-IRB,Corporates - Purchased receivables,sub_band,0.10 to < 0.15,,,,0.105,,
+101,A-IRB,Corporates - Purchased receivables,band,0.15 to <0.25,5,,,0.2113,0.206,
+102,A-IRB,Corporates - Purchased receivables,band,0.25 to <0.50,16,,,0.3785,0.3538,2.8571
+103,A-IRB,Corporates - Purchased receivables,band,0.50 to <0.75,6,,,0.599,0.5987,
+104,A-IRB,Corporates - Purchased receivables,band,0.75 to <2.50,1,,,1.15,1.49,
+105,A-IRB,Corporates - Purchased receivables,sub_band,0.75 to <1.75,1,,,1.15,1.49,
+106,A-IRB,Corporates - Purchased receivables,sub_band,1.75 to <2.50,,,,,,
+107,A-IRB,Corporates - Purchased receivables,band,2.50 to <10.00,42,,,2.6881,3.2048,0.6452
+108,A-IRB,Corporates - Purchased receivables,sub_band,2.5 to <5.00,38,,,2.6881,2.7,
+109,A-IRB,Corporates - Purchased receivables,sub_band,5.00 to <10.00,,,,,,
+110,A-IRB,Corporates - Purchased receivables,band,10.00 to <100.00,10,,,21,14,7.7778
+111,A-IRB,Corporates - Purchased receivables,sub_band,10.00 to <20.00,7,,,11,11,
+112,A-IRB,Corporates - Purchased receivables,sub_band,20.00 to <30.00,3,,,21,21,15.8333
+113,A-IRB,Corporates - Purchased receivables,sub_band,30.00 to <100.00,,,,,,
+114,A-IRB,Corporates - Purchased receivables,band,100.00 (Default),,,,,,
+120,A-IRB,Retail exposures - Other,band,0.00 to <0.15,957331,1828,0.1909,0.0722,0.058,0.1905
+121,A-IRB,Retail exposures - Other,sub_band,0.00 to < 0.10,609822,1217,0.1996,0.0617,0.0321,0.2063
+122,A-IRB,Retail exposures - Other,sub_band,0.10 to < 0.15,347509,611,0.1758,0.1197,0.1034,0.1615
+123,A-IRB,Retail exposures - Other,band,0.15 to <0.25,75702,202,0.2668,0.1978,0.1784,0.2657
+124,A-IRB,Retail exposures - Other,band,0.25 to <0.50,71517,152,0.2125,0.3792,0.3186,0.2392
+125,A-IRB,Retail exposures - Other,band,0.50 to <0.75,326558,2993,0.9165,0.6401,0.6526,1.0162
+126,A-IRB,Retail exposures - Other,band,0.75 to <2.50,78913,668,0.8465,1.4278,1.6008,0.4572
+127,A-IRB,Retail exposures - Other,sub_band,0.75 to <1.75,44936,399,0.8879,1.1615,1.2533,0.4629
+128,A-IRB,Retail exposures - Other,sub_band,1.75 to <2.50,33977,269,0.7917,2.0518,2.0605,0.5999
+129,A-IRB,Retail exposures - Other,band,2.50 to <10.00,113288,2867,2.5307,3.6365,4.6386,2.581
+130,A-IRB,Retail exposures - Other,sub_band,2.5 to <5.00,67834,635,0.9361,2.911,3.1353,1.2921
+131,A-IRB,Retail exposures - Other,sub_band,5.00 to <10.00,45454,2232,4.9105,6.6691,6.8822,4.498
+132,A-IRB,Retail exposures - Other,band,10.00 to <100.00,24013,2981,12.4141,24.8871,26.2657,5.7165
+133,A-IRB,Retail exposures - Other,sub_band,10.00 to <20.00,9839,963,9.7876,12.9119,15.3996,10.2921
+134,A-IRB,Retail exposures - Other,sub_band,20.00 to <30.00,8118,941,11.5915,24.717,25.7285,12.8304
+135,A-IRB,Retail exposures - Other,sub_band,30.00 to <100.00,6056,1077,17.784,38.8843,44.6396,5.0979
+136,A-IRB,Retail exposures - Other,band,100.00 (Default),14503,,,100,100,
+142,A-IRB,TOTAL,band,0.00 to <0.15,1298327,1828,0.1078,0.0682,0.0753,0.1261
+143,A-IRB,TOTAL,sub_band,0.00 to < 0.10,920669,1217,0.1078,0.0574,0.0543,0.1379
+144,A-IRB,TOTAL,sub_band,0.10 to < 0.15,377658,611,0.0815,0.1192,0.1196,0.0798
+145,A-IRB,TOTAL,band,0.15 to <0.25,355030,222,0.0668,0.1959,0.1746,0.075
+146,A-IRB,TOTAL,band,0.25 to <0.50,184792,179,0.0827,0.3861,0.3344,0.0845
+147,A-IRB,TOTAL,band,0.50 to <0.75,370544,3032,0.5042,0.5878,0.6283,0.5019
+148,A-IRB,TOTAL,band,0.75 to <2.50,150959,721,0.6069,1.2086,1.3004,0.4788
+149,A-IRB,TOTAL,sub_band,0.75 to <1.75,99389,442,0.5688,1.1225,1.1292,0.4372
+150,A-IRB,TOTAL,sub_band,1.75 to <2.50,51570,279,0.6416,2.0066,2.0493,0.6374
+151,A-IRB,TOTAL,band,2.50 to <10.00,149900,2973,1.5441,5.8398,4.4235,2.025
+152,A-IRB,TOTAL,sub_band,2.5 to <5.00,94005,684,0.6096,3.0356,3.4501,0.9896
+153,A-IRB,TOTAL,sub_band,5.00 to <10.00,55895,2289,4.5897,8.1823,7.058,6.6516
+154,A-IRB,TOTAL,band,10.00 to <100.00,38068,3538,9.108,20.6004,25.273,6.9998
+155,A-IRB,TOTAL,sub_band,10.00 to <20.00,16048,1015,6.3182,11.896,14.0474,7.7984
+156,A-IRB,TOTAL,sub_band,20.00 to <30.00,8629,974,11.5695,22.822,23.4221,15.2849
+157,A-IRB,TOTAL,sub_band,30.00 to <100.00,13391,1549,11.5675,43.5216,44.7964,4.1878
+158,A-IRB,TOTAL,band,100.00 (Default),16228,,,,100,
+165,F-IRB,Corporates - Other,band,0.00 to <0.15,1719,1,0.0582,0.0752,0.07,0.0368
+166,F-IRB,Corporates - Other,sub_band,0.00 to < 0.10,1138,1,0.0879,0.0566,0.0482,0.0355
+167,F-IRB,Corporates - Other,sub_band,0.10 to < 0.15,581,,,0.114,0.1127,0.0412
+168,F-IRB,Corporates - Other,band,0.15 to <0.25,1468,,,0.1924,0.2024,0.0704
+169,F-IRB,Corporates - Other,band,0.25 to <0.50,1130,,,0.3606,0.382,0.0692
+170,F-IRB,Corporates - Other,band,0.50 to <0.75,594,,,0.5951,0.6026,0.0814
+171,F-IRB,Corporates - Other,band,0.75 to <2.50,2795,6,0.2147,1.2135,1.2187,0.117
+172,F-IRB,Corporates - Other,sub_band,0.75 to <1.75,2144,6,0.2799,1.1189,1.025,0.0945
+173,F-IRB,Corporates - Other,sub_band,1.75 to <2.50,651,,,2.0772,1.8547,0.2032
+174,F-IRB,Corporates - Other,band,2.50 to <10.00,888,7,0.7883,4.7216,3.7611,1.0793
+175,F-IRB,Corporates - Other,sub_band,2.5 to <5.00,863,4,0.4635,3.0807,3.6556,0.8531
+176,F-IRB,Corporates - Other,sub_band,5.00 to <10.00,25,3,12,7.906,7.8823,6.5086
+177,F-IRB,Corporates - Other,band,10.00 to <100.00,36,2,5.5556,18.4474,19.1176,13.0758
+178,F-IRB,Corporates - Other,sub_band,10.00 to <20.00,10,,,11.7188,12.2,8.3193
+179,F-IRB,Corporates - Other,sub_band,20.00 to <30.00,26,2,7.6923,21.9782,22,21.5739
+180,F-IRB,Corporates - Other,sub_band,30.00 to <100.00,,,,,,
+181,F-IRB,Corporates - Other,band,100.00 (Default),86,,,100,100,
+187,F-IRB,Corporates - Specialised lending,band,0.00 to <0.15,2,,,0.064,0.07,
+188,F-IRB,Corporates - Specialised lending,sub_band,0.00 to < 0.10,1,,,0.05,0.03,
+189,F-IRB,Corporates - Specialised lending,sub_band,0.10 to < 0.15,1,,,0.1099,0.1099,
+190,F-IRB,Corporates - Specialised lending,band,0.15 to <0.25,6,,,0.1758,0.161,
+191,F-IRB,Corporates - Specialised lending,band,0.25 to <0.50,11,,,0.3188,0.3877,
+192,F-IRB,Corporates - Specialised lending,band,0.50 to <0.75,,,,0.5369,,
+193,F-IRB,Corporates - Specialised lending,band,0.75 to <2.50,15,,,1.1556,1.4867,
+194,F-IRB,Corporates - Specialised lending,sub_band,0.75 to <1.75,11,,,1.1517,1.3,
+195,F-IRB,Corporates - Specialised lending,sub_band,1.75 to <2.50,4,,,2,2,
+196,F-IRB,Corporates - Specialised lending,band,2.50 to <10.00,,,,,,
+197,F-IRB,Corporates - Specialised lending,sub_band,2.5 to <5.00,,,,,,
+198,F-IRB,Corporates - Specialised lending,sub_band,5.00 to <10.00,,,,,,
+199,F-IRB,Corporates - Specialised lending,band,10.00 to <100.00,2,,,15.014,15,8.3333
+200,F-IRB,Corporates - Specialised lending,sub_band,10.00 to <20.00,2,,,15,15,25
+201,F-IRB,Corporates - Specialised lending,sub_band,20.00 to <30.00,,,,25,,
+202,F-IRB,Corporates - Specialised lending,sub_band,30.00 to <100.00,,,,,,
+203,F-IRB,Corporates - Specialised lending,band,100.00 (Default),4,,,100,100,
+210,F-IRB,Institutions,band,0.00 to <0.15,1086,,,0.0699,0.0636,
+211,F-IRB,Institutions,sub_band,0.00 to < 0.10,931,,,0.0586,0.0528,
+212,F-IRB,Institutions,sub_band,0.10 to < 0.15,155,,,0.1298,0.1288,
+213,F-IRB,Institutions,band,0.15 to <0.25,432,,,0.1977,0.2072,0.1895
+214,F-IRB,Institutions,band,0.25 to <0.50,247,,,0.3858,0.3927,0.1394
+215,F-IRB,Institutions,band,0.50 to <0.75,2,,,0.647,0.6461,
+216,F-IRB,Institutions,band,0.75 to <2.50,78,2,2.5641,1.2659,1.2353,0.7831
+217,F-IRB,Institutions,sub_band,0.75 to <1.75,62,2,3.2258,1.2199,1.0814,0.8253
+218,F-IRB,Institutions,sub_band,1.75 to <2.50,16,,,1.8004,1.8125,0.5405
+219,F-IRB,Institutions,band,2.50 to <10.00,80,2,2.5,5.5909,6.1451,0.8637
+220,F-IRB,Institutions,sub_band,2.5 to <5.00,35,2,5.7143,3.5346,3.6156,1.5429
+221,F-IRB,Institutions,sub_band,5.00 to <10.00,45,,,8,8,0.274
+222,F-IRB,Institutions,band,10.00 to <100.00,52,,,13.3577,13.9615,0.2083
+223,F-IRB,Institutions,sub_band,10.00 to <20.00,38,,,11.0046,11.1579,
+224,F-IRB,Institutions,sub_band,20.00 to <30.00,14,,,21.5034,21.5714,0.4651
+225,F-IRB,Institutions,sub_band,30.00 to <100.00,,,,,,
+226,F-IRB,Institutions,band,100.00 (Default),6,,,100,100,
+232,F-IRB,Central governments and central banks,band,0.00 to <0.15,1634,,,0.008,0.0282,0.0584
+233,F-IRB,Central governments and central banks,sub_band,0.00 to < 0.10,1633,,,0.008,0.0281,0.0585
+234,F-IRB,Central governments and central banks,sub_band,0.10 to < 0.15,,,,0.14,,
+235,F-IRB,Central governments and central banks,band,0.15 to <0.25,1,,,0.2284,0.15,
+236,F-IRB,Central governments and central banks,band,0.25 to <0.50,,,,0.3546,,
+237,F-IRB,Central governments and central banks,band,0.50 to <0.75,,,,0.549,,
+238,F-IRB,Central governments and central banks,band,0.75 to <2.50,,,,1.3382,,
+239,F-IRB,Central governments and central banks,sub_band,0.75 to <1.75,,,,1.3382,,
+240,F-IRB,Central governments and central banks,sub_band,1.75 to <2.50,,,,,,
+241,F-IRB,Central governments and central banks,band,2.50 to <10.00,2,,,8,7,
+242,F-IRB,Central governments and central banks,sub_band,2.5 to <5.00,,,,,,
+243,F-IRB,Central governments and central banks,sub_band,5.00 to <10.00,2,,,8,7,
+244,F-IRB,Central governments and central banks,band,10.00 to <100.00,,,,23.211,,
+245,F-IRB,Central governments and central banks,sub_band,10.00 to <20.00,,,,,,
+246,F-IRB,Central governments and central banks,sub_band,20.00 to <30.00,,,,23.211,,
+247,F-IRB,Central governments and central banks,sub_band,30.00 to <100.00,,,,,,
+248,F-IRB,Central governments and central banks,band,100.00 (Default),1,,,100,100,
+254,F-IRB,Regional governments or local authorities,band,0.00 to <0.15,,,,,,
+255,F-IRB,Regional governments or local authorities,sub_band,0.00 to < 0.10,,,,,,
+256,F-IRB,Regional governments or local authorities,sub_band,0.10 to < 0.15,,,,,,
+257,F-IRB,Regional governments or local authorities,band,0.15 to <0.25,,,,,,
+258,F-IRB,Regional governments or local authorities,band,0.25 to <0.50,,,,,,
+259,F-IRB,Regional governments or local authorities,band,0.50 to <0.75,,,,,,
+260,F-IRB,Regional governments or local authorities,band,0.75 to <2.50,,,,,,
+261,F-IRB,Regional governments or local authorities,sub_band,0.75 to <1.75,,,,,,
+262,F-IRB,Regional governments or local authorities,sub_band,1.75 to <2.50,,,,,,
+263,F-IRB,Regional governments or local authorities,band,2.50 to <10.00,,,,,,
+264,F-IRB,Regional governments or local authorities,sub_band,2.5 to <5.00,,,,,,
+265,F-IRB,Regional governments or local authorities,sub_band,5.00 to <10.00,,,,,,
+266,F-IRB,Regional governments or local authorities,band,10.00 to <100.00,,,,,,
+267,F-IRB,Regional governments or local authorities,sub_band,10.00 to <20.00,,,,,,
+268,F-IRB,Regional governments or local authorities,sub_band,20.00 to <30.00,,,,,,
+269,F-IRB,Regional governments or local authorities,sub_band,30.00 to <100.00,,,,,,
+270,F-IRB,Regional governments or local authorities,band,100.00 (Default),,,,,,
+276,F-IRB,Public sector entities,band,0.00 to <0.15,,,,,,
+277,F-IRB,Public sector entities,sub_band,0.00 to < 0.10,,,,,,
+278,F-IRB,Public sector entities,sub_band,0.10 to < 0.15,,,,,,
+279,F-IRB,Public sector entities,band,0.15 to <0.25,,,,,,
+280,F-IRB,Public sector entities,band,0.25 to <0.50,,,,,,
+281,F-IRB,Public sector entities,band,0.50 to <0.75,,,,,,
+282,F-IRB,Public sector entities,band,0.75 to <2.50,,,,,,
+283,F-IRB,Public sector entities,sub_band,0.75 to <1.75,,,,,,
+284,F-IRB,Public sector entities,sub_band,1.75 to <2.50,,,,,,
+285,F-IRB,Public sector entities,band,2.50 to <10.00,,,,,,
+286,F-IRB,Public sector entities,sub_band,2.5 to <5.00,,,,,,
+287,F-IRB,Public sector entities,sub_band,5.00 to <10.00,,,,,,
+288,F-IRB,Public sector entities,band,10.00 to <100.00,,,,,,
+289,F-IRB,Public sector entities,sub_band,10.00 to <20.00,,,,,,
+290,F-IRB,Public sector entities,sub_band,20.00 to <30.00,,,,,,
+291,F-IRB,Public sector entities,sub_band,30.00 to <100.00,,,,,,
+292,F-IRB,Public sector entities,band,100.00 (Default),,,,,,
+298,F-IRB,Corporates - Purchased receivables,band,0.00 to <0.15,114,,,0.0842,0.0717,
+299,F-IRB,Corporates - Purchased receivables,sub_band,0.00 to < 0.10,76,,,0.0624,0.054,
+300,F-IRB,Corporates - Purchased receivables,sub_band,0.10 to < 0.15,38,,,0.1066,0.1071,
+301,F-IRB,Corporates - Purchased receivables,band,0.15 to <0.25,104,,,0.1761,0.2085,0.3448
+302,F-IRB,Corporates - Purchased receivables,band,0.25 to <0.50,32,,,0.3866,0.3838,
+303,F-IRB,Corporates - Purchased receivables,band,0.50 to <0.75,8,,,0.5998,0.6,
+304,F-IRB,Corporates - Purchased receivables,band,0.75 to <2.50,21,,,1.3096,1.0251,0.7692
+305,F-IRB,Corporates - Purchased receivables,sub_band,0.75 to <1.75,21,,,1.3096,1.0251,0.7692
+306,F-IRB,Corporates - Purchased receivables,sub_band,1.75 to <2.50,,,,2.0931,,
+307,F-IRB,Corporates - Purchased receivables,band,2.50 to <10.00,4,,,2.779,2.7,
+308,F-IRB,Corporates - Purchased receivables,sub_band,2.5 to <5.00,4,,,2.7786,2.7,
+309,F-IRB,Corporates - Purchased receivables,sub_band,5.00 to <10.00,,,,5.067,,
+310,F-IRB,Corporates - Purchased receivables,band,10.00 to <100.00,,,,21,,
+311,F-IRB,Corporates - Purchased receivables,sub_band,10.00 to <20.00,,,,,,
+312,F-IRB,Corporates - Purchased receivables,sub_band,20.00 to <30.00,,,,21,,
+313,F-IRB,Corporates - Purchased receivables,sub_band,30.00 to <100.00,,,,,,
+314,F-IRB,Corporates - Purchased receivables,band,100.00 (Default),,,,,,
+320,F-IRB,TOTAL,band,0.00 to <0.15,4555,1,0.022,0.0434,0.0535,0.0304
+321,F-IRB,TOTAL,sub_band,0.00 to < 0.10,3779,1,0.0265,0.0303,0.0408,0.0293
+322,F-IRB,TOTAL,sub_band,0.10 to < 0.15,776,,,0.1157,0.1157,0.0298
+323,F-IRB,TOTAL,band,0.15 to <0.25,2011,,,0.1915,0.2036,0.1188
+324,F-IRB,TOTAL,band,0.25 to <0.50,1420,,,0.3598,0.384,0.0808
+325,F-IRB,TOTAL,band,0.50 to <0.75,606,1,0.165,0.596,0.6026,0.1111
+326,F-IRB,TOTAL,band,0.75 to <2.50,2909,8,0.275,1.2176,1.2191,0.1476
+327,F-IRB,TOTAL,sub_band,0.75 to <1.75,2238,8,0.3575,1.1317,1.0279,0.1267
+328,F-IRB,TOTAL,sub_band,1.75 to <2.50,671,,,2.0692,1.8546,0.2294
+329,F-IRB,TOTAL,band,2.50 to <10.00,974,9,0.924,4.8987,3.9561,1.0311
+330,F-IRB,TOTAL,sub_band,2.5 to <5.00,902,6,0.6652,3.1596,3.6498,0.8625
+331,F-IRB,TOTAL,sub_band,5.00 to <10.00,72,3,4.1667,7.9305,7.9335,2.8837
+332,F-IRB,TOTAL,band,10.00 to <100.00,92,2,2.1739,17.3372,15.8667,4.0543
+333,F-IRB,TOTAL,sub_band,10.00 to <20.00,52,,,11.7717,11.5,2.8994
+334,F-IRB,TOTAL,sub_band,20.00 to <30.00,40,2,5,21.9885,21.8421,5.4271
+335,F-IRB,TOTAL,sub_band,30.00 to <100.00,,,,,,
+336,F-IRB,TOTAL,band,100.00 (Default),97,,,,100,
