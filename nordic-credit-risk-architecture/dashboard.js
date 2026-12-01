@@ -1,4 +1,5 @@
 const $ = id => document.getElementById(id);
+const datasetURL = new URL('./observations.json', document.currentScript.src);
 const npl = 'FB.AST.NPER.ZS';
 const unemployment = 'SL.UEM.TOTL.ZS';
 const growth = 'NY.GDP.MKTP.KD.ZG';
@@ -27,7 +28,12 @@ function initialise(data) {
   const keys = Object.keys(series);
   const countries = Object.entries(data.countries);
   const years = series[npl].countries.DNK.map(([year]) => year);
-  const value = (key, market, year) => series[key].countries[market][year - years[0]]?.[1] ?? null;
+  const observations = Object.fromEntries(keys.map(key => [
+    key, Object.fromEntries(countries.map(([code]) => [
+      code, new Map(series[key].countries[code])
+    ]))
+  ]));
+  const value = (key, market, year) => observations[key][market].get(year) ?? null;
   let active = 0;
   let indicator;
   let selectedYear = years.at(-1);
@@ -165,12 +171,13 @@ function initialise(data) {
         const [ead, pd, lgd, pdShock, lgdShock, eadShock] = scenario;
         const stressedPD = pd + pdShock;
         const stressedLGD = lgd + lgdShock;
-        const base = ead * pd * lgd / 10000;
+        const base = ead * (pd / 100) * (lgd / 100);
         const stressedEAD = ead * (1 + eadShock / 100);
-        const afterPD = ead * stressedPD * lgd / 10000;
-        const afterLGD = ead * stressedPD * stressedLGD / 10000;
-        const stress = stressedEAD * stressedPD * stressedLGD / 10000;
-        $('loss').textContent = $('scenario').checkValidity() && [stressedPD, stressedLGD].every(v => v >= 0 && v <= 100)
+        const afterPD = ead * (stressedPD / 100) * (lgd / 100);
+        const afterLGD = ead * (stressedPD / 100) * (stressedLGD / 100);
+        const stress = stressedEAD * (stressedPD / 100) * (stressedLGD / 100);
+        $('loss').textContent = $('scenario').checkValidity() && [base, stress, stressedEAD].every(Number.isFinite)
+          && [stressedPD, stressedLGD].every(v => v >= 0 && v <= 100)
           ? `Baseline ${fmt(base)}m · Stressed ${fmt(stress)}m · Change ${fmt(stress - base)}m. Sequential contributions: PD ${fmt(afterPD - base)}m, LGD ${fmt(afterLGD - afterPD)}m, EAD ${fmt(stress - afterLGD)}m.`
           : 'Enter valid exposures and keep baseline and stressed probabilities and loss rates within 0–100%.';
       };
@@ -204,10 +211,17 @@ function initialise(data) {
   draw();
 }
 
-fetch('observations.json').then(response => {
+fetch(datasetURL).then(response => {
   if (!response.ok) throw new Error('Dataset unavailable');
   return response.json();
-}).then(initialise).catch(error => {
+}).then(data => {
+  try {
+    initialise(data);
+  } catch (error) {
+    console.error(error);
+    $('status').textContent = 'The dashboards could not be initialized. The full CSV is available below.';
+  }
+}, error => {
   console.error(error);
   $('status').textContent = 'The dataset could not be loaded. The full CSV is available below.';
 });
