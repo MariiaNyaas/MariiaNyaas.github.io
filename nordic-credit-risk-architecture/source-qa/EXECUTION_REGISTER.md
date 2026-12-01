@@ -20,3 +20,37 @@ Reproduce with Python 3.10+ and openpyxl: `python extract.py imf-fsic-2025.sdmx.
 4. Release after material issues are resolved and 12/12 modules pass. Verify the production site, entry card, sitemap, navigation, data and interactions after deployment.
 
 A full-release date cannot yet be substantiated. First obtain the reconciliation and a tested panel candidate, then estimate the remaining work from the 12-module QA matrix.
+
+
+## 1 December 2026
+
+Reviewed the attached master brief (§§8, 15–17), GitHub main at [fa7a223](https://github.com/MariiaNyaas/MariiaNyaas.github.io/commit/fa7a2238a1e7eab03f85ee965437df910ffad97e), and the [live baseline](https://mariianyaas.github.io/nordic-credit-risk-architecture/). The live page returned HTTP 200 and still identified its data as annual World Development Indicators. The changes on main fix data lookup, stress validation and peer selection. The IMF and SEB extracts remain on this working branch.
+
+### CR9 reconciliation
+
+- Rebuilt both staged CSVs byte-for-byte from the committed IMF response and the official SEB workbook. Checked all 17 A-IRB TOTAL rows against the official PDF for PD band, obligors, defaults and the reported rate at PDF precision. The PDF renders blank workbook default and rate cells on the 100% default band as zero. Retain workbook blanks in the staged data.
+- [EBA instructions applicable until June 2026](https://www.eba.europa.eu/sites/default/files/2025-02/5026c718-0651-4339-af89-826ac447ac4f/IT%20solutions%20%28instructions%29%20in%20all%20EU%20languages.zip), English document `FISMA-2024-01049 (01)-03-TRA/Original Document.DOCX`, section EU CR9, define column (e) as the arithmetic mean of one-year default rates and permit overlapping or non-overlapping observation windows. The ratio of the displayed counts in columns (d) and (c) measures the single disclosed cohort. The EBA definition explains why an equality test is insufficient to validate column (e). SEB's specific averaging windows and inputs are still unconfirmed, so the 15 reported totals cannot be independently reconstructed.
+- Of the 80 rows with both counts and a reported rate, 65 match the single-cohort ratio at XLSX precision. All 15 differences fall in A-IRB TOTAL. At row 143 the ratio is 0.1322% and the reported column (e) value is 0.1078%, displayed as 0.11% in the PDF. Keep the source rate and any derived count ratio in separate columns. The staged data preserve the source values.
+- 54 class-level rows have both a matching count-rate check and a reported average PD. There are 25 primary bands (19 A-IRB and six F-IRB) and 29 nested sub-bands (22 A-IRB and seven F-IRB). Use the checked primary-band rows for the first descriptive panel candidate. Show sub-bands as a drill-down and display coverage and omitted cells. Hold A-IRB TOTAL out of the comparative calibration view pending confirmation of SEB's averaging inputs. A one-year, aggregated disclosure supports a descriptive comparison. Discrimination, portfolio-level model validation and statistical inference require other evidence.
+- Run `python check_cr9.py /path/to/official-report.pdf` beside the staged CSV. The check requires Poppler `pdftotext` and Python 3.10 or later.
+
+### Module QA against the brief
+
+Full QA passes: **0/12**. This inventory maps the current main-branch implementation to a material missing requirement for each module. It is a source review. Browser, accessibility and full independent quantitative checks remain open.
+
+| Module | Current baseline | Open before full QA |
+| --- | --- | --- |
+| 01 Executive cockpit | Country snapshots and time series | Nordic heatmap, concentration and decision matrix |
+| 02 Nordic landscape | Annual cross-country WDI comparison | Household and corporate leverage, debt service and housing transmission |
+| 03 Risk appetite | Static threshold exceedances on common samples | Dynamic thresholds, stability tests and escalation |
+| 04 Early warning | Exploratory lead–lag correlations | Real-time availability, out-of-sample and false-signal evaluation |
+| 05 Origination | Lending-rate and demand proxies | Interactive affordability and underwriting engine |
+| 06 IRB diagnostics | NPL and capital context | CR9 class panel and synthetic validation diagnostics |
+| 07 Migration | Changes in aggregate NPL stock ratio | Transition matrices, vintages and conservation tests |
+| 08 High-risk exposures | NPL and labour market context | Regulatory mapping and interactive classification |
+| 09 Corporate and sector | Manufacturing, exports and aggregate credit | Sector leverage, interest coverage and stress |
+| 10 Stress and capital | Illustrative PD/LGD/EAD expected loss | Multi-scenario credit and capital effects |
+| 11 ESG credit transmission | Energy-use and manufacturing proxies | Sector and borrower sensitivity scenarios |
+| 12 Governance | Series coverage and source dates | 2LoD decision workflow and escalation controls |
+
+Next: build and test the descriptive class-level CR9 panel, and validate IMF observation metadata and country reporting perimeters before wiring the quarterly series into panels. Estimate release after the tested candidate and the remaining module implementations are sized. The existing 12 panels do not establish a release date for the full brief.
