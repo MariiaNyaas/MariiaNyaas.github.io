@@ -54,3 +54,26 @@ Full QA passes: **0/12**. This inventory maps the current main-branch implementa
 | 12 Governance | Series coverage and source dates | 2LoD decision workflow and escalation controls |
 
 Next: build and test the descriptive class-level CR9 panel, and validate IMF observation metadata and country reporting perimeters before wiring the quarterly series into panels. Estimate release after the tested candidate and the remaining module implementations are sized. The existing 12 panels do not establish a release date for the full brief.
+
+
+## 2 December 2026
+
+Reviewed the brief and current main at `436b5675a693fd42ee1aed16a555d69b10d1a363`. Main's new commits refresh the separate systemic-risk monitor; this candidate incorporates the latest main Architecture dashboard fixes and remains isolated on the source QA branch.
+
+### Module 06 — CR9 descriptive panel
+
+- Added a reproducible JSON export from all 255 staged worksheet rows. Blank source cells remain null. A separately calculated cohort default rate uses 100 × defaults / prior-year obligors. The source observed rate and average PD remain distinct.
+- Added an independent class and band-level selector to Rating & IRB Diagnostics, with coverage, omission counts, chart and worksheet-linked table rows. 54 class-level rows are eligible (25 primary bands, 29 nested sub-bands). All class rows remain visible in the table, including omitted rows. TOTAL rows remain in the extract; comparative charts exclude them. The regulatory averaging-window qualification is shown beside the table.
+- Executed `python source-qa/build_cr9_panel.py`, `node --check cr9-panel.js` and `node --check dashboard.js`. Executed `CHROMIUM_PATH=/tmp/chromium python source-qa/test_cr9_panel.py` using headless Chromium and Playwright, against the candidate served locally. The test independently used the staged CSV: all 26 class/level controller selections, 54 included comparisons, source counts/rates, cohort division and rate-PD differences passed. All 12 tabs passed navigation smoke checks and no page exceptions were recorded. Fixed narrow viewport selector overflow; 390px layout check passed. This is a focused panel test, not full Module 06 validation or live-site QA. Install Playwright Chromium or supply an executable via CHROMIUM_PATH to reproduce.
+
+### IMF FSI reporting perimeter and metadata
+
+- Downloaded [Country Metadata Table 2, flow 1.0.0](https://data.imf.org/en/datasets/IMF.STA%3AFSI_COUNTRY_METADATA_TABLE_2), with a [versioned series query](https://api.imf.org/external/sdmx/3.0/data/dataflow/IMF.STA/FSI_COUNTRY_METADATA_TABLE_2/1.0.0/DNK+FIN+NOR+SWE.AQ12_CFSI_PT+FSI15_CFSI_PT+FSI688_CFSI_PT+ROA_CFSI_PT.M?c%5BTIME_PERIOD%5D=ge%3A2025-M01%2Ble%3A2025-M12). Retained the SDMX JSON and reproducibly summarised the four metadata fields by country/indicator (script `extract_fsi_metadata.py`). 144 monthly metadata records were present, 12 of 16 requested series; for each returned pair the metadata values were constant across January–December. CET1 metadata was absent for all four countries. Metadata frequency M describes the metadata records, and must not be confused with the quarterly FSIC numerical observations.
+- For NPL, regulatory capital/RWA and ROA, the reported consolidation code is CBCSDC in Denmark and Sweden (domestically controlled cross-border/cross-sector); CBCSDI in Finland (domestically incorporated cross-border/cross-sector); and Other in Norway. See IMF [2019 FSI Compilation Guide §6](https://www.imf.org/en/-/media/files/data/2019/2019-fsi-guide.pdf#page=88). Direct level rankings require caution; Norway's precise perimeter and the four CET1 perimeters remain open. As supplied, the metadata also contain legacy IAS 39 / Basel II labels and differing intra-group adjustments. They must be shown as the published metadata with a qualification that their current applicability has not been independently established.
+- Rechecked the official [FSIC v13.0.1 structure](https://api.imf.org/external/sdmx/3.0/structure/dataflow/IMF.STA/FSIC/13.0.1?references=all): all four indicator definitions specify percent, and the staged observation response reports SCALE=0. Observation-level status, consolidation basis, accounting standards and precision are blank in the numerical SDMX response. Source metadata gaps must remain explicit; no imputation or annual/quarterly splicing is authorised.
+
+### Release assessment
+
+**0/12 full QA passes** under the master brief. Module 06 now has a locally tested empirical descriptive component; it still requires the synthetic validation diagnostics and full module QA. Browser navigation smoke checks of all 12 modules do not constitute full QA.
+
+Next: wire the 2025 IMF quarterly observations into the country panels with explicit coverage and consolidation notes, then build the synthetic IRB diagnostics and the outstanding module-specific analytical functions. Validate and document each module against all four QA categories before publication. Planning effort is approximately 10–15 focused working days: 2–3 for data integration and source reconciliation, 5–8 for the substantive model/analytical panels and 3–4 for independent calculation, browser, editorial and release checks. Source access and outstanding scope may move this estimate. No calendar publication commitment is established.

@@ -1,0 +1,17 @@
+country,indicator,metadata_months,definition,consolidation_basis,intragroup_adjustments,accounting_standards
+DNK,AQ12_CFSI_PT,12,,CBCSDC,[Full adjustments]{Full adjustments},[IAS 39]{IAS 39}
+DNK,FSI15_CFSI_PT,0,,,,
+DNK,FSI688_CFSI_PT,12,[Basel II]{Basel II},CBCSDC,[Full adjustments]{Full adjustments},[IAS 39]{IAS 39}
+DNK,ROA_CFSI_PT,12,,CBCSDC,[Full adjustments]{Full adjustments},[IAS 39]{IAS 39}
+FIN,AQ12_CFSI_PT,12,[<=90 days],CBCSDI,[Full adjustments]{No adjustments},[IAS 39]{IAS 39}
+FIN,FSI15_CFSI_PT,0,,,,
+FIN,FSI688_CFSI_PT,12,[Basel III]{Basel III},CBCSDI,[Full adjustments]{Full adjustments},[IAS 39]{IAS 39}
+FIN,ROA_CFSI_PT,12,,CBCSDI,[Full adjustments]{Full adjustments},[IAS 39]{IAS 39}
+NOR,AQ12_CFSI_PT,12,[<=90 days],Other,[Full adjustments]{Partial adjustments},[National GAAP]{National GAAP}
+NOR,FSI15_CFSI_PT,0,,,,
+NOR,FSI688_CFSI_PT,12,[Basel II]{Basel II},Other,[Full adjustments]{Full adjustments},[National GAAP]{National GAAP}
+NOR,ROA_CFSI_PT,12,,Other,[Partial adjustments]{Partial adjustments},[National GAAP]{National GAAP}
+SWE,AQ12_CFSI_PT,12,[<=90 days],CBCSDC,[Full adjustments]{Full adjustments},[IAS 39]{IAS 39}
+SWE,FSI15_CFSI_PT,0,,,,
+SWE,FSI688_CFSI_PT,12,[Basel III]{Basel III},CBCSDC,[Full adjustments]{Full adjustments},[IAS 39]{IAS 39}
+SWE,ROA_CFSI_PT,12,,CBCSDC,[Full adjustments]{Full adjustments},[IAS 39]{IAS 39}

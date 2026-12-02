@@ -28,3 +28,15 @@ summary { cursor: pointer; }
 
 select { max-width: 100%; }
 form label { min-width: 0; max-width: 100%; }
+
+.cr9-panel { border-top: 1px solid #536175; margin-top: 24px; padding-top: 20px; }
+.cr9-bar { display: grid; grid-template-columns: minmax(8em, 1fr) 2fr 2fr; gap: 8px; margin-block: 8px; align-items: center; }
+.cr9-track { position: relative; min-width: 0; background: #0e1929; height: 2em; display: grid; align-items: center; }
+.cr9-track > span:first-child { position: absolute; top: 0; bottom: 0; opacity: .38; }
+.cr9-track > span:last-child { position: relative; padding: 0 .35em; font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) {
+  .cr9-bar { grid-template-columns: 1fr 1fr; }
+  .cr9-bar > span:first-child { grid-column: 1 / -1; }
+}
+form label { grid-template-columns: minmax(0, 1fr); }
+form select { width: 100%; min-width: 0; }

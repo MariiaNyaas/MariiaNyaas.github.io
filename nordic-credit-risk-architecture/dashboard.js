@@ -1,4 +1,5 @@
 const $ = id => document.getElementById(id);
+const datasetURL = new URL('./observations.json', document.currentScript.src);
 const npl = 'FB.AST.NPER.ZS';
 const unemployment = 'SL.UEM.TOTL.ZS';
 const growth = 'NY.GDP.MKTP.KD.ZG';
@@ -8,7 +9,7 @@ const capital = 'FB.BNK.CAPA.ZS';
 const modules = [
   ['Executive Risk Cockpit', 'Compare selected-year levels and annual changes across the primary and comparison markets.', [npl, unemployment, growth, credit]],
   ['Nordic Risk Landscape', 'Compare annual banking and macroeconomic indicators across markets. Breaks in lines identify missing observations.'],
-  ['Risk Appetite Calibration Lab', 'Compare illustrative thresholds on years with observations for both selected markets. Historical exceedances describe the sample and do not establish a risk appetite limit.', [npl, unemployment, credit]],
+  ['Risk Appetite Calibration Lab', 'Compare illustrative upper thresholds on years with observations for both selected markets. A value equal to the threshold is excluded. Historical exceedances describe the sample and do not establish a risk appetite limit.', [npl, unemployment, credit]],
   ['Early Warning Intelligence', 'Review labour, consumption, inflation and output signals alongside reported NPLs. Annual revised observations support retrospective monitoring.', [unemployment, 'NE.CON.PRVT.KD.ZG', 'FP.CPI.TOTL.ZG', growth, npl]],
   ['Credit Origination & Underwriting', 'Review lending-rate and household-demand context. Assessing approval rates, affordability, vintages and score cutoffs requires origination records.', [rates, 'NE.CON.PRVT.KD.ZG', unemployment]],
   ['Rating & IRB Diagnostics', 'Track reported system-wide NPL and capital ratios for context. PD calibration and rank-order validation require obligor predictions and realised outcomes.', [npl, capital]],
@@ -27,7 +28,12 @@ function initialise(data) {
   const keys = Object.keys(series);
   const countries = Object.entries(data.countries);
   const years = series[npl].countries.DNK.map(([year]) => year);
-  const value = (key, market, year) => series[key].countries[market][year - years[0]]?.[1] ?? null;
+  const observations = Object.fromEntries(keys.map(key => [
+    key, Object.fromEntries(countries.map(([code]) => [
+      code, new Map(series[key].countries[code])
+    ]))
+  ]));
+  const value = (key, market, year) => observations[key][market].get(year) ?? null;
   let active = 0;
   let indicator;
   let selectedYear = years.at(-1);
@@ -41,13 +47,22 @@ function initialise(data) {
   $('market').value = 'FIN';
   $('peer').value = 'SWE';
   $('end').value = years.at(-1);
+  function restrictComparison() {
+    for (const option of $('peer').options) {
+      option.disabled = option.value === $('market').value;
+    }
+    if ($('peer').value === $('market').value) {
+      $('peer').value = countries.find(([code]) => code !== $('market').value)[0];
+    }
+  }
+  restrictComparison();
   $('modules').innerHTML = modules.map(([name], index) =>
     `<button type="button" data-module="${index}">${name}</button>`).join('');
 
   function draw() {
     const [market, peer, first, last] = controls.map(id => $(id).value);
     const period = years.filter(year => year >= Number(first) && year <= Number(last));
-    const markets = [...new Set([market, peer])];
+    const markets = [market, peer];
     const [name, scope, subset] = modules[active];
     const metrics = (subset ?? keys).filter(key => key in series);
     indicator = metrics.includes(indicator) ? indicator : metrics[0];
@@ -104,7 +119,7 @@ function initialise(data) {
       ${points.length ? `<svg viewBox="0 0 750 250" fill="currentColor" font-size="14" aria-label="Historical series in percent">${grid}${traces}
       ${period.map((year, i) => i % Math.ceil(period.length / 6) === 0 || i === period.length - 1
         ? `<text x="${x(i)}" y="236" text-anchor="middle">${year}</text>` : '').join('')}</svg>` : '<p>No observations for this selection.</p>'}
-      <h3>${selectedYear} market comparison</h3>${snapshot}
+      <h3>${selectedYear} market comparison</h3><p>Annual changes use the previous calendar year, even when it precedes the selected range.</p>${snapshot}
       <details id="history"><summary>Historical observations</summary>${table(['Year', ...header], period.map(year =>
         [year, ...markets.map(code => fmt(value(indicator, code, year)))]))}</details>`;
     if (active === 3) {
@@ -134,7 +149,7 @@ function initialise(data) {
         ]);
       });
       $('panel').insertAdjacentHTML('beforeend', `<h3>Lead–lag diagnostics</h3>
-        <p>Pearson correlation of annual percentage-point changes with contemporaneous or later changes in NPL. Each signal uses identical starting years across lags and selected markets. Correlations appear from eight paired observations and remain exploratory. Revised data and multiple comparisons limit inference. No real-time or out-of-sample validation is performed.</p>
+        <p>Pearson correlation of annual percentage-point changes with contemporaneous or later changes in NPL. Each signal uses identical starting years across lags and selected markets. The table reports the sample size for each market. At least eight paired observations and positive variance in both series are required. The eight-pair rule is a display filter, and the coefficients remain exploratory. Revised data, serial dependence and multiple comparisons limit inference. No real-time or out-of-sample validation is performed.</p>
         ${table(['Signal and lead', ...header], rows)}`);
     }
     if (active === 2) {
@@ -156,21 +171,23 @@ function initialise(data) {
       $('threshold').oninput = update;
       update();
     }
+    if (active === 5) renderCR9Panel($('panel'));
     if (active === 9) {
-      const labels = ['EAD (local currency, millions)', 'Baseline PD (%)', 'Baseline LGD (%)', 'PD shock (pp)', 'LGD shock (pp)', 'EAD shock (%)'];
+      const labels = ['EAD (millions in the currency of your choice)', 'Baseline PD (%)', 'Baseline LGD (%)', 'PD shock (pp)', 'LGD shock (pp)', 'EAD shock (%)'];
       $('panel').insertAdjacentHTML('beforeend', `<h3>Illustrative loss sensitivity</h3><form id="scenario">${labels.map((label, i) =>
-        `<label>${label}<input required type="number" step="any" min="${i < 3 ? 0 : -100}" ${i ? 'max="100"' : ''} value="${scenario[i]}"></label>`).join('')}</form><output id="loss"></output><p>Uses a single 12-month PD and one performing exposure bucket. The decomposition applies PD, then LGD, then EAD. Interactions are allocated to the factor applied later. Outputs are sensitivity estimates, with no provisions, risk-weighted assets or capital-ratio projection.</p>`);
+        `<label>${label}<input required type="number" step="any" min="${i < 3 ? 0 : -100}" ${i ? 'max="100"' : ''} value="${scenario[i]}"></label>`).join('')}</form><output id="loss"></output><p>Use the same currency for all scenario amounts. Uses a single 12-month PD and one performing exposure bucket. The decomposition applies PD, then LGD, then EAD. Interactions are allocated to the factor applied later. Outputs are sensitivity estimates, with no provisions, risk-weighted assets or capital-ratio projection.</p>`);
       const update = () => {
         $('scenario').querySelectorAll('input').forEach((input, i) => { scenario[i] = input.valueAsNumber; });
         const [ead, pd, lgd, pdShock, lgdShock, eadShock] = scenario;
         const stressedPD = pd + pdShock;
         const stressedLGD = lgd + lgdShock;
-        const base = ead * pd * lgd / 10000;
+        const base = ead * (pd / 100) * (lgd / 100);
         const stressedEAD = ead * (1 + eadShock / 100);
-        const afterPD = ead * stressedPD * lgd / 10000;
-        const afterLGD = ead * stressedPD * stressedLGD / 10000;
-        const stress = stressedEAD * stressedPD * stressedLGD / 10000;
-        $('loss').textContent = $('scenario').checkValidity() && [stressedPD, stressedLGD].every(v => v >= 0 && v <= 100)
+        const afterPD = ead * (stressedPD / 100) * (lgd / 100);
+        const afterLGD = ead * (stressedPD / 100) * (stressedLGD / 100);
+        const stress = stressedEAD * (stressedPD / 100) * (stressedLGD / 100);
+        $('loss').textContent = $('scenario').checkValidity() && [base, stress, stressedEAD].every(Number.isFinite)
+          && [stressedPD, stressedLGD].every(v => v >= 0 && v <= 100)
           ? `Baseline ${fmt(base)}m · Stressed ${fmt(stress)}m · Change ${fmt(stress - base)}m. Sequential contributions: PD ${fmt(afterPD - base)}m, LGD ${fmt(afterLGD - afterPD)}m, EAD ${fmt(stress - afterLGD)}m.`
           : 'Enter valid exposures and keep baseline and stressed probabilities and loss rates within 0–100%.';
       };
@@ -194,6 +211,7 @@ function initialise(data) {
     draw();
   };
   $('filters').onchange = event => {
+    if (event.target.id === 'market') restrictComparison();
     if (+$('start').value > +$('end').value) {
       const other = event.target.id === 'start' ? 'end' : 'start';
       $(other).value = event.target.value;
@@ -204,10 +222,17 @@ function initialise(data) {
   draw();
 }
 
-fetch('observations.json').then(response => {
+fetch(datasetURL).then(response => {
   if (!response.ok) throw new Error('Dataset unavailable');
   return response.json();
-}).then(initialise).catch(error => {
+}).then(data => {
+  try {
+    initialise(data);
+  } catch (error) {
+    console.error(error);
+    $('status').textContent = 'The dashboards could not be initialized. The full CSV is available below.';
+  }
+}, error => {
   console.error(error);
   $('status').textContent = 'The dataset could not be loaded. The full CSV is available below.';
 });
