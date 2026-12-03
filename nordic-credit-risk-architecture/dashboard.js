@@ -83,6 +83,7 @@ function initialise(data) {
       $('panel').innerHTML = table(['Series', 'Catalogue date', ...header], metrics.map(key =>
         [source(key), series[key].source_updated, ...markets.map(code =>
           `${period.filter(year => value(key, code, year) !== null).length}/${period.length}`)]));
+      renderFSIPanel($('panel'), markets, active);
       $('status').textContent = '';
       return;
     }
@@ -171,6 +172,7 @@ function initialise(data) {
       $('threshold').oninput = update;
       update();
     }
+    if ([0, 1, 5, 7, 9].includes(active)) renderFSIPanel($('panel'), markets, active);
     if (active === 5) renderCR9Panel($('panel'));
     if (active === 9) {
       const labels = ['EAD (millions in the currency of your choice)', 'Baseline PD (%)', 'Baseline LGD (%)', 'PD shock (pp)', 'LGD shock (pp)', 'EAD shock (%)'];

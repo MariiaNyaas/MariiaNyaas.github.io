@@ -1,0 +1,281 @@
+{
+  "flow": "IMF.STA:FSIC(13.0.1)",
+  "sector": "S12CFSI",
+  "frequency": "Q",
+  "unit": "percent",
+  "scale": 0,
+  "countries": {
+    "DNK": "Denmark",
+    "FIN": "Finland",
+    "NOR": "Norway",
+    "SWE": "Sweden"
+  },
+  "quarters": [
+    "2025-Q1",
+    "2025-Q2",
+    "2025-Q3",
+    "2025-Q4"
+  ],
+  "series": {
+    "AQ12_CFSI_PT": {
+      "label": "Nonperforming loans / total gross loans",
+      "countries": {
+        "DNK": {
+          "values": [
+            null,
+            1.58360644592068,
+            null,
+            1.471480359329341
+          ],
+          "metadata": {
+            "months": 12,
+            "definition": null,
+            "consolidation_basis": "CBCSDC",
+            "intragroup_adjustments": "[Full adjustments]{Full adjustments}",
+            "accounting_standards": "[IAS 39]{IAS 39}"
+          }
+        },
+        "FIN": {
+          "values": [
+            1.469173873550672,
+            1.464642234388444,
+            1.428083310208389,
+            1.4137101725177
+          ],
+          "metadata": {
+            "months": 12,
+            "definition": "[<=90 days]",
+            "consolidation_basis": "CBCSDI",
+            "intragroup_adjustments": "[Full adjustments]{No adjustments}",
+            "accounting_standards": "[IAS 39]{IAS 39}"
+          }
+        },
+        "NOR": {
+          "values": [
+            0.4166522384121708,
+            0.4601307101703411,
+            0.479229532594546,
+            0.4489222105646508
+          ],
+          "metadata": {
+            "months": 12,
+            "definition": "[<=90 days]",
+            "consolidation_basis": "Other",
+            "intragroup_adjustments": "[Full adjustments]{Partial adjustments}",
+            "accounting_standards": "[National GAAP]{National GAAP}"
+          }
+        },
+        "SWE": {
+          "values": [
+            0.4862135918662751,
+            0.4285820169331621,
+            0.4381905030730508,
+            0.4255437906110838
+          ],
+          "metadata": {
+            "months": 12,
+            "definition": "[<=90 days]",
+            "consolidation_basis": "CBCSDC",
+            "intragroup_adjustments": "[Full adjustments]{Full adjustments}",
+            "accounting_standards": "[IAS 39]{IAS 39}"
+          }
+        }
+      }
+    },
+    "FSI15_CFSI_PT": {
+      "label": "Common equity Tier 1 capital / risk-weighted assets",
+      "countries": {
+        "DNK": {
+          "values": [
+            19.02407557964794,
+            18.63155403374343,
+            18.67487216877497,
+            18.31645163706147
+          ],
+          "metadata": {
+            "months": 0,
+            "definition": null,
+            "consolidation_basis": null,
+            "intragroup_adjustments": null,
+            "accounting_standards": null
+          }
+        },
+        "FIN": {
+          "values": [
+            17.41215878844589,
+            17.38741719246008,
+            17.62359254392522,
+            17.67229221511847
+          ],
+          "metadata": {
+            "months": 0,
+            "definition": null,
+            "consolidation_basis": null,
+            "intragroup_adjustments": null,
+            "accounting_standards": null
+          }
+        },
+        "NOR": {
+          "values": [
+            21.05553442003742,
+            21.66631270962015,
+            21.17582843383275,
+            21.24332898215847
+          ],
+          "metadata": {
+            "months": 0,
+            "definition": null,
+            "consolidation_basis": null,
+            "intragroup_adjustments": null,
+            "accounting_standards": null
+          }
+        },
+        "SWE": {
+          "values": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "metadata": {
+            "months": 0,
+            "definition": null,
+            "consolidation_basis": null,
+            "intragroup_adjustments": null,
+            "accounting_standards": null
+          }
+        }
+      }
+    },
+    "FSI688_CFSI_PT": {
+      "label": "Regulatory capital / risk-weighted assets",
+      "countries": {
+        "DNK": {
+          "values": [
+            22.95338743805049,
+            22.35079080279962,
+            22.58701343609641,
+            22.05153687651895
+          ],
+          "metadata": {
+            "months": 12,
+            "definition": "[Basel II]{Basel II}",
+            "consolidation_basis": "CBCSDC",
+            "intragroup_adjustments": "[Full adjustments]{Full adjustments}",
+            "accounting_standards": "[IAS 39]{IAS 39}"
+          }
+        },
+        "FIN": {
+          "values": [
+            21.22421378331518,
+            20.90806689195044,
+            21.44132944110913,
+            21.58314529271656
+          ],
+          "metadata": {
+            "months": 12,
+            "definition": "[Basel III]{Basel III}",
+            "consolidation_basis": "CBCSDI",
+            "intragroup_adjustments": "[Full adjustments]{Full adjustments}",
+            "accounting_standards": "[IAS 39]{IAS 39}"
+          }
+        },
+        "NOR": {
+          "values": [
+            25.71458754738479,
+            26.60648182046791,
+            25.92462487432793,
+            26.01988674977496
+          ],
+          "metadata": {
+            "months": 12,
+            "definition": "[Basel II]{Basel II}",
+            "consolidation_basis": "Other",
+            "intragroup_adjustments": "[Full adjustments]{Full adjustments}",
+            "accounting_standards": "[National GAAP]{National GAAP}"
+          }
+        },
+        "SWE": {
+          "values": [
+            22.45703528024327,
+            22.60932197226449,
+            22.94462790609581,
+            21.81450831244396
+          ],
+          "metadata": {
+            "months": 12,
+            "definition": "[Basel III]{Basel III}",
+            "consolidation_basis": "CBCSDC",
+            "intragroup_adjustments": "[Full adjustments]{Full adjustments}",
+            "accounting_standards": "[IAS 39]{IAS 39}"
+          }
+        }
+      }
+    },
+    "ROA_CFSI_PT": {
+      "label": "Return on assets",
+      "countries": {
+        "DNK": {
+          "values": [
+            0.9994520847906259,
+            0.9500611711849942,
+            0.9634674408363862,
+            0.9369545309596956
+          ],
+          "metadata": {
+            "months": 12,
+            "definition": null,
+            "consolidation_basis": "CBCSDC",
+            "intragroup_adjustments": "[Full adjustments]{Full adjustments}",
+            "accounting_standards": "[IAS 39]{IAS 39}"
+          }
+        },
+        "FIN": {
+          "values": [
+            1.310373127245888,
+            1.204805521958151,
+            1.204929354164315,
+            1.158665747900875
+          ],
+          "metadata": {
+            "months": 12,
+            "definition": null,
+            "consolidation_basis": "CBCSDI",
+            "intragroup_adjustments": "[Full adjustments]{Full adjustments}",
+            "accounting_standards": "[IAS 39]{IAS 39}"
+          }
+        },
+        "NOR": {
+          "values": [
+            1.136570812072231,
+            1.159309185659243,
+            1.158445038892408,
+            1.296581352207195
+          ],
+          "metadata": {
+            "months": 12,
+            "definition": null,
+            "consolidation_basis": "Other",
+            "intragroup_adjustments": "[Partial adjustments]{Partial adjustments}",
+            "accounting_standards": "[National GAAP]{National GAAP}"
+          }
+        },
+        "SWE": {
+          "values": [
+            0.3061215703841165,
+            0.6038845541743572,
+            0.9072383674389385,
+            1.299613969452901
+          ],
+          "metadata": {
+            "months": 12,
+            "definition": null,
+            "consolidation_basis": "CBCSDC",
+            "intragroup_adjustments": "[Full adjustments]{Full adjustments}",
+            "accounting_standards": "[IAS 39]{IAS 39}"
+          }
+        }
+      }
+    }
+  }
+}
