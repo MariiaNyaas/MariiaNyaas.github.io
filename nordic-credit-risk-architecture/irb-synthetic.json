@@ -1,0 +1,731 @@
+{
+  "synthetic": true,
+  "seed": 20261204,
+  "cohorts": {
+    "reference": {
+      "grade_weights": [
+        20,
+        20,
+        18,
+        15,
+        12,
+        8,
+        5,
+        2
+      ],
+      "dti_weights": [
+        40,
+        45,
+        15
+      ],
+      "macro_odds": 1.0
+    },
+    "monitoring": {
+      "grade_weights": [
+        12,
+        16,
+        18,
+        17,
+        15,
+        11,
+        7,
+        4
+      ],
+      "dti_weights": [
+        25,
+        45,
+        30
+      ],
+      "macro_odds": 1.5
+    }
+  },
+  "grade_pd": [
+    0.004,
+    0.008,
+    0.015,
+    0.025,
+    0.045,
+    0.075,
+    0.13,
+    0.23
+  ],
+  "dti_odds": {
+    "Below 2x": 0.65,
+    "2x to below 4x": 1.0,
+    "4x or more": 1.7
+  },
+  "rows": [
+    {
+      "cohort": "reference",
+      "grade": 1,
+      "dti": "Below 2x",
+      "obligors": 500,
+      "defaults": 1,
+      "pd": {
+        "ttc": 0.004,
+        "pit": 0.004,
+        "challenger": 0.0026036451031444022
+      },
+      "lgd": 0.25,
+      "ead": 45000000
+    },
+    {
+      "cohort": "reference",
+      "grade": 1,
+      "dti": "2x to below 4x",
+      "obligors": 525,
+      "defaults": 2,
+      "pd": {
+        "ttc": 0.004,
+        "pit": 0.004,
+        "challenger": 0.004
+      },
+      "lgd": 0.275,
+      "ead": 60375000
+    },
+    {
+      "cohort": "reference",
+      "grade": 1,
+      "dti": "4x or more",
+      "obligors": 184,
+      "defaults": 2,
+      "pd": {
+        "ttc": 0.004,
+        "pit": 0.004,
+        "challenger": 0.006781013163143199
+      },
+      "lgd": 0.3,
+      "ead": 25760000
+    },
+    {
+      "cohort": "reference",
+      "grade": 2,
+      "dti": "Below 2x",
+      "obligors": 489,
+      "defaults": 4,
+      "pd": {
+        "ttc": 0.008,
+        "pit": 0.008,
+        "challenger": 0.005214600882470919
+      },
+      "lgd": 0.28500000000000003,
+      "ead": 51345000
+    },
+    {
+      "cohort": "reference",
+      "grade": 2,
+      "dti": "2x to below 4x",
+      "obligors": 554,
+      "defaults": 5,
+      "pd": {
+        "ttc": 0.008,
+        "pit": 0.008,
+        "challenger": 0.008
+      },
+      "lgd": 0.31000000000000005,
+      "ead": 72020000
+    },
+    {
+      "cohort": "reference",
+      "grade": 2,
+      "dti": "4x or more",
+      "obligors": 180,
+      "defaults": 4,
+      "pd": {
+        "ttc": 0.008,
+        "pit": 0.008,
+        "challenger": 0.01352426412092283
+      },
+      "lgd": 0.335,
+      "ead": 27900000
+    },
+    {
+      "cohort": "reference",
+      "grade": 3,
+      "dti": "Below 2x",
+      "obligors": 422,
+      "defaults": 3,
+      "pd": {
+        "ttc": 0.015,
+        "pit": 0.015,
+        "challenger": 0.009801457652676551
+      },
+      "lgd": 0.32,
+      "ead": 50640000
+    },
+    {
+      "cohort": "reference",
+      "grade": 3,
+      "dti": "2x to below 4x",
+      "obligors": 454,
+      "defaults": 5,
+      "pd": {
+        "ttc": 0.015,
+        "pit": 0.015,
+        "challenger": 0.015
+      },
+      "lgd": 0.34500000000000003,
+      "ead": 65830000
+    },
+    {
+      "cohort": "reference",
+      "grade": 3,
+      "dti": "4x or more",
+      "obligors": 199,
+      "defaults": 5,
+      "pd": {
+        "ttc": 0.015,
+        "pit": 0.015,
+        "challenger": 0.025235032162295893
+      },
+      "lgd": 0.37,
+      "ead": 33830000
+    },
+    {
+      "cohort": "reference",
+      "grade": 4,
+      "dti": "Below 2x",
+      "obligors": 371,
+      "defaults": 5,
+      "pd": {
+        "ttc": 0.025,
+        "pit": 0.025,
+        "challenger": 0.01639344262295082
+      },
+      "lgd": 0.355,
+      "ead": 50085000
+    },
+    {
+      "cohort": "reference",
+      "grade": 4,
+      "dti": "2x to below 4x",
+      "obligors": 391,
+      "defaults": 7,
+      "pd": {
+        "ttc": 0.025,
+        "pit": 0.025,
+        "challenger": 0.025
+      },
+      "lgd": 0.38,
+      "ead": 62560000
+    },
+    {
+      "cohort": "reference",
+      "grade": 4,
+      "dti": "4x or more",
+      "obligors": 138,
+      "defaults": 5,
+      "pd": {
+        "ttc": 0.025,
+        "pit": 0.025,
+        "challenger": 0.04176904176904177
+      },
+      "lgd": 0.40499999999999997,
+      "ead": 25530000
+    },
+    {
+      "cohort": "reference",
+      "grade": 5,
+      "dti": "Below 2x",
+      "obligors": 268,
+      "defaults": 8,
+      "pd": {
+        "ttc": 0.045,
+        "pit": 0.045,
+        "challenger": 0.02971805943611887
+      },
+      "lgd": 0.39,
+      "ead": 40200000
+    },
+    {
+      "cohort": "reference",
+      "grade": 5,
+      "dti": "2x to below 4x",
+      "obligors": 328,
+      "defaults": 14,
+      "pd": {
+        "ttc": 0.045,
+        "pit": 0.045,
+        "challenger": 0.045
+      },
+      "lgd": 0.41500000000000004,
+      "ead": 57400000
+    },
+    {
+      "cohort": "reference",
+      "grade": 5,
+      "dti": "4x or more",
+      "obligors": 119,
+      "defaults": 9,
+      "pd": {
+        "ttc": 0.045,
+        "pit": 0.045,
+        "challenger": 0.07416383906931653
+      },
+      "lgd": 0.44,
+      "ead": 23800000
+    },
+    {
+      "cohort": "reference",
+      "grade": 6,
+      "dti": "Below 2x",
+      "obligors": 191,
+      "defaults": 13,
+      "pd": {
+        "ttc": 0.075,
+        "pit": 0.075,
+        "challenger": 0.05006418485237484
+      },
+      "lgd": 0.42500000000000004,
+      "ead": 31515000
+    },
+    {
+      "cohort": "reference",
+      "grade": 6,
+      "dti": "2x to below 4x",
+      "obligors": 193,
+      "defaults": 12,
+      "pd": {
+        "ttc": 0.075,
+        "pit": 0.075,
+        "challenger": 0.075
+      },
+      "lgd": 0.45000000000000007,
+      "ead": 36670000
+    },
+    {
+      "cohort": "reference",
+      "grade": 6,
+      "dti": "4x or more",
+      "obligors": 72,
+      "defaults": 6,
+      "pd": {
+        "ttc": 0.075,
+        "pit": 0.075,
+        "challenger": 0.12114014251781473
+      },
+      "lgd": 0.47500000000000003,
+      "ead": 15480000
+    },
+    {
+      "cohort": "reference",
+      "grade": 7,
+      "dti": "Below 2x",
+      "obligors": 127,
+      "defaults": 18,
+      "pd": {
+        "ttc": 0.13,
+        "pit": 0.13,
+        "challenger": 0.08852802514405449
+      },
+      "lgd": 0.46,
+      "ead": 22860000
+    },
+    {
+      "cohort": "reference",
+      "grade": 7,
+      "dti": "2x to below 4x",
+      "obligors": 143,
+      "defaults": 20,
+      "pd": {
+        "ttc": 0.13,
+        "pit": 0.13,
+        "challenger": 0.13
+      },
+      "lgd": 0.48500000000000004,
+      "ead": 29315000
+    },
+    {
+      "cohort": "reference",
+      "grade": 7,
+      "dti": "4x or more",
+      "obligors": 38,
+      "defaults": 9,
+      "pd": {
+        "ttc": 0.13,
+        "pit": 0.13,
+        "challenger": 0.20256645279560037
+      },
+      "lgd": 0.51,
+      "ead": 8740000
+    },
+    {
+      "cohort": "reference",
+      "grade": 8,
+      "dti": "Below 2x",
+      "obligors": 40,
+      "defaults": 6,
+      "pd": {
+        "ttc": 0.23,
+        "pit": 0.23,
+        "challenger": 0.16258836324089182
+      },
+      "lgd": 0.495,
+      "ead": 7800000
+    },
+    {
+      "cohort": "reference",
+      "grade": 8,
+      "dti": "2x to below 4x",
+      "obligors": 53,
+      "defaults": 12,
+      "pd": {
+        "ttc": 0.23,
+        "pit": 0.23,
+        "challenger": 0.23
+      },
+      "lgd": 0.52,
+      "ead": 11660000
+    },
+    {
+      "cohort": "reference",
+      "grade": 8,
+      "dti": "4x or more",
+      "obligors": 21,
+      "defaults": 7,
+      "pd": {
+        "ttc": 0.23,
+        "pit": 0.23,
+        "challenger": 0.3367786391042205
+      },
+      "lgd": 0.545,
+      "ead": 5145000
+    },
+    {
+      "cohort": "monitoring",
+      "grade": 1,
+      "dti": "Below 2x",
+      "obligors": 176,
+      "defaults": 1,
+      "pd": {
+        "ttc": 0.004,
+        "pit": 0.005988023952095809,
+        "challenger": 0.0039003900390039005
+      },
+      "lgd": 0.25,
+      "ead": 15840000
+    },
+    {
+      "cohort": "monitoring",
+      "grade": 1,
+      "dti": "2x to below 4x",
+      "obligors": 328,
+      "defaults": 2,
+      "pd": {
+        "ttc": 0.004,
+        "pit": 0.005988023952095809,
+        "challenger": 0.005988023952095809
+      },
+      "lgd": 0.275,
+      "ead": 37720000
+    },
+    {
+      "cohort": "monitoring",
+      "grade": 1,
+      "dti": "4x or more",
+      "obligors": 233,
+      "defaults": 2,
+      "pd": {
+        "ttc": 0.004,
+        "pit": 0.005988023952095809,
+        "challenger": 0.010137149672033392
+      },
+      "lgd": 0.3,
+      "ead": 32620000
+    },
+    {
+      "cohort": "monitoring",
+      "grade": 2,
+      "dti": "Below 2x",
+      "obligors": 255,
+      "defaults": 2,
+      "pd": {
+        "ttc": 0.008,
+        "pit": 0.01195219123505976,
+        "challenger": 0.007801560312062413
+      },
+      "lgd": 0.28500000000000003,
+      "ead": 26775000
+    },
+    {
+      "cohort": "monitoring",
+      "grade": 2,
+      "dti": "2x to below 4x",
+      "obligors": 431,
+      "defaults": 0,
+      "pd": {
+        "ttc": 0.008,
+        "pit": 0.01195219123505976,
+        "challenger": 0.01195219123505976
+      },
+      "lgd": 0.31000000000000005,
+      "ead": 56030000
+    },
+    {
+      "cohort": "monitoring",
+      "grade": 2,
+      "dti": "4x or more",
+      "obligors": 263,
+      "defaults": 6,
+      "pd": {
+        "ttc": 0.008,
+        "pit": 0.01195219123505976,
+        "challenger": 0.020150138285262742
+      },
+      "lgd": 0.335,
+      "ead": 40765000
+    },
+    {
+      "cohort": "monitoring",
+      "grade": 3,
+      "dti": "Below 2x",
+      "obligors": 266,
+      "defaults": 3,
+      "pd": {
+        "ttc": 0.015,
+        "pit": 0.022332506203473945,
+        "challenger": 0.014630486432412156
+      },
+      "lgd": 0.32,
+      "ead": 31920000
+    },
+    {
+      "cohort": "monitoring",
+      "grade": 3,
+      "dti": "2x to below 4x",
+      "obligors": 484,
+      "defaults": 17,
+      "pd": {
+        "ttc": 0.015,
+        "pit": 0.022332506203473945,
+        "challenger": 0.022332506203473945
+      },
+      "lgd": 0.34500000000000003,
+      "ead": 70180000
+    },
+    {
+      "cohort": "monitoring",
+      "grade": 3,
+      "dti": "4x or more",
+      "obligors": 312,
+      "defaults": 10,
+      "pd": {
+        "ttc": 0.015,
+        "pit": 0.022332506203473945,
+        "challenger": 0.03738089420962619
+      },
+      "lgd": 0.37,
+      "ead": 53040000
+    },
+    {
+      "cohort": "monitoring",
+      "grade": 4,
+      "dti": "Below 2x",
+      "obligors": 262,
+      "defaults": 6,
+      "pd": {
+        "ttc": 0.025,
+        "pit": 0.03703703703703704,
+        "challenger": 0.02439024390243903
+      },
+      "lgd": 0.355,
+      "ead": 35370000
+    },
+    {
+      "cohort": "monitoring",
+      "grade": 4,
+      "dti": "2x to below 4x",
+      "obligors": 487,
+      "defaults": 14,
+      "pd": {
+        "ttc": 0.025,
+        "pit": 0.03703703703703704,
+        "challenger": 0.03703703703703704
+      },
+      "lgd": 0.38,
+      "ead": 77920000
+    },
+    {
+      "cohort": "monitoring",
+      "grade": 4,
+      "dti": "4x or more",
+      "obligors": 299,
+      "defaults": 21,
+      "pd": {
+        "ttc": 0.025,
+        "pit": 0.03703703703703704,
+        "challenger": 0.061371841155234655
+      },
+      "lgd": 0.40499999999999997,
+      "ead": 55315000
+    },
+    {
+      "cohort": "monitoring",
+      "grade": 5,
+      "dti": "Below 2x",
+      "obligors": 208,
+      "defaults": 10,
+      "pd": {
+        "ttc": 0.045,
+        "pit": 0.06601466992665038,
+        "challenger": 0.043924414966837695
+      },
+      "lgd": 0.39,
+      "ead": 31200000
+    },
+    {
+      "cohort": "monitoring",
+      "grade": 5,
+      "dti": "2x to below 4x",
+      "obligors": 392,
+      "defaults": 32,
+      "pd": {
+        "ttc": 0.045,
+        "pit": 0.06601466992665038,
+        "challenger": 0.06601466992665038
+      },
+      "lgd": 0.41500000000000004,
+      "ead": 68600000
+    },
+    {
+      "cohort": "monitoring",
+      "grade": 5,
+      "dti": "4x or more",
+      "obligors": 282,
+      "defaults": 23,
+      "pd": {
+        "ttc": 0.045,
+        "pit": 0.06601466992665038,
+        "challenger": 0.10726805328347744
+      },
+      "lgd": 0.44,
+      "ead": 56400000
+    },
+    {
+      "cohort": "monitoring",
+      "grade": 6,
+      "dti": "Below 2x",
+      "obligors": 180,
+      "defaults": 10,
+      "pd": {
+        "ttc": 0.075,
+        "pit": 0.10843373493975901,
+        "challenger": 0.07326236693800878
+      },
+      "lgd": 0.42500000000000004,
+      "ead": 29700000
+    },
+    {
+      "cohort": "monitoring",
+      "grade": 6,
+      "dti": "2x to below 4x",
+      "obligors": 274,
+      "defaults": 34,
+      "pd": {
+        "ttc": 0.075,
+        "pit": 0.10843373493975901,
+        "challenger": 0.10843373493975901
+      },
+      "lgd": 0.45000000000000007,
+      "ead": 52060000
+    },
+    {
+      "cohort": "monitoring",
+      "grade": 6,
+      "dti": "4x or more",
+      "obligors": 214,
+      "defaults": 34,
+      "pd": {
+        "ttc": 0.075,
+        "pit": 0.10843373493975901,
+        "challenger": 0.1713325867861142
+      },
+      "lgd": 0.47500000000000003,
+      "ead": 46010000
+    },
+    {
+      "cohort": "monitoring",
+      "grade": 7,
+      "dti": "Below 2x",
+      "obligors": 106,
+      "defaults": 15,
+      "pd": {
+        "ttc": 0.13,
+        "pit": 0.18309859154929578,
+        "challenger": 0.12716328066215202
+      },
+      "lgd": 0.46,
+      "ead": 19080000
+    },
+    {
+      "cohort": "monitoring",
+      "grade": 7,
+      "dti": "2x to below 4x",
+      "obligors": 182,
+      "defaults": 30,
+      "pd": {
+        "ttc": 0.13,
+        "pit": 0.18309859154929578,
+        "challenger": 0.18309859154929578
+      },
+      "lgd": 0.48500000000000004,
+      "ead": 37310000
+    },
+    {
+      "cohort": "monitoring",
+      "grade": 7,
+      "dti": "4x or more",
+      "obligors": 112,
+      "defaults": 28,
+      "pd": {
+        "ttc": 0.13,
+        "pit": 0.18309859154929578,
+        "challenger": 0.27590511860174777
+      },
+      "lgd": 0.51,
+      "ead": 25760000
+    },
+    {
+      "cohort": "monitoring",
+      "grade": 8,
+      "dti": "Below 2x",
+      "obligors": 61,
+      "defaults": 10,
+      "pd": {
+        "ttc": 0.23,
+        "pit": 0.3094170403587444,
+        "challenger": 0.2255468946442042
+      },
+      "lgd": 0.495,
+      "ead": 11895000
+    },
+    {
+      "cohort": "monitoring",
+      "grade": 8,
+      "dti": "2x to below 4x",
+      "obligors": 125,
+      "defaults": 36,
+      "pd": {
+        "ttc": 0.23,
+        "pit": 0.3094170403587444,
+        "challenger": 0.3094170403587444
+      },
+      "lgd": 0.52,
+      "ead": 27500000
+    },
+    {
+      "cohort": "monitoring",
+      "grade": 8,
+      "dti": "4x or more",
+      "obligors": 68,
+      "defaults": 26,
+      "pd": {
+        "ttc": 0.23,
+        "pit": 0.3094170403587444,
+        "challenger": 0.4323626981201622
+      },
+      "lgd": 0.545,
+      "ead": 16660000
+    }
+  ]
+}

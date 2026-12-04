@@ -173,7 +173,10 @@ function initialise(data) {
       update();
     }
     if ([0, 1, 5, 7, 9].includes(active)) renderFSIPanel($('panel'), markets, active);
-    if (active === 5) renderCR9Panel($('panel'));
+    if (active === 5) {
+      renderCR9Panel($('panel'));
+      renderIRBLab($('panel'));
+    }
     if (active === 9) {
       const labels = ['EAD (millions in the currency of your choice)', 'Baseline PD (%)', 'Baseline LGD (%)', 'PD shock (pp)', 'LGD shock (pp)', 'EAD shock (%)'];
       $('panel').insertAdjacentHTML('beforeend', `<h3>Illustrative loss sensitivity</h3><form id="scenario">${labels.map((label, i) =>
