@@ -173,6 +173,7 @@ function initialise(data) {
       update();
     }
     if ([0, 1, 5, 7, 9].includes(active)) renderFSIPanel($('panel'), markets, active);
+    if (active === 4) renderUnderwritingLab($('panel'));
     if (active === 5) {
       renderCR9Panel($('panel'));
       renderIRBLab($('panel'));
