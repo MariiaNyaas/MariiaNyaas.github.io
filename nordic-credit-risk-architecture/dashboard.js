@@ -176,6 +176,7 @@ function initialise(data) {
     if (active === 4) renderUnderwritingLab($('panel'));
     if (active === 6) renderMigrationLab($('panel'));
     if (active === 7) renderClassificationLab($('panel'));
+    if (active === 8) renderSectorLab($('panel'), markets);
     if (active === 5) {
       renderCR9Panel($('panel'));
       renderIRBLab($('panel'));
