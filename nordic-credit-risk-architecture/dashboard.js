@@ -16,7 +16,7 @@ const modules = [
   ['Credit Migration Intelligence', 'Track annual changes in the system-wide stock of nonperforming loans relative to gross loans. Transition matrices require matched borrower ratings at consecutive dates.', [npl]],
   ['High-Risk Exposures & Default', 'Review reported NPL stocks against conditions in the labour market. Cures, write-offs and inflows require separate stock-flow data.', [npl, unemployment]],
   ['Corporate & Sector Credit Risk', 'Compare manufacturing and export intensity alongside aggregate bank credit. Sector credit concentrations require exposure by industry.', ['NV.IND.MANF.ZS', 'NE.EXP.GNFS.ZS', credit]],
-  ['Stress Testing & Capital Resilience', 'Apply independent PD, LGD and EAD shocks to an illustrative portfolio. The calculator uses expected loss = EAD × PD × LGD. Historical capital-to-assets ratios are shown for context.', [capital, npl, growth]],
+  ['Stress Testing & Capital Resilience', 'Evaluate combined macroeconomic and credit-parameter shocks in an illustrative portfolio. Historical capital-to-assets ratios and quarterly FSI remain separate empirical context.', [capital, npl, growth]],
   ['ESG Credit Risk Transmission', 'Explore historical fossil-fuel energy dependence as context for transition risk. Quantifying credit losses requires borrower exposure and sensitivity data.', ['EG.USE.COMM.FO.ZS', 'NV.IND.MANF.ZS']],
   ['Regulatory & 2LoD Governance', 'Inspect series coverage, missing observations and source catalogue dates for the selected markets and period.']
 ];
@@ -38,7 +38,6 @@ function initialise(data) {
   let indicator;
   let selectedYear = years.at(-1);
   const thresholds = new Map();
-  const scenario = [100, 2, 40, 1, 10, 0];
   const controls = ['market', 'peer', 'start', 'end'];
   for (const id of controls) {
     const choices = ['market', 'peer'].includes(id) ? countries : years.map(year => [year, year]);
@@ -181,29 +180,7 @@ function initialise(data) {
       renderCR9Panel($('panel'));
       renderIRBLab($('panel'));
     }
-    if (active === 9) {
-      const labels = ['EAD (millions in the currency of your choice)', 'Baseline PD (%)', 'Baseline LGD (%)', 'PD shock (pp)', 'LGD shock (pp)', 'EAD shock (%)'];
-      $('panel').insertAdjacentHTML('beforeend', `<h3>Illustrative loss sensitivity</h3><form id="scenario">${labels.map((label, i) =>
-        `<label>${label}<input required type="number" step="any" min="${i < 3 ? 0 : -100}" ${i ? 'max="100"' : ''} value="${scenario[i]}"></label>`).join('')}</form><output id="loss"></output><p>Use the same currency for all scenario amounts. Uses a single 12-month PD and one performing exposure bucket. The decomposition applies PD, then LGD, then EAD. Interactions are allocated to the factor applied later. Outputs are sensitivity estimates, with no provisions, risk-weighted assets or capital-ratio projection.</p>`);
-      const update = () => {
-        $('scenario').querySelectorAll('input').forEach((input, i) => { scenario[i] = input.valueAsNumber; });
-        const [ead, pd, lgd, pdShock, lgdShock, eadShock] = scenario;
-        const stressedPD = pd + pdShock;
-        const stressedLGD = lgd + lgdShock;
-        const base = ead * (pd / 100) * (lgd / 100);
-        const stressedEAD = ead * (1 + eadShock / 100);
-        const afterPD = ead * (stressedPD / 100) * (lgd / 100);
-        const afterLGD = ead * (stressedPD / 100) * (stressedLGD / 100);
-        const stress = stressedEAD * (stressedPD / 100) * (stressedLGD / 100);
-        $('loss').textContent = $('scenario').checkValidity() && [base, stress, stressedEAD].every(Number.isFinite)
-          && [stressedPD, stressedLGD].every(v => v >= 0 && v <= 100)
-          ? `Baseline ${fmt(base)}m · Stressed ${fmt(stress)}m · Change ${fmt(stress - base)}m. Sequential contributions: PD ${fmt(afterPD - base)}m, LGD ${fmt(afterLGD - afterPD)}m, EAD ${fmt(stress - afterLGD)}m.`
-          : 'Enter valid exposures and keep baseline and stressed probabilities and loss rates within 0–100%.';
-      };
-      $('scenario').oninput = update;
-      $('scenario').onsubmit = event => event.preventDefault();
-      update();
-    }
+    if (active === 9) renderStressLab($('panel'));
     $('indicator').onchange = event => { indicator = event.target.value; draw(); $('indicator').focus(); };
     const selectYear = year => { selectedYear = year; draw(); $('year').focus(); };
     $('year').onchange = event => selectYear(Number(event.target.value));

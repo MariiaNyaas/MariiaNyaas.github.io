@@ -62,3 +62,8 @@ form select { width: 100%; min-width: 0; }
 .sector-lab caption { text-align:left; padding-block:.5em; }
 .sector-shortfall { background:#57343b; color:#ffe7e7; }
 .sector-covered { background:#25433d; color:#e4f8ea; }
+
+.stress-lab { border-top: 1px solid #536175; margin-top:24px; padding-top:20px; }
+.stress-lab form label { flex:1 1 200px; }
+.stress-lab input { min-width:0; width:100%; }
+.stress-lab caption { text-align:left; padding-block:.5em; }
