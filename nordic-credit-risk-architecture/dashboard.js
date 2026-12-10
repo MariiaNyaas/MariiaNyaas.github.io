@@ -181,6 +181,7 @@ function initialise(data) {
       renderIRBLab($('panel'));
     }
     if (active === 9) renderStressLab($('panel'));
+    if (active === 10) renderESGLab($('panel'), markets);
     $('indicator').onchange = event => { indicator = event.target.value; draw(); $('indicator').focus(); };
     const selectYear = year => { selectedYear = year; draw(); $('year').focus(); };
     $('year').onchange = event => selectYear(Number(event.target.value));
