@@ -72,3 +72,9 @@ form select { width: 100%; min-width: 0; }
 .esg-lab form label { flex:1 1 200px; }
 .esg-lab input { min-width:0; width:100%; }
 .esg-lab caption { text-align:left; padding-block:.5em; }
+
+.governance-lab { border-top:1px solid #536175; margin-top:24px; padding-top:20px; }
+.governance-lab form label { flex:1 1 200px; }
+.governance-lab caption { text-align:left; padding-block:.5em; }
+.governance-lab td { text-align:left; min-width:8em; }
+.governance-lab th { text-align:left; min-width:5em; }

@@ -18,7 +18,7 @@ const modules = [
   ['Corporate & Sector Credit Risk', 'Compare manufacturing and export intensity alongside aggregate bank credit. Sector credit concentrations require exposure by industry.', ['NV.IND.MANF.ZS', 'NE.EXP.GNFS.ZS', credit]],
   ['Stress Testing & Capital Resilience', 'Evaluate combined macroeconomic and credit-parameter shocks in an illustrative portfolio. Historical capital-to-assets ratios and quarterly FSI remain separate empirical context.', [capital, npl, growth]],
   ['ESG Credit Risk Transmission', 'Explore historical fossil-fuel energy dependence as context for transition risk. Quantifying credit losses requires borrower exposure and sensitivity data.', ['EG.USE.COMM.FO.ZS', 'NV.IND.MANF.ZS']],
-  ['Regulatory & 2LoD Governance', 'Inspect series coverage, missing observations and source catalogue dates for the selected markets and period.']
+  ['Regulatory & 2LoD Governance', 'Review source completeness, regulatory traceability, independent challenge and illustrative governance decisions.']
 ];
 const fmt = value => value == null ? '—' : value.toFixed(2);
 const delta = (a, b) => a == null || b == null ? null : a - b;
@@ -83,6 +83,7 @@ function initialise(data) {
         [source(key), series[key].source_updated, ...markets.map(code =>
           `${period.filter(year => value(key, code, year) !== null).length}/${period.length}`)]));
       renderFSIPanel($('panel'), markets, active);
+      renderGovernanceLab($('panel'), markets);
       $('status').textContent = '';
       return;
     }
