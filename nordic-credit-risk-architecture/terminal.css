@@ -78,3 +78,9 @@ form select { width: 100%; min-width: 0; }
 .governance-lab caption { text-align:left; padding-block:.5em; }
 .governance-lab td { text-align:left; min-width:8em; }
 .governance-lab th { text-align:left; min-width:5em; }
+
+.appetite-lab { border-top:1px solid #536175; margin-top:24px; padding-top:20px; }
+.appetite-lab form label { flex:1 1 200px; }
+.appetite-lab input { min-width:0; width:100%; }
+.appetite-lab caption { text-align:left; padding-block:.5em; }
+.appetite-lab meter { width:100%; min-width:6em; }

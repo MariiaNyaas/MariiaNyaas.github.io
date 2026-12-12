@@ -9,7 +9,7 @@ const capital = 'FB.BNK.CAPA.ZS';
 const modules = [
   ['Executive Risk Cockpit', 'Compare selected-year levels and annual changes across the primary and comparison markets.', [npl, unemployment, growth, credit]],
   ['Nordic Risk Landscape', 'Compare annual banking and macroeconomic indicators across markets. Breaks in lines identify missing observations.'],
-  ['Risk Appetite Calibration Lab', 'Compare illustrative upper thresholds on years with observations for both selected markets. A value equal to the threshold is excluded. Historical exceedances describe the sample and do not establish a risk appetite limit.', [npl, unemployment, credit]],
+  ['Risk Appetite Calibration Lab', 'Compare static and lagged historical calibration alternatives and hypothetical risk appetite boundaries.', [npl, unemployment, credit]],
   ['Early Warning Intelligence', 'Review labour, consumption, inflation and output signals alongside reported NPLs. Annual revised observations support retrospective monitoring.', [unemployment, 'NE.CON.PRVT.KD.ZG', 'FP.CPI.TOTL.ZG', growth, npl]],
   ['Credit Origination & Underwriting', 'Review lending-rate and household-demand context. Assessing approval rates, affordability, vintages and score cutoffs requires origination records.', [rates, 'NE.CON.PRVT.KD.ZG', unemployment]],
   ['Rating & IRB Diagnostics', 'Track reported system-wide NPL and capital ratios for context. PD calibration and rank-order validation require obligor predictions and realised outcomes.', [npl, capital]],
@@ -37,7 +37,6 @@ function initialise(data) {
   let active = 0;
   let indicator;
   let selectedYear = years.at(-1);
-  const thresholds = new Map();
   const controls = ['market', 'peer', 'start', 'end'];
   for (const id of controls) {
     const choices = ['market', 'peer'].includes(id) ? countries : years.map(year => [year, year]);
@@ -76,7 +75,6 @@ function initialise(data) {
       `<tr><th scope="row">${label}</th>${cells.map(cell => `<td>${cell}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     const source = key => `<a href="${series[key].source}">${series[key].label}</a>`;
     const header = markets.map(code => data.countries[code]);
-    const commonYears = key => period.filter(year => markets.every(code => value(key, code, year) !== null));
     $('panel').onclick = null;
     if (active === 11) {
       $('panel').innerHTML = table(['Series', 'Catalogue date', ...header], metrics.map(key =>
@@ -153,25 +151,7 @@ function initialise(data) {
         <p>Pearson correlation of annual percentage-point changes with contemporaneous or later changes in NPL. Each signal uses identical starting years across lags and selected markets. The table reports the sample size for each market. At least eight paired observations and positive variance in both series are required. The eight-pair rule is a display filter, and the coefficients remain exploratory. Revised data, serial dependence and multiple comparisons limit inference. No real-time or out-of-sample validation is performed.</p>
         ${table(['Signal and lead', ...header], rows)}`);
     }
-    if (active === 2) {
-      const yearsWithData = commonYears(indicator);
-      const threshold = thresholds.get(indicator) ?? '';
-      $('panel').insertAdjacentHTML('beforeend', `<label>Illustrative threshold (%)<input id="threshold" type="number" step="any" value="${threshold}"></label><p>Common coverage: ${yearsWithData.length} of ${period.length} selected years.</p><output id="breaches"></output>`);
-      const update = () => {
-        const cutoff = $('threshold').valueAsNumber;
-        thresholds.set(indicator, Number.isFinite(cutoff) ? cutoff : '');
-        if (!yearsWithData.length) {
-          $('breaches').textContent = 'No common observations in the selected period.';
-          return;
-        }
-        $('breaches').textContent = Number.isFinite(cutoff) ? markets.map(code => {
-          const count = yearsWithData.filter(year => value(indicator, code, year) > cutoff).length;
-          return `${data.countries[code]}: ${count}/${yearsWithData.length} years (${fmt(100 * count / yearsWithData.length)}%) above threshold`;
-        }).join(' · ') : 'Enter a threshold for this indicator.';
-      };
-      $('threshold').oninput = update;
-      update();
-    }
+    if (active === 2) renderAppetiteLab($('panel'), data, markets, period, indicator);
     if ([0, 1, 5, 7, 9].includes(active)) renderFSIPanel($('panel'), markets, active);
     if (active === 4) renderUnderwritingLab($('panel'));
     if (active === 6) renderMigrationLab($('panel'));
