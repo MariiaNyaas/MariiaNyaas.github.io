@@ -1,0 +1,7 @@
+{
+  "source": "https://stats.bis.org/api/v2/structure/dataflow/BIS/WS_DSR/1.0?references=all",
+  "retrieved": "2026-12-13",
+  "urn": "urn:sdmx:org.sdmx.infomodel.codelist.Code=BIS:CL_BIS_UNIT(1.0).367",
+  "code": "367",
+  "label": "Per cent"
+}

@@ -121,36 +121,7 @@ function initialise(data) {
       <h3>${selectedYear} market comparison</h3><p>Annual changes use the previous calendar year, even when it precedes the selected range.</p>${snapshot}
       <details id="history"><summary>Historical observations</summary>${table(['Year', ...header], period.map(year =>
         [year, ...markets.map(code => fmt(value(indicator, code, year)))]))}</details>`;
-    if (active === 3) {
-      const lags = [0, 1, 2];
-      const annualChange = (key, code, year) => delta(value(key, code, year), value(key, code, year - 1));
-      const rows = metrics.filter(key => key !== npl).flatMap(key => {
-        const comparable = period.slice(1, -2).filter(year => markets.every(code =>
-          annualChange(key, code, year) !== null &&
-          lags.every(lag => annualChange(npl, code, year + lag) !== null)));
-        return lags.map(lag => [
-          `${series[key].label} · ${lag}y lead`,
-          ...markets.map(code => {
-            const pairs = comparable.map(year => [
-              annualChange(key, code, year), annualChange(npl, code, year + lag)
-            ]);
-          const count = pairs.length;
-          if (count < 8) return `— (n=${count})`;
-          const mean = column => pairs.reduce((sum, pair) => sum + pair[column], 0) / count;
-          const a = mean(0);
-          const b = mean(1);
-          const centred = pairs.map(([left, right]) => [left - a, right - b]);
-          const ss = column => centred.reduce((sum, row) => sum + row[column] ** 2, 0);
-          const denominator = Math.sqrt(ss(0) * ss(1));
-          const covariance = centred.reduce((sum, [left, right]) => sum + left * right, 0);
-          return `${fmt(denominator > 0 ? covariance / denominator : null)} (n=${count})`;
-        })
-        ]);
-      });
-      $('panel').insertAdjacentHTML('beforeend', `<h3>Lead–lag diagnostics</h3>
-        <p>Pearson correlation of annual percentage-point changes with contemporaneous or later changes in NPL. Each signal uses identical starting years across lags and selected markets. The table reports the sample size for each market. At least eight paired observations and positive variance in both series are required. The eight-pair rule is a display filter, and the coefficients remain exploratory. Revised data, serial dependence and multiple comparisons limit inference. No real-time or out-of-sample validation is performed.</p>
-        ${table(['Signal and lead', ...header], rows)}`);
-    }
+    if (active === 3) renderWarningLab($('panel'), data, markets, period);
     if (active === 2) renderAppetiteLab($('panel'), data, markets, period, indicator);
     if ([0, 1, 5, 7, 9].includes(active)) renderFSIPanel($('panel'), markets, active);
     if (active === 4) renderUnderwritingLab($('panel'));
