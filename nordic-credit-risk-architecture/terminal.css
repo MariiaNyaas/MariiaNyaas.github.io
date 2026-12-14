@@ -89,3 +89,8 @@ form select { width: 100%; min-width: 0; }
 .warning-lab form label { flex:1 1 200px; }
 .warning-lab input { min-width:0; width:100%; }
 .warning-lab caption { text-align:left; padding-block:.5em; }
+
+.landscape-lab { border-top:1px solid #536175; padding-top:20px; margin-top:24px; }
+.landscape-lab form label { flex:1 1 200px; }
+.landscape-lab caption { text-align:left; padding-block:.5em; }
+.landscape-lab canvas { display:block; width:100%; height:auto; margin-block:12px; }

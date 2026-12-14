@@ -122,6 +122,7 @@ function initialise(data) {
       <details id="history"><summary>Historical observations</summary>${table(['Year', ...header], period.map(year =>
         [year, ...markets.map(code => fmt(value(indicator, code, year)))]))}</details>`;
     if (active === 3) renderWarningLab($('panel'), data, markets, period);
+    if (active === 1) renderLandscapeLab($('panel'), data, markets, period, selectedYear);
     if (active === 2) renderAppetiteLab($('panel'), data, markets, period, indicator);
     if ([0, 1, 5, 7, 9].includes(active)) renderFSIPanel($('panel'), markets, active);
     if (active === 4) renderUnderwritingLab($('panel'));

@@ -1,0 +1,84 @@
+{
+  "credit": {
+    "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_TC/2.0/Q.DK+FI+NO+SE.H+N.A.M.770+XDC.A?startPeriod=2008-Q1&endPeriod=2025-Q4",
+    "retrieved": "2026-12-14",
+    "apiResponseSha256": "348074435c641a1814dbb50cd3724ece58ea7cbbf451dd59555c9ff86204c626",
+    "observedCells": 1152,
+    "metadataOnlyRows": 16,
+    "v1Crosscheck": 1152,
+    "distinctMetadata": {
+      "TITLE_TS": [
+        "Denmark - Credit to Households and NPISHs from All sectors at Market value - Percentage of GDP - Adjusted for breaks",
+        "Denmark - Credit to Households and NPISHs from All sectors at Market value - domestic currency - Adjusted for breaks",
+        "Denmark - Credit to Non-financial corporations from All sectors at Market value - Percentage of GDP - Adjusted for breaks",
+        "Denmark - Credit to Non-financial corporations from All sectors at Market value - domestic currency - Adjusted for breaks",
+        "Finland - Credit to Households and NPISHs from All sectors at Market value - Percentage of GDP - Adjusted for breaks",
+        "Finland - Credit to Households and NPISHs from All sectors at Market value - domestic currency - Adjusted for breaks",
+        "Finland - Credit to Non-financial corporations from All sectors at Market value - Percentage of GDP - Adjusted for breaks",
+        "Finland - Credit to Non-financial corporations from All sectors at Market value - domestic currency - Adjusted for breaks",
+        "Norway - Credit to Households and NPISHs from All sectors at Market value - Percentage of GDP - Adjusted for breaks",
+        "Norway - Credit to Households and NPISHs from All sectors at Market value - domestic currency - Adjusted for breaks",
+        "Norway - Credit to Non-financial corporations from All sectors at Market value - Percentage of GDP - Adjusted for breaks",
+        "Norway - Credit to Non-financial corporations from All sectors at Market value - domestic currency - Adjusted for breaks",
+        "Sweden - Credit to Households and NPISHs from All sectors at Market value - Percentage of GDP - Adjusted for breaks",
+        "Sweden - Credit to Households and NPISHs from All sectors at Market value - domestic currency - Adjusted for breaks",
+        "Sweden - Credit to Non-financial corporations from All sectors at Market value - Percentage of GDP - Adjusted for breaks",
+        "Sweden - Credit to Non-financial corporations from All sectors at Market value - domestic currency - Adjusted for breaks"
+      ]
+    },
+    "decimalSource": "v1 API; v2 TC observation decimals omitted"
+  },
+  "rates": {
+    "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.DK+FI+NO+SE+XM?startPeriod=2008-01&endPeriod=2025-12",
+    "retrieved": "2026-12-14",
+    "apiResponseSha256": "9cf219c1e45dff27bbeae21e35045308beb6edc1f24452eba4fed88cd89529e2",
+    "observedCells": 864,
+    "metadataOnlyRows": 0,
+    "v1Crosscheck": 864,
+    "distinctMetadata": {
+      "TITLE": [
+        " Central bank policy rates - Denmark - Monthly - End of period",
+        " Central bank policy rates - Euro area - Monthly - End of period",
+        " Central bank policy rates - Norway - Monthly - End of period",
+        " Central bank policy rates - Sweden - Monthly - End of period"
+      ],
+      "COMPILATION": [
+        "From 1 April 1992 onwards: interest rate of the certificates of deposits; from  2 Jan 1979 to 31 Mar 1992: official discount rate; from 1 Jan 1946 to 1 Jan 1979: discount rate.",
+        "From 1 Jun 1994 onwards: Central Bank fixed repo/reversed repo rate; from 30 Jan 1987 to 31 May 1994: marginal rate; from 1 Jan 1946 to 29 Jan 1987: discount rate. ",
+        "From 11 Jun 1993 onwards: official deposit facility rate; from 3 Mar 1986 to 10 Jun 1993 official credit facility rate.",
+        "From 18 Sep 2024 onwards: official central bank steering rate is the deposit facility rate, fixed rate; from 15 Oct 2008 to 17 Sep 2024: official central bank liquidity providing, main refinancing operations, fixed rate; from 28 Jun 2000 to 14 Oct 2008: official central bank liquidity providing, main refinancing operations, minimum bid rate; from 5 Jan 1999 to 27 Jun 2000: official central bank liquidity providing, main refinancing operations, fixed rate."
+      ],
+      "SOURCE_REF": [
+        "Danmarks Nationalbank",
+        "European Central Bank",
+        "Norges Bank",
+        "Sveriges Riksbank"
+      ]
+    },
+    "decimalSource": "v2 API"
+  },
+  "dsr-nfc": {
+    "url": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_DSR/1.0/Q.DK+FI+NO+SE.N?startPeriod=2008-Q1&endPeriod=2025-Q4",
+    "retrieved": "2026-12-14",
+    "apiResponseSha256": "dfb187677ece197e96b9d9e7771ba5602765c14443095a457e1692c53caf2f64",
+    "observedCells": 288,
+    "metadataOnlyRows": 0,
+    "v1Crosscheck": 288,
+    "distinctMetadata": {
+      "TITLE_TS": [
+        "Denmark - Non-financial corporations",
+        "Finland - Non-financial corporations",
+        "Norway - Non-financial corporations",
+        "Sweden - Non-financial corporations"
+      ]
+    },
+    "decimalSource": "v2 API"
+  },
+  "units": {
+    "367": "Per cent",
+    "368": "Per cent per year",
+    "currencyMultiplier": 9,
+    "source": "https://stats.bis.org/api/v2/structure/dataflow/BIS/WS_CBPOL/1.0?references=all",
+    "terms": "https://data.bis.org/help/legal"
+  }
+}
