@@ -414,7 +414,8 @@ h3{font:400 clamp(1.72rem,2.1vw,2.25rem)/1.04 var(--serif);letter-spacing:-.028e
 
 /* A pointer-only alternative if scripts are unavailable in a document viewer. */
 #soft, .lookzones, .basic-hint {display:none}
-#portrait.on[data-mode=soft] #soft{display:block}
+#portrait.on[data-mode=soft] #soft{display:block;filter:none}
+#portrait.on[data-mode=soft]{mask-image:none;-webkit-mask-image:none}
 html:not(.scripted) :is(#ask,#motion,#estimate,.tools,.filters,.menu){display:none}
 html:not(.scripted) .basic-hint{display:block;text-align:center;font:italic 1.2rem/1.3 var(--serif);color:#c7b89f}
 @media(max-width:760px){html:not(.scripted) .basic-hint{grid-row:2;grid-column:1/-1;padding-bottom:.5rem}}
@@ -712,8 +713,12 @@ if('PointerEvent' in window){
  for(const ev of ['mousemove','mousedown','touchstart','touchmove'])document.addEventListener(ev,face,opts);
  for(const ev of ['mouseup','touchend'])document.addEventListener(ev,release,opts);
 }
-root.addEventListener('mouseleave',reset);
-window.addEventListener('blur',reset);
+root.addEventListener('mouseleave',e=>{
+ if(e.relatedTarget || !document.hasFocus())return;
+ reset()
+});
+// Preserve the last pose when tab focus changes without a pointer exit.
+window.addEventListener('blur',()=>{press=null});
 window.addEventListener('scroll',()=>{if(lastPoint)aim(lastPoint.x,lastPoint.y)},opts);
 scene.addEventListener('focusin',e=>{if(e.target.matches('.discipline:focus-visible')){const b=e.target.getBoundingClientRect();aim(b.left+b.width/2,b.top+b.height/2)}});
 scene.addEventListener('focusout',()=>{if(!lastPoint)reset()});
@@ -739,6 +744,11 @@ function softwareRenderer(targetCanvas,vertices,topology,tex){
  const texture=source.getContext('2d',{willReadFrequently:true});
  texture.drawImage(tex,0,0,tw,th);
  const pixels=texture.getImageData(0,0,tw,th).data;
+ // Apply the display tone once so the moving canvas needs no GPU filter.
+ for(let i=0;i<pixels.length;i+=4){
+   const y=.2126*pixels[i]+.7152*pixels[i+1]+.0722*pixels[i+2];
+   for(let k=i;k<i+3;k++)pixels[k]=(.82*pixels[k]+.18*y)*1.0176-7.65
+ }
  const [cols,head,neck]=topology,step=3,list=[],faces=[];
  function surface(start,rows){
    let last=-1;
@@ -762,7 +772,7 @@ function softwareRenderer(targetCanvas,vertices,topology,tex){
  surface(0,head);surface(head,neck);
  const v=Float32Array.from(list),indices=Uint32Array.from(faces),xyz=new Float32Array(v.length);
  const rad=Math.PI/180;
- let N=0,image,color,depth;
+ let N=0,image,color,depth,alpha;
  const rgb=new Float64Array(3);
  function sample(u,v,w){
    u-=.5; v-=.5;
@@ -773,10 +783,15 @@ function softwareRenderer(targetCanvas,vertices,topology,tex){
      rgb[k]+=pixels[i+k]*w0+pixels[i+k+4]*w1+pixels[j+k]*w2+pixels[j+k+4]*w3;
  }
  return function draw([yaw,pitch,roll]){
-   const size=Math.max(220,Math.min(520,Math.round((targetCanvas.clientWidth||480)*Math.min(2,window.devicePixelRatio||1))));
+   const size=Math.max(220,Math.min(600,Math.round((targetCanvas.clientWidth||480)*Math.min(2,Math.max(1.15,window.devicePixelRatio||1)))));
    if(N!==size){
      N=targetCanvas.width=targetCanvas.height=size;
-     image=ctx.createImageData(N,N);color=image.data;depth=new Float32Array(N*N)
+     image=ctx.createImageData(N,N);color=image.data;depth=new Float32Array(N*N);
+     alpha=new Uint8ClampedArray(N);
+     for(let i=0;i<N;i++){
+       const y=i/N;
+       alpha[i]=y<=.75?255:y<.83?255-85*(y-.75)/.08:170*(.93-y)/.1
+     }
    }
    depth.fill(-Infinity);color.fill(0);
    const scale=N/1100;
@@ -814,10 +829,11 @@ function softwareRenderer(targetCanvas,vertices,topology,tex){
          rgb[0]=rgb[1]=rgb[2]=0;
          if(blend<1)sample(v[a+3]*A+v[b+3]*B+v[c+3]*C,v[a+4]*A+v[b+4]*B+v[c+4]*C,(1-blend)*shade);
          if(blend>0)sample(v[a+5]*A+v[b+5]*B+v[c+5]*C,v[a+6]*A+v[b+6]*B+v[c+6]*C,blend*shade);
-         const q=pos*4;color[q]=rgb[0];color[q+1]=rgb[1];color[q+2]=rgb[2];color[q+3]=255;
+         const q=pos*4;color[q]=rgb[0];color[q+1]=rgb[1];color[q+2]=rgb[2];color[q+3]=alpha[row];
        }
      }
    }
+   if(!color[((N>>1)*N+(N>>1))*4+3])throw Error('Incomplete frame');
    ctx.putImageData(image,0,0);
  };
 }
@@ -894,6 +910,12 @@ async function init(){
    }
  }
  held={vertices:v,tex};
+ // Draw the 3D mesh directly into a persistent pixel buffer. This avoids
+ // intermittent transparent layers in hardware-composited browser tabs.
+ try{
+   const painter=softwareRenderer($('soft'),v,atlas.topology,tex);
+   ready(painter,'soft');return
+ }catch{}
  // Render offscreen. Only present a finished frame to the masked portrait.
  const canvas=document.createElement('canvas');
  const gl=canvas.getContext('webgl2',{antialias:true,alpha:true,depth:true,premultipliedAlpha:false,preserveDrawingBuffer:true});
