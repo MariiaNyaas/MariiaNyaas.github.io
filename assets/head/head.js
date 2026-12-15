@@ -1,8 +1,25 @@
 (() => {
 'use strict';
-const scene=document.getElementById('research');
+const scene=document.getElementById('art-capital');
 const stage=scene?.querySelector('.research-portrait');
 if(!stage)return;
+const artNote=document.getElementById('art-note'),motto=artNote.textContent;
+const replies=['The plinth is extra.','I last changed hands in antiquity.','I have reservations about the reserve.','I was told the market was liquid.'];
+let turn=0,restoreNote;
+function appraise(){
+  clearTimeout(restoreNote);
+  artNote.textContent=replies[turn++%replies.length];
+  restoreNote=setTimeout(()=>{artNote.textContent=motto},4800);
+}
+document.getElementById('ask-art').addEventListener('click',appraise);
+const bust=document.getElementById('appraise');
+let origin=null;
+bust.addEventListener('pointerdown',e=>{origin=[e.clientX,e.clientY]});
+bust.addEventListener('click',e=>{
+  if(!e.detail||!origin||Math.hypot(e.clientX-origin[0],e.clientY-origin[1])<9)appraise();
+  origin=null;
+});
+
 const model=stage.querySelector('.rp-model'),rendered=stage.querySelector('.rp-frame');
 const root=document.documentElement,reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const isPaused=()=>root.dataset.still==='true'||(root.dataset.still!=='false'&&reduced.matches);
@@ -56,7 +73,7 @@ function reset(){
 function face(e){
   if(paused||e.isPrimary===false)return;
   const touch=e.pointerType==='touch'||e.type.startsWith('touch');
-  if(touch&&!stage.contains(e.target))return;
+  if(touch&&!stage.parentElement.contains(e.target))return;
   const pt=e.touches?.[0]||e,x=pt.clientX,y=pt.clientY;
   if(!Number.isFinite(x)||!Number.isFinite(y))return;
   clearTimeout(resetTouch);
