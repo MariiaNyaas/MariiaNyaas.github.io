@@ -1,128 +1,815 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Independent financial, credit risk and economic intelligence research by Mariia Nyaas.">
-<title>Mariia Nyaas | Financial & Risk Intelligence</title>
-<style>
-:root{--bg:#0e1929;--panel:#152439;--panel2:#1b2b42;--gold:#ceb382;--text:#f4f1eb;--muted:#acb8c6;--line:#354358;--cyan:#85b8c7}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}.container{max-width:1170px;margin:auto;padding:0 28px}.top{border-bottom:1px solid var(--line)}.nav{min-height:84px;display:flex;justify-content:space-between;align-items:center;gap:25px}.brand{font-family:Georgia,serif;letter-spacing:.09em;font-size:21px;color:var(--gold)}.links{display:flex;gap:28px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.links a:hover{color:var(--gold)}.eyebrow{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}.hero{padding:104px 0 94px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:470px;height:470px;border:1px solid #334256;border-radius:50%;right:-160px;top:-100px;box-shadow:0 0 0 80px #101e2e,0 0 0 81px #27374d;pointer-events:none;opacity:.6}h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:400}h1{font-size:clamp(43px,5.8vw,77px);line-height:1.12;letter-spacing:-.035em;margin:22px 0 22px;max-width:860px}h1 em{color:var(--gold);font-style:normal}.lead{max-width:670px;color:var(--muted);font-size:17px;margin:0 0 34px}.btn{display:inline-block;padding:13px 22px;border:1px solid var(--gold);color:var(--gold);letter-spacing:.09em;text-transform:uppercase;font-size:11px;font-weight:700}.btn:hover{background:var(--gold);color:var(--bg)}.section{padding:72px 0}.section-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:30px}.section h2{font-size:clamp(30px,3vw,45px);margin:8px 0}.note{color:var(--muted);font-size:13px;max-width:360px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:var(--panel);border:1px solid var(--line);padding:28px;min-height:234px;display:flex;flex-direction:column;transition:transform .2s,border .2s}.card:hover{border-color:var(--gold);transform:translateY(-3px)}.number{font-size:11px;color:var(--gold);letter-spacing:.18em}.card h3{font-size:26px;line-height:1.2;margin:25px 0 9px}.card p{color:var(--muted);font-size:13px;margin:0 0 19px}.card .foot{color:var(--gold);font-size:11px;letter-spacing:.08em;margin-top:auto;text-transform:uppercase}.research{background:#111e30;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.projects{display:grid;grid-template-columns:1fr 1fr;gap:16px}.project{border:1px solid var(--line);background:var(--panel2);padding:30px;min-height:235px}.project .tag{color:var(--gold);font-size:10px;letter-spacing:.16em;text-transform:uppercase}.project h3{font-size:27px;margin:23px 0 9px}.project p{color:var(--muted);font-size:14px;margin:0 0 20px}.project a{border-bottom:1px solid var(--gold);color:var(--gold);font-size:12px;padding-bottom:4px}.project a:hover{color:#fff}.about{max-width:800px;color:var(--muted);font-size:15px}.connect{border-top:1px solid var(--line);background:linear-gradient(135deg,#101d30 0%,#0e1929 70%);text-align:center}.connect-inner{max-width:740px;margin:auto}.connect h2{font-size:clamp(34px,4vw,56px);line-height:1.16;margin:17px 0 22px}.connect .intro{font-size:16px;color:var(--muted);margin:0 auto 29px;max-width:620px}.connect .btn{margin-bottom:20px}.connect .email-link{color:var(--gold);font-size:13px;border-bottom:1px solid #66583f;word-break:break-word}.footer{border-top:1px solid var(--line);padding:30px 0 45px;color:var(--muted);font-size:12px}.footerinner{display:flex;justify-content:space-between;gap:15px}.footer a{color:var(--gold)}@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.hero{padding:76px 0}.hero:after{opacity:.2}}@media(max-width:600px){.container{padding:0 18px}.nav{min-height:70px}.brand{font-size:16px}.links{gap:12px;font-size:10px}.grid,.projects{grid-template-columns:1fr}.card{min-height:180px}.section{padding:48px 0}.hero{padding:56px 0}.section-heading,.footerinner{display:block}.note{margin-top:10px}}
-.card:focus-visible{outline:2px solid var(--gold)}.card .foot{display:flex;justify-content:space-between;align-items:center}
-/* Unified latest-research editorial list: deliberately capped at ten */
-.latest-list{border-top:1px solid var(--line)}
-.latest-item{display:grid;grid-template-columns:110px minmax(0,1fr) 190px 26px;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding:20px 10px;transition:background .2s}
-.latest-item:hover{background:var(--panel)}
-.latest-number{font-size:11px;letter-spacing:.13em;color:var(--gold)}
-.latest-heading{font:400 22px/1.25 Georgia,serif;margin:0 0 4px}
-.latest-summary{font-size:12px;color:var(--muted);margin:0}
-.latest-domain{font-size:11px;letter-spacing:.06em;color:var(--muted);text-align:right}
-.latest-arrow{color:var(--gold);text-align:right;font-size:18px}
-.latest-bottom{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:28px;flex-wrap:wrap}
-.latest-bottom .note{max-width:520px;margin:0}
-.latest-fallback{color:var(--muted);padding:24px 0}
-@media(max-width:760px){.latest-item{grid-template-columns:64px 1fr 22px;gap:10px}.latest-domain{grid-column:2;text-align:left;grid-row:2}.latest-arrow{grid-column:3;grid-row:1}.latest-heading{font-size:20px}.latest-number{grid-row:1}}
+<meta charset="utf-8">
+<title>Mariia Nyaas — Financial &amp; Risk Intelligence</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="canonical" href="https://mariianyaas.github.io/">
+<link rel="preload" as="image" href="/assets/observer-v42/observer.webp">
+<meta property="og:title" content="Mariia Nyaas — Financial &amp; Risk Intelligence">
+<meta property="og:description" content="Independent research on credit, finance, governance and the economics of art.">
+<meta property="og:url" content="https://mariianyaas.github.io/">
+<meta name="theme-color" content="#08090a">
+<meta name="description" content="Independent research by Mariia Nyaas on credit, finance, governance and the economics of art.">
+<link rel="icon" href="data:,">
+<style>@font-face{font-family:'Observer';font-weight:400;font-style:normal;font-display:swap;src:url(/assets/observer-v42/cormorant.woff) format('woff')}
+@font-face{font-family:'Observer';font-weight:400;font-style:italic;font-display:swap;src:url(/assets/observer-v42/cormorant-italic.woff) format('woff')}
+@font-face{font-family:'DM Sans';font-weight:400;font-style:normal;font-display:swap;src:url(/assets/observer-v42/dm-sans.woff) format('woff')}
+/*Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
 
-/* Art & Capital: discreet embossed-navy special interest; isolated from core disciplines */
-.art-special{padding:46px 0 74px}.art-special-panel{position:relative;isolation:isolate;overflow:hidden;border:1px solid #536077;border-radius:16px;padding:55px 58px;background:radial-gradient(ellipse at 83% 27%,rgba(64,85,108,.28),transparent 51%),repeating-radial-gradient(ellipse at 96% 8%,transparent 0 13px,rgba(156,176,196,.065) 14px,transparent 15px,rgba(0,0,0,.14) 17px,transparent 20px),linear-gradient(130deg,#0a1422,#101e30 60%,#081321);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 20px 50px rgba(0,0,0,.12)}.art-special-panel:after{content:"";position:absolute;z-index:-1;right:-12%;top:-95%;width:76%;height:245%;transform:rotate(30deg);border-radius:50%;border:1px solid rgba(206,179,130,.16);box-shadow:0 0 0 27px rgba(150,174,195,.025),0 0 0 65px rgba(150,174,195,.018),0 0 0 104px rgba(150,174,195,.015);pointer-events:none}.art-special .eyebrow{letter-spacing:.29em}.art-special h2{font-size:clamp(37px,4.5vw,60px);line-height:1.13;margin:22px 0 17px}.art-special .art-subtitle{font:400 clamp(19px,2.2vw,27px)/1.35 Georgia,serif;color:#e9dcc7;margin:0 0 16px}.art-special .art-description{max-width:690px;font-size:15px;color:#c0c9d2;margin:0 0 30px}.art-special .btn{border-radius:4px}.art-special .art-annotation{color:#9caaba;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-top:24px}@media(max-width:600px){.art-special{padding:30px 0 50px}.art-special-panel{padding:35px 24px}.art-special h2{font-size:37px}}
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
 
-/* Nordic monitor — tactile animated leather, quietly integrated with portfolio */
-.nordic-feature-section{padding:34px 0 68px;border-bottom:1px solid var(--line)}
-.nordic-feature{position:relative;isolation:isolate;display:flex;justify-content:space-between;align-items:center;gap:32px;overflow:hidden;min-height:295px;padding:45px 56px;border:1px solid #526074;border-radius:14px;background:radial-gradient(ellipse at 79% 20%,#27364a 0%,transparent 46%),linear-gradient(125deg,#091320,#13243a 53%,#071321);box-shadow:0 24px 65px #050c1738,inset 0 1px #e3c99724;transition:border-color .3s,transform .35s,box-shadow .35s}
-.nordic-feature::before{content:"";position:absolute;z-index:-1;inset:-55%;background:repeating-radial-gradient(ellipse at 63% 43%,transparent 0 8px,#c8d4dc0a 9px,transparent 10px,#0000001c 13px,transparent 17px),radial-gradient(ellipse at 70% 55%,#b0c0d019,transparent 40%);transform:translate3d(-2%,0,0) rotate(-7deg);animation:nordic-leather-drift 23s ease-in-out infinite alternate;pointer-events:none}
-.nordic-feature::after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(108deg,transparent 14%,#d5c09b12 44%,transparent 66%);background-size:230% 100%;animation:nordic-sheen 16s ease-in-out infinite;pointer-events:none}
-.leather-grain{position:absolute;inset:0;z-index:-1;opacity:.24;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
-.nordic-feature:hover,.nordic-feature:focus-visible{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 28px 75px #050c1766,inset 0 1px #e3c99735}
-.nordic-feature-copy{display:flex;flex-direction:column;align-items:flex-start;max-width:650px;position:relative;z-index:1}.nordic-feature-title{font:400 clamp(31px,3.6vw,49px)/1.12 Georgia,serif;letter-spacing:-.02em;margin:15px 0;color:var(--text)}.nordic-feature-desc{font-size:13px;color:var(--muted);max-width:470px}.nordic-feature-link{margin-top:24px;color:var(--gold);font-size:11px;letter-spacing:.13em;text-transform:uppercase;border-bottom:1px solid #ceb38275;padding-bottom:5px}.nordic-feature-link span{margin-left:12px}
-.nordic-feature-mark{width:210px;height:210px;flex:0 0 210px;position:relative;display:grid;place-items:center}.nordic-orbit{position:absolute;border:1px solid #ceb38245;border-radius:50%;inset:14px;animation:nordic-orbit-breathe 11s ease-in-out infinite alternate}.nordic-orbit-two{inset:38px;border-color:#ceb38265;animation-delay:-3s}.nordic-orbit-three{inset:62px;border-color:#ceb38285;animation-delay:-6s}.nordic-orbit-center{color:var(--gold);font:15px Georgia,serif;letter-spacing:.15em}
-@keyframes nordic-leather-drift{from{transform:translate3d(-3%,0,0) rotate(-7deg)}to{transform:translate3d(5%,2%,0) rotate(5deg)}}@keyframes nordic-sheen{0%,20%{background-position:110% 0}75%,100%{background-position:-110% 0}}@keyframes nordic-orbit-breathe{from{transform:scale(.94);opacity:.48}to{transform:scale(1.07);opacity:.95}}
-@media(max-width:700px){.nordic-feature-section{padding:22px 0 44px}.nordic-feature{min-height:280px;padding:33px 27px}.nordic-feature-mark{position:absolute;right:-80px;top:25px;opacity:.28}.nordic-feature-copy{max-width:100%}.nordic-feature-title{font-size:35px}}
-@media(prefers-reduced-motion:reduce){.nordic-feature::before,.nordic-feature::after,.nordic-orbit{animation:none}.nordic-feature:hover{transform:none}}
 
-/* Animated leather-inspired feature: a moving surface, not a static emblem. */
-.nordic-feature{isolation:isolate;background:radial-gradient(ellipse at 78% 48%,#244568 0%,#142b49 38%,#101f34 77%,#0d192b 100%);background-size:100% 100%;overflow:hidden}
-.nordic-feature::before{z-index:-1;inset:-70%;opacity:.85;background:
-repeating-radial-gradient(ellipse 48% 34% at 69% 49%,transparent 0 9px,#b3c5d217 10px,#06132355 13px,transparent 19px,#d7bd8730 22px,transparent 28px),
-radial-gradient(ellipse at 67% 49%,#6887a433,transparent 49%);
-animation:nordic-leather-flow 12s ease-in-out infinite alternate;will-change:transform}
-.nordic-feature::after{z-index:-1;background:linear-gradient(110deg,transparent 15%,#e2c99908 35%,#f2d7a52c 49%,#e2c99908 62%,transparent 85%);background-size:260% 100%;animation:nordic-leather-glint 8s ease-in-out infinite}
-.nordic-feature .leather-grain{z-index:-1;opacity:.34;animation:nordic-grain-shift 9s ease-in-out infinite alternate}
-.nordic-feature-copy{max-width:680px}
-@keyframes nordic-leather-flow{0%{transform:translate3d(-7%,-3%,0) rotate(-10deg) scale(1)}50%{transform:translate3d(1%,3%,0) rotate(0deg) scale(1.06)}100%{transform:translate3d(9%,-2%,0) rotate(9deg) scale(1.12)}}
-@keyframes nordic-leather-glint{0%{background-position:110% 0}100%{background-position:-110% 0}}
-@keyframes nordic-grain-shift{from{transform:translate3d(-1%,0,0) scale(1.03)}to{transform:translate3d(1%,1%,0) scale(1.06)}}
-@media(prefers-reduced-motion:reduce){.nordic-feature::before,.nordic-feature::after,.nordic-feature .leather-grain{animation:none}}
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
 
-/* Angel-dust art silhouettes: restrained crossfades inspired by public-domain masterworks. */
-.art-special-panel{min-height:385px}
-.art-special-panel > :not(.art-ghost-gallery){position:relative;z-index:2}
-.art-ghost-gallery{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;mask-image:linear-gradient(90deg,transparent 23%,#000 62%);-webkit-mask-image:linear-gradient(90deg,transparent 23%,#000 62%)}
-.art-ghost{position:absolute;width:56%;height:110%;right:-2%;top:-5%;opacity:0;filter:blur(2.6px) drop-shadow(0 0 18px #e8d5c566);transform:translate3d(16px,0,0) scale(1.04);animation:art-ghost-dissolve 27s ease-in-out infinite;will-change:opacity,transform}
-.art-ghost-wave{animation-delay:0s}.art-ghost-stars{animation-delay:-18s}.art-ghost-portrait{animation-delay:-9s}
-@keyframes art-ghost-dissolve{0%,6%,100%{opacity:0;transform:translate3d(18px,6px,0) scale(1.04)}17%,27%{opacity:.19;transform:translate3d(0,0,0) scale(1)}35%,40%{opacity:0;transform:translate3d(-12px,-5px,0) scale(1.03)}}
-@media(max-width:700px){.art-ghost-gallery{mask-image:linear-gradient(90deg,transparent 5%,#000 80%);-webkit-mask-image:linear-gradient(90deg,transparent 5%,#000 80%)}.art-ghost{width:88%;right:-26%;opacity:0}.art-special-panel{min-height:400px}}
-@media(prefers-reduced-motion:reduce){.art-ghost{animation:none;opacity:0}.art-ghost-wave{opacity:.10;transform:none}}
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
 
-/* Matched liquid-metal call-to-action pair — restrained continuous motion. */
-.connect-actions{display:flex;flex-direction:column;align-items:center;gap:15px;margin-top:31px}
-.connect-liquid-btn{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;overflow:hidden;width:min(100%,445px);min-height:67px;padding:17px 24px;border:1px solid rgba(216,192,143,.8);border-radius:999px;background:linear-gradient(115deg,#0d1b2c,#1a3042 52%,#101f30);box-shadow:inset 0 1px 0 #fff2,0 8px 30px #0003;color:#e9d6aa;text-decoration:none!important;text-align:center;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
-.connect-liquid-btn::before{content:"";position:absolute;z-index:-1;inset:-140% -75%;background:conic-gradient(from 0deg at 50% 50%,transparent 0deg,rgba(218,192,147,.07) 40deg,rgba(193,216,220,.2) 82deg,rgba(232,200,151,.12) 112deg,transparent 180deg,rgba(145,185,197,.12) 265deg,transparent 360deg);animation:connect-liquid-orbit 15s linear infinite;pointer-events:none}
-.connect-liquid-btn::after{content:"";position:absolute;z-index:-1;inset:0;background:repeating-radial-gradient(ellipse at 60% 90%,transparent 0 10px,rgba(217,198,165,.075) 11px,transparent 13px,rgba(12,25,40,.12) 17px,transparent 23px),linear-gradient(108deg,transparent 20%,rgba(242,222,179,.15) 49%,transparent 72%);background-size:140% 140%,220% 100%;animation:connect-liquid-current 11s ease-in-out infinite alternate;mix-blend-mode:screen;pointer-events:none}
-.connect-liquid-label{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:14px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-shadow:0 1px 10px #071320}
-.connect-liquid-label span{font-size:18px;font-weight:400;line-height:1}
-.connect-liquid-btn:hover{transform:translateY(-2px);border-color:#f0d5a2;box-shadow:inset 0 1px 0 #fff3,0 13px 35px #0006,0 0 25px #c8b08023}
-.connect-liquid-btn:focus-visible{outline:2px solid #f0d5a2;outline-offset:4px}
-@keyframes connect-liquid-orbit{to{transform:rotate(360deg)}}
-@keyframes connect-liquid-current{from{background-position:0 0,110% 0;transform:scale(1)}to{background-position:30% 20%,-110% 0;transform:scale(1.035)}}
-@media(max-width:520px){.connect-liquid-btn{min-height:60px}.connect-liquid-label{font-size:11px;letter-spacing:.08em}}
-@media(prefers-reduced-motion:reduce){.connect-liquid-btn::before,.connect-liquid-btn::after{animation:none}.connect-liquid-btn{transition:none}}
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+/*Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+
+:root{color-scheme:dark;--bg:#08090a;--ink:#ecebe7;--ash:#a4a6a9;--edge:#2b2c2e;--sub:#babbbd;--line:#454548;--red:#d0514a;--serif:Observer,Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--max:1344px;--gap:clamp(2.3rem,5.3vw,6rem);--head:5.65rem}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg);scroll-padding-top:1rem}
+body{margin:0;color:var(--ink);background:var(--bg);font:400 1rem/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a,button,select,input{color:inherit;font:inherit}
+a,button{text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{border:0;background:none;cursor:pointer;padding:0}
+button:disabled{cursor:default}
+:focus-visible{outline:1px solid #dedede;outline-offset:6px}
+::selection{color:white;background:#762e2c}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0;font-weight:400}
+h1,h2,h3{font-family:var(--serif);line-height:1.04}
+i,em{font-weight:400}
+.shell{margin:auto;width:min(var(--max),calc(100% - var(--gap)*2))}
+.skip,.sr{width:1px;height:1px;position:absolute;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{z-index:10;left:12px;top:12px;padding:.75rem 1rem;background:#151515;width:auto;height:auto;clip-path:none}
+header{position:relative;z-index:5;background:#08090a;border-bottom:1px solid #292a2b}
+.mast,.foot,.hero-rail,nav,.tools,.section-heading,.library-status,.pagination,.contact-links{display:flex;align-items:center;justify-content:space-between}
+.mast{min-height:var(--head);gap:1.5rem}
+.brand{display:inline-flex;flex-direction:column;gap:.42rem;white-space:nowrap;line-height:1}
+.brand strong{font:400 1.62rem/1 var(--serif);letter-spacing:.114em;text-transform:uppercase}
+.brand span{font-size:.635rem;letter-spacing:.177em;text-transform:uppercase;color:#b1b2b5}
+nav{gap:clamp(1.5rem,2.85vw,3.1rem);font-size:.94rem;color:#c7c8c9}
+nav a{position:relative;padding:.65rem 0;transition:color .25s ease}
+nav a:hover,.foot a:hover,.down:hover,.consult:hover,#motion-toggle:hover{color:#fff}
+nav a:not(.contact):after{content:"";position:absolute;bottom:.3rem;left:0;right:0;height:1px;background:#cecfcf;transform:scaleX(0);transform-origin:left;transition:.25s}
+nav a:hover:after{transform:scaleX(1)}
+nav .contact{padding:.65rem 1.4rem;color:#f1f1ed;border:1px solid #48494b;border-radius:2px;transition:.25s}
+nav .contact:hover{background:#e9e7e2;color:#08090a}
+.menu{display:none}
+.hero{overflow:hidden;position:relative;isolation:isolate;background:radial-gradient(ellipse 44% 62% at 50% 49%,#17191c 0%,#101114 38%,#090a0c 73%,#08090a 100%);border-bottom:1px solid var(--edge)}
+.hero-inner{--side: min(43vw,60svh,640px);--orbit:min(45.2vw,63.1svh,673px);--lead:clamp(32px,4.9vw,82px);position:relative}
+h1{text-align:center;font-size:clamp(3.2rem,5.6vw,5.93rem);letter-spacing:-.044em;padding:clamp(2.45rem,5.7svh,4.3rem) 0 clamp(1.8rem,4.6svh,3.7rem);line-height:1.02}
+h1 em{color:#cccccb;letter-spacing:-.053em}
+.orbits{position:relative;display:grid;place-items:center;height:var(--orbit);isolation:isolate}
+.dial,.swan-wrap,.reflection{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:var(--orbit);height:var(--orbit);pointer-events:none}
+.dial{border:1px solid #8b8e943f;border-radius:50%;z-index:-2}
+.dial .scale,.dial i{position:absolute;display:block;border-radius:50%}
+.scale{inset:6px;background:repeating-conic-gradient(from 0deg,#a6a9ad55 0deg .16deg,transparent .22deg 2.5deg);mask:radial-gradient(closest-side,transparent calc(100% - 4px),black calc(100% - 3.3px),black calc(100% - .5px),transparent)}
+.dial i{inset:17px;border:1px solid #aaadb114}
+.dial:after{content:"";position:absolute;inset:-1px;background:repeating-conic-gradient(#a9aaad80 0 .24deg,transparent .24deg 30deg);mask:radial-gradient(closest-side,transparent calc(100% - 11px),black calc(100% - 10.4px),black calc(100% - .6px),transparent);border-radius:50%}
+.reflection{z-index:-1;width:calc(var(--side)*1.33);height:calc(var(--side)*.20);top:calc(50% + var(--side)*.417);background:radial-gradient(ellipse at center,#000e 0%,#010205af 40%,transparent 70%);filter:blur(9px)}
+.swan-wrap{width:var(--side);height:var(--side);display:grid;place-items:center;z-index:0;pointer-events:auto;touch-action:pan-y}
+.swan-wrap canvas,.swan-wrap img,.swan-ask{position:absolute;inset:0;height:100%;width:100%;object-fit:contain;pointer-events:none}
+.swan-wrap canvas,.swan-wrap img{filter:brightness(1.03) contrast(1.02)}
+.swan-wrap canvas{display:none}
+.swan-wrap.animated.gpu #swan-canvas,.swan-wrap.animated.rendered #swan-fallback{display:block}
+.swan-wrap.animated img{opacity:0}
+.swan-ask{cursor:pointer;z-index:1;pointer-events:auto;border-radius:39%}
+.swan-ask:focus-visible{outline:1px dashed #aeafb380;outline-offset:-12px}
+.discipline{--indent:calc(var(--orbit)*.40);--y:20%;position:absolute;top:var(--y);transform:translateY(-50%);font-size:clamp(1.45rem,2.21vw,2.20rem);display:flex;flex-direction:column;align-items:flex-end;gap:.48rem;z-index:2;line-height:1.13;padding:.9rem var(--lead) 1rem 0;text-align:right;color:#e7e6e3}
+.discipline.left{right:calc(50% + var(--indent))}
+.discipline.right{left:calc(50% + var(--indent));align-items:flex-start;padding-left:var(--lead);padding-right:0;text-align:left}
+.discipline.mid{--indent:calc(var(--orbit)*.5);--y:50%;--lead:clamp(32px,3.95vw,66px)}
+.discipline.bottom{--y:80%}
+.discipline .topic{font-family:var(--serif);letter-spacing:-.024em;white-space:nowrap;position:relative;transition:color .3s,transform .35s}
+.discipline .scope{white-space:nowrap;color:#9b9ea3;font-size:clamp(.85rem,1.02vw,1rem);transition:color .3s}
+.discipline:before,.discipline:after{content:"";position:absolute;right:0;top:calc(50% - .7rem);transition:.3s}
+.discipline:before{height:1px;width:calc(var(--lead) - 1rem);transform:translateY(.7rem);background:linear-gradient(to left,#83878d,#43464b)}
+.discipline.right:before{background:linear-gradient(to right,#83878d,#43464b)}
+.discipline:after{height:6px;width:6px;border-radius:50%;background:#b1b1b2;box-shadow:0 0 0 4px #111316,0 0 0 5px #63666b78;transform:translate(50%,calc(.7rem - 50%))}
+.discipline.right:after,.discipline.right:before{left:0;right:auto}
+.discipline.right:after{transform:translate(-50%,calc(.7rem - 50%))}
+.discipline:is(:hover,:focus-visible):after{background:#ef7a70;box-shadow:0 0 0 5px #181213,0 0 0 6px #ad4b47,0 0 16px 4px #a53d354d}
+.discipline:is(:hover,:focus-visible) .topic{color:white;transform:translateY(-2px)}
+.discipline:is(:hover,:focus-visible) .scope{color:#d6d8dc}
+.discipline:is(:hover,:focus-visible):before{background:#9e615f}
+.hero-rail{position:relative;min-height:clamp(4.7rem,10svh,7rem);margin:clamp(.4rem,1.7svh,2rem) 0 0;display:grid;grid-template-columns:1fr auto 1fr;color:#a2a3a6;font-size:.895rem}
+.down,.up,#motion-toggle,.open{display:inline-flex;align-items:center;gap:.7rem}
+.down,.up,#motion-toggle,.consult{min-height:44px;transition:color .25s}
+.down{justify-self:start}
+.down i,.up i{display:inline-block;position:relative;width:1px;height:15px;margin:0 4px;border-left:1px solid currentColor}
+.down i:after,.up i:after{content:"";width:6px;height:6px;display:block;border-right:1px solid;border-bottom:1px solid;position:absolute;left:-4px;bottom:0;transform:rotate(45deg)}
+.up i{transform:rotate(180deg)}
+#motion-toggle{justify-self:end}
+#motion-toggle:before{content:"";display:inline-block;width:3px;border-inline:1.5px solid;height:11px;box-sizing:content-box}
+#motion-toggle[aria-pressed=true]:before{width:0;height:0;border:6px solid transparent;border-right:0;border-left:9px solid currentColor}
+.consult{font:italic 1.27rem/1.24 var(--serif);color:#bbbcbf;padding:0 .6rem}
+#swan-note.comment{color:var(--ink)}
+.section{padding:clamp(3rem,5.3vw,5rem) 0}
+.section-heading{gap:2rem;margin-bottom:1.85rem}
+h2{font-size:clamp(2.6rem,4.15vw,4.3rem);letter-spacing:-.044em}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:1.35rem}
+.project{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(120deg,#131416 0%,#101113 36%,#0c0c0e 80%);border:1px solid #2c2d30;display:flex;align-items:flex-start;flex-direction:column;transition:border-color .35s;padding:clamp(1.9rem,3.1vw,2.9rem)}
+.relief{position:absolute;right:-16%;top:50%;width:78%;aspect-ratio:1;transform:translateY(-50%);background-position:center;background-size:cover;z-index:-2;transition:transform .7s ease}
+.credit .relief{background-image:url(/assets/observer-v42/credit.webp)}
+.monitor .relief{background-image:url(/assets/observer-v42/monitor.webp)}
+.project:after{content:"";position:absolute;inset:0;background:linear-gradient(to right,#11121400 20%,#0f1011dd 32%,#101113b8 50%,transparent 89%);z-index:-1}
+.project:hover{border-color:#6a6c70}
+.project:hover .relief{transform:translateY(-50%) scale(1.055)}
+.project h3{font-size:clamp(2rem,3.15vw,3.15rem);letter-spacing:-.035em;margin-bottom:1.3rem}
+.project p,.art p:not(.eyebrow),.bio p{color:var(--sub);font-size:1rem;line-height:1.57}
+.project p{max-width:min(20rem,74%);margin-bottom:2.2rem}
+.open{font-size:.935rem;gap:.82rem;width:max-content;min-height:2rem;color:#e3e3e1;transition:color .25s}
+.project .open{margin-top:auto}
+.diag,.open:after{content:"";display:inline-block;position:relative;width:10px;height:10px;background:linear-gradient(135deg,transparent 44%,currentColor 46%,currentColor 53%,transparent 55%);border-top:1px solid;border-right:1px solid;transition:transform .28s ease}
+.open:hover:after,.project:hover .open:after,.study:hover .diag{transform:translate(2px,-2px)}
+.open:hover{color:white}
+.art-frame{isolation:isolate;position:relative;border:1px solid var(--edge);background:#0e0f11;overflow:hidden}
+.art-photo{position:absolute;right:0;top:0;bottom:0;width:60%;background-image:url(/assets/observer-v42/art.avif);background-size:cover;background-position:50% 46%;mask-image:linear-gradient(to right,transparent 0%,black 52%,black 100%);z-index:-1;filter:saturate(.3) brightness(.76)}
+.art-copy{padding:clamp(2rem,3.7vw,4rem) clamp(2rem,4.1vw,4rem);max-width:min(59%,39rem)}
+.eyebrow{font-size:.73rem;text-transform:uppercase;letter-spacing:.18em;color:#b4b5bb;margin-bottom:1.25rem}
+.art h2{font-size:clamp(3.2rem,5vw,5.25rem)}
+.art h2 em{color:#b9b9b7}
+.art p:not(.eyebrow){margin:1.25rem 0 1.65rem}
+.pubhead{align-items:flex-end;margin-bottom:1.65rem}
+.tools{gap:1.5rem}
+.query,.category{position:relative;display:flex;align-items:center;border-bottom:1px solid #56575b}
+.query:focus-within,.category:focus-within{border-color:#f4f4f4}
+.query:before{content:"";width:12px;height:12px;border-radius:50%;border:1.35px solid #cbcbcc;position:absolute;left:3px;top:14px;pointer-events:none}
+.query:after{content:"";width:6px;height:1px;transform:rotate(45deg);background:#cbcbcc;position:absolute;left:14px;top:27px;pointer-events:none}
+input,select{padding:0;border:none;outline:none;color:#d4d5d9;font-size:.94rem;height:44px;background:transparent}
+input{width:14rem;padding-left:2rem}
+input::placeholder{color:#b1b3b6}
+input:focus-visible,select:focus-visible{outline:none}
+select{appearance:none;cursor:pointer;width:13rem;padding:.5rem 1.45rem .5rem 2px}
+.category:after{content:"";width:6px;height:6px;border-right:1px solid;border-bottom:1px solid;position:absolute;right:5px;top:17px;transform:rotate(45deg);pointer-events:none}
+option{color:white;background:#1c1d1f}
+.library-status{color:#a2a4a7;font-size:.89rem;margin-bottom:1rem;min-height:1.7rem}
+#reset{text-decoration:underline;text-underline-offset:4px}
+#study-list{border-top:1px solid #3b3d41}
+.study{display:grid;grid-template-columns:minmax(105px,.88fr) 5fr minmax(155px,1.42fr) 18px;align-items:center;border-bottom:1px solid var(--edge);gap:2rem;padding:1.55rem .55rem 1.55rem 0;transition:background-color .25s}
+.study time,.field{font-size:.91rem;color:#abaab0}
+.study time{font-variant-numeric:tabular-nums}
+.field{justify-self:end;text-align:right}
+.study h3{font-size:clamp(1.58rem,2.04vw,2rem);letter-spacing:-.015em;line-height:1.12;color:#e2e2e2}
+.study p{color:#aaacae;font-size:.96rem;margin:.42rem 0 0;line-height:1.53;max-width:80ch}
+.study:hover h3{color:white}
+.study:hover{background:#101114}
+.diag{color:#a9abad;justify-self:end}
+.study:hover .diag{color:white}
+.empty{padding:3rem 0;color:var(--sub)}
+.art-link{margin-top:1rem}
+.pagination{margin-top:1.9rem;font-size:.95rem}
+.pagination button{height:44px;border:1px solid var(--line);min-width:6.8rem;padding:.6rem 1rem;transition:.25s}
+.pagination button:enabled:hover{border-color:#b6b6b7}
+.pagination button:disabled{color:#888;border-color:#27282a}
+.page{color:var(--ash)}
+.closing{border-block:1px solid var(--edge);background:#0d0e10}
+.bio{display:grid;grid-template-columns:1fr .9fr;gap:11%;padding:clamp(3.2rem,5.4vw,5.5rem) 0}
+.bio h2{font-size:clamp(2.45rem,3.2vw,3.5rem);margin-bottom:1.35rem}
+.bio p+p{margin-top:.92rem}
+.contact-links{margin-top:1.62rem;flex-wrap:wrap;justify-content:flex-start;gap:.9rem 2.1rem}
+.foot{min-height:5.7rem;font-size:.9rem;color:var(--ash)}
+@media(min-width:1601px){.hero-inner{--orbit:min(42vw,62svh,665px);--side:min(40vw,59svh,634px)}}
+@media(max-width:1140px){
+ :root{--gap:3.8vw;--head:5.125rem}
+ nav{gap:1.8vw;font-size:.9rem}
+ .brand strong{font-size:1.4rem}.brand span{font-size:.55rem}
+ nav .contact{padding:.55rem 1rem}
+ .discipline{font-size:2.42vw;--lead:4.6vw}
+ .discipline .scope{font-size:1.3vw}
+ .hero-inner{--orbit:min(44vw,63svh);--side:min(42vw,60svh)}
+ .project p{max-width:83%}
+}
+@media(max-width:960px){
+ :root{--head:4.8rem;--gap:4.8vw}
+ .mast{position:relative}
+ .menu{display:flex;gap:.8rem;font-size:.95rem;align-items:center;min-height:44px}
+ .menu i{height:8px;width:22px;border-block:1px solid}
+ .menu[aria-expanded=true] i{height:0;border-bottom:none}
+ nav{display:none;position:absolute;left:calc(-1 * var(--gap));right:calc(-1 * var(--gap));top:100%;background:#0d0e10;padding:.4rem var(--gap) 1.7rem;border-bottom:1px solid #3b3c3f;box-shadow:0 20px 40px #0009}
+ nav.opened{display:grid;grid-template-columns:1fr 1fr;gap:0 2rem}
+ nav a,nav .contact{padding:.95rem 0;border:none;border-top:1px solid var(--edge);border-radius:0;color:var(--ink)}
+ nav .contact:hover{background:transparent;color:white}
+ .discipline .scope{font-size:.84rem;white-space:normal;max-width:10.5rem}
+ .discipline{font-size:2.54vw;gap:.45rem}
+ .discipline.right .topic,.discipline.left .topic{white-space:normal;max-width:22.3vw;text-wrap:balance}
+ .discipline.mid{--lead:4vw}
+ h1{font-size:6.25vw}
+ .down,#motion-toggle{font-size:.82rem}
+ .consult{font-size:1.14rem}
+ .project h3{font-size:2.1rem}
+ .project p{max-width:95%}
+ .project:after{background:linear-gradient(to right,#111214 0%,#111214ca 44%,#11121433 90%)}
+ .study{grid-template-columns:1fr auto 18px;gap:.55rem 1.4rem}
+ .study .words{grid-column:1/3;grid-row:2}
+ .field{grid-row:1;grid-column:2}
+ .study .diag{grid-column:3;grid-row:2;align-self:start;margin-top:.42rem}
+ .tools{gap:1rem}.query input,.category select{font-size:.93rem;width:12.5rem}
+ .contact-links{gap:.9rem 1.4rem}
+ .bio{gap:7%}
+}
+@media(max-width:760px){
+ :root{--head:4.55rem;--gap:5.6vw}
+ .brand strong{font-size:1.33rem}.brand span{font-size:.535rem}
+ .hero{background:radial-gradient(ellipse 71% 36% at 50% 35%,#16181b 0%,#0e1013 43%,var(--bg) 100%)}
+ .hero-inner{--side:min(77vw,42svh,24.2rem);--orbit:min(80vw,44svh,25.3rem)}
+ h1{font-size:clamp(2.48rem,10.2vw,3.3rem);line-height:1.025;padding:2.1rem 0 1.6rem;letter-spacing:-.041em}
+ h1 em{display:block}
+ .orbits{grid-template-columns:1fr 1fr;height:auto;grid-template-rows:calc(var(--orbit) + 1.55rem) repeat(3,auto);grid-auto-flow:row;place-items:stretch;column-gap:1.4rem;align-items:stretch}
+ .swan-wrap,.dial{top:calc(var(--orbit)/2)}
+ .reflection{top:calc(var(--orbit)/2 + var(--side)*.415)}
+ .dial{grid-area:1/1/2/3;align-self:start;justify-self:start}
+ .swan-wrap{grid-area:1/1/2/3;align-self:start;justify-self:start}
+ .dial i{inset:12px}
+ .discipline,.discipline.left,.discipline.right,.discipline.mid{position:relative;inset:auto;transform:none;align-items:flex-start;text-align:left;padding:1rem 0 1.05rem;line-height:1.05;gap:.5rem;font-size:clamp(1.28rem,4.5vw,1.65rem);border-top:1px solid #333538}
+ .discipline.left{grid-column:1}.discipline.right{grid-column:2}
+ .discipline.top{grid-row:2}.discipline.mid{grid-row:3}.discipline.bottom{grid-row:4}
+ .discipline.right .topic,.discipline.left .topic{max-width:100%;letter-spacing:-.035em;white-space:normal}
+ .discipline .scope{font-size:.8375rem;line-height:1.32;max-width:100%}
+ .discipline:before,.discipline:after{display:none}
+ .hero-rail{min-height:auto;padding:1rem 0 1.2rem;margin:0;border-top:1px solid var(--edge);grid-template-columns:1fr auto;gap:.4rem}
+ .down{display:none}
+ .consult{text-align:left;padding:0;max-width:17.5rem;font-size:1.1rem}
+ #motion-toggle{font-size:.8rem;gap:.45rem;white-space:nowrap}
+ .section{padding:2.8rem 0}
+ .section-heading{margin-bottom:1.28rem}
+ h2{font-size:clamp(2.45rem,8.2vw,3.2rem)}
+ .projects,.bio{grid-template-columns:1fr;gap:1.15rem}
+ .project{padding:1.7rem}
+ .project h3{font-size:clamp(2.15rem,7vw,2.7rem);margin-bottom:1.05rem}
+ .project p{max-width:min(78%,20rem);font-size:.98rem;margin-bottom:1.55rem}
+ .project .relief{width:78%;right:-24%}
+ .art-copy{max-width:100%;padding:2rem 1.65rem}
+ .art .art-photo{width:100%;background-size:cover;background-position:50% 50%;mask:linear-gradient(90deg,#0001,#0009 62%,#000);filter:saturate(.28) brightness(.68)}
+ .art p:not(.eyebrow){max-width:78%;color:#e4e4e1;font-size:.96rem}
+ .art h2{font-size:2.8rem}
+ .pubhead{display:block}
+ .tools{margin-top:1.2rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.3rem}
+ .query input,.category select{width:100%;font-size:1rem}
+ .query input{padding-left:1.55rem}.query:before{left:0}.query:after{left:11px}
+ .library-status{font-size:.827rem;margin-bottom:.7rem}
+ .study{padding:1.22rem 0 1.36rem;gap:.6rem .45rem;grid-template-columns:auto 1fr 1rem}
+ .study time,.field{font-size:.828rem;color:#b0b2b6}
+ .study h3{font-size:1.6rem;letter-spacing:-.015em}
+ .study p{font-size:.95rem;line-height:1.42}
+ .study .diag{width:9px;height:9px;margin-top:.48rem}
+ .studio{display:block}
+ .pagination{margin-top:1.2rem;font-size:.90rem}
+ .pagination button{min-width:5rem;padding:.46rem .73rem}
+ .bio{gap:2.5rem;padding:2.6rem 0}
+ .bio h2{margin-bottom:.94rem}
+ .contact-links{gap:1.15rem;margin-top:1rem}
+ .contact-links .open{font-size:.9rem;gap:.6rem}
+ .foot{min-height:4.6rem;font-size:.84rem}
+}
+@media(max-width:440px){
+ .orbits{column-gap:.95rem}.discipline.left,.discipline.right{font-size:clamp(1.1rem,5vw,1.32rem);padding:.82rem 0;gap:.4rem}
+ .discipline .scope{font-size:.81rem}
+ .consult{max-width:13.2rem;font-size:1.12rem}
+ .tools{grid-template-columns:1fr;gap:.3rem}
+ .mast .menu{font-size:.91rem}
+}
+@media(max-width:365px){
+ .discpline .topic{overflow-wrap:anywhere}
+ .discipline .scope{font-size:.78rem}
+ h1{font-size:11vw}
+ .contact-links{column-gap:.85rem}
+ .contact-links .open{font-size:.86rem}
+ .project p,.art p:not(.eyebrow){max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+/* Keep the six landmarks off the silhouette even on shorter screens. */
+@media(min-width:761px){
+ .hero-inner{--orbit:min(44.7vw,clamp(24rem,calc(80.8svh - var(--head) - min(5.71vw,6.05rem)),673px));--side:calc(var(--orbit)*.911)}
+ .hero-rail{margin-top:0;min-height:clamp(4.35rem,8.9svh,6rem)}
+ .discipline{--indent:calc(var(--orbit)*.421);--y:23%}
+ .discipline.mid{--indent:calc(var(--orbit)*.5);--y:50%}
+ .discipline.bottom{--y:77%}
+ .discipline .scope{font-size:clamp(.88rem,1.09vw,1.03rem)}
+ .discipline .topic{letter-spacing:-.018em}
+ .consult{font-size:1.33rem}
+}
+@media(min-width:761px) and (max-width:1000px){
+ .discipline .scope{font-size:.855rem;text-wrap:balance}
+ .discipline{--lead:3.75vw;font-size:2.47vw}
+ .discipline.mid{--lead:3.5vw}
+ .discipline.right .topic,.discipline.left .topic{max-width:23vw}
+ .consult{font-size:1.14rem}
+}
+@media(min-width:761px) and (max-height:760px){
+ :root{--head:4.8rem}
+ .hero-inner{--orbit:min(44vw,clamp(22rem,calc(82svh - var(--head) - min(5.71vw,6.05rem)),33rem))}
+ h1{padding:4.8svh 0 3.75svh}
+}
+@media(max-width:760px){
+ .hero-rail{padding:.85rem 0 1.1rem}
+ .consult{font-size:1.06rem;text-wrap:balance}
+ .discipline .scope{font-size:.89rem}
+ .orbits{grid-template-rows:calc(var(--orbit) + 1.3rem) repeat(3,auto)}
+ .art .art-photo{filter:saturate(.25) brightness(.6)}
+}
+@media(max-width:440px){
+ .discipline .scope{font-size:.835rem}
+ .discipline.left,.discipline.right{padding:.85rem 0;line-height:1.10}
+ .menu{font-size:.91rem}
+ .brand span{font-size:.565rem;letter-spacing:.156em}
+}
+@media(max-width:365px){
+ .discipline .scope{font-size:.805rem}
+ .discipline .topic{overflow-wrap:anywhere}
+ .discipline.left,.discipline.right{font-size:1.125rem}
+ .hero-rail{grid-template-columns:1fr}
+ #motion-toggle{justify-self:center}
+ .consult{text-align:center;max-width:100%}
+}
+@media(max-width:480px){.tools{grid-template-columns:1fr;gap:.3rem}}
 </style>
-<style>
-.nordic-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
-.nordic-card-grid .nordic-relief-card{position:relative;isolation:isolate;display:flex;align-items:end;justify-content:start;overflow:hidden;min-height:min-content;padding:clamp(2rem,8vw,6rem) clamp(1rem,4vw,3rem) clamp(1rem,4vw,3rem);background:radial-gradient(ellipse at bottom left,#141414,transparent 72%),#080808;color:#f3f0eb;text-decoration:none;border:1px solid #2c2c2c;animation:none}
-.nordic-card-grid .nordic-relief-card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.72;transform:none;animation:none;background:repeating-radial-gradient(circle at 81% 21%,transparent 0 22px,#030303 24px,#202020 25px,#111 27px,transparent 30px);mask-image:linear-gradient(215deg,#000 15%,transparent 88%)}
-.nordic-card-grid .nordic-relief-card::after{content:none}
-.nordic-card-grid .nordic-feature-title{font-size:clamp(1.55rem,3.8vw,3.65rem)}
-.nordic-card-grid .nordic-feature-link{color:#eee}
-@media(max-width:620px){.nordic-card-grid{grid-template-columns:1fr}.nordic-card-grid .nordic-feature-title{font-size:clamp(1.55rem,7vw,3rem)}}
-</style></head>
-<body>
-<header class="top"><div class="container nav"><a class="brand" href="#top">MARIIA NYAAS</a><nav class="links" aria-label="Main navigation"><a href="#intelligence">Expertise</a><a href="#research">Research</a><a href="#about">About</a><a href="#connect">Connect</a></nav></div></header>
-<main id="top"><section class="hero"><div class="container"><div class="eyebrow">Independent research · Norway</div><h1>Financial insight.<br><em>Disciplined decisions.</em></h1><p class="lead">Evidence-led financial analytics, credit risk research and decision intelligence. Independent analytical work built to connect economic signals with practical management decisions.</p><a class="btn" href="#intelligence">Explore intelligence domains &nbsp; ↗</a></div></section>
-<section class="nordic-feature-section" aria-label="Nordic research"><div class="container nordic-card-grid"><a class="nordic-feature nordic-relief-card" href="/nordic-credit-risk-architecture/" aria-label="Explore Nordic Credit Risk Architecture"><span class="nordic-feature-copy"><span class="eyebrow">NORDIC CREDIT RISK INTELLIGENCE</span><span class="nordic-feature-title">Nordic Credit<br>Risk Architecture</span><span class="nordic-feature-desc">Compare four Nordic banking systems across twelve dashboards covering credit risk indicators and illustrative stress scenarios</span><span class="nordic-feature-link">Explore the research <span aria-hidden="true">↗</span></span></span></a><a class="nordic-feature nordic-relief-card" href="/nordic-systemic-risk-monitor/" aria-label="Explore Nordic Financial Resilience Monitor"><span class="nordic-feature-copy"><span class="eyebrow">NEW / NORDIC FINANCIAL INTELLIGENCE</span><span class="nordic-feature-title">Nordic Financial<br>Resilience Monitor</span><span class="nordic-feature-desc">Five Nordic markets · Six-factor vulnerability diagnostics · Interactive stress laboratory</span><span class="nordic-feature-link">Explore the monitor <span aria-hidden="true">↗</span></span></span></a></div></section>
-<section class="section" id="intelligence"><div class="container"><div class="section-heading"><div><div class="eyebrow">Areas of expertise</div><h2>Intelligence disciplines</h2></div><p class="note">Explore a discipline to access its dedicated research library.</p></div><div class="grid">
-<a class="card" href="/credit-risk/"><span class="number">01 / RISK</span><h3>Credit Risk<br>Intelligence</h3><p>Household affordability, portfolio risk, early warning indicators and credit strategy.</p><span class="foot">Explore Discipline</span></a>
-<a class="card" href="/financial/"><span class="number">02 / FINANCE</span><h3>Financial<br>Intelligence</h3><p>Profitability, cost of funding, forecasting, scenario analysis and liquidity.</p><span class="foot">Explore Discipline</span></a>
-<a class="card" href="/accounting/"><span class="number">03 / ASSURANCE</span><h3>Accounting & Audit<br>Intelligence</h3><p>Financial reporting, reconciliation, audit analytics and transaction controls.</p><span class="foot">Explore Discipline</span></a>
-<a class="card" href="/governance/"><span class="number">04 / GOVERNANCE</span><h3>Risk & Governance<br>Intelligence</h3><p>Control effectiveness, operational risk, compliance and third-party resilience.</p><span class="foot">Explore Discipline</span></a>
-<a class="card" href="/business/"><span class="number">05 / STRATEGY</span><h3>Business & Economic<br>Intelligence</h3><p>Business performance, productivity, economic trends and strategic decisions.</p><span class="foot">Explore Discipline</span></a>
-<a class="card" href="/public-finance/"><span class="number">06 / PUBLIC SECTOR</span><h3>Public Finance<br>Intelligence</h3><p>Municipal financial health, budget sustainability and public-sector performance.</p><span class="foot">Explore Discipline</span></a>
-</div></div></section>
-<section class="art-special" id="special-interest" aria-labelledby="art-special-title"><div class="container"><div class="art-special-panel"><div class="art-ghost-gallery" aria-hidden="true">
-<svg class="art-ghost art-ghost-wave" viewBox="0 0 500 350" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 258C95 206 138 247 192 207C237 173 246 96 325 79C290 118 299 157 343 170C300 175 277 158 266 137C273 219 365 228 492 178C431 266 354 289 283 254C219 225 179 271 114 278C74 283 38 274 8 258Z" stroke="#d7c5a4" stroke-width="5"/><path d="M10 301C92 272 145 310 207 278S337 262 489 235M118 234C165 184 218 201 250 141" stroke="#a8b9c9" stroke-width="3"/><path d="M335 84C374 61 407 75 421 102M356 100C388 94 409 113 413 136" stroke="#d7c5a4" stroke-width="3"/></svg>
-<svg class="art-ghost art-ghost-stars" viewBox="0 0 500 350" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M29 133C101 43 209 66 223 133C235 195 142 207 121 155C102 108 174 92 181 133C187 156 160 162 153 145M246 78C324 6 422 48 415 125C409 197 310 197 304 144C300 103 361 95 370 133M19 265C115 217 166 292 241 250S391 224 493 266" stroke="#c6b4d5" stroke-width="4"/><circle cx="279" cy="54" r="13" stroke="#f0d6a0" stroke-width="3"/><circle cx="444" cy="186" r="18" stroke="#f0d6a0" stroke-width="3"/><path d="M70 313L87 205L107 313M88 230L55 245M88 248L124 264" stroke="#aab8c9" stroke-width="5"/></svg>
-<svg class="art-ghost art-ghost-portrait" viewBox="0 0 500 350" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M135 333C142 271 185 240 232 228C215 204 207 179 210 147C174 126 176 76 215 47C255 15 325 30 344 86C358 128 330 161 321 177C320 202 312 218 295 234C350 249 392 283 402 333" stroke="#e6d7bd" stroke-width="5"/><path d="M192 126C215 80 259 63 319 82C332 99 334 123 321 146M212 151C234 163 255 160 276 151M273 192C289 196 299 189 306 182" stroke="#a7b5c8" stroke-width="3"/><circle cx="312" cy="203" r="8" fill="#e8d8c4"/><path d="M168 98C183 19 290 -3 348 63" stroke="#d4bd93" stroke-width="8"/></svg>
-</div><div class="eyebrow">Special Interest · Research Preview</div><h2 id="art-special-title">Art &amp; Capital Intelligence</h2><p class="art-subtitle">The Economics of Art as an Asset Class</p><p class="art-description">Independent research on art markets, valuation dynamics, capital flows, liquidity and investment risk — with data, models and interactive scenarios.</p><a class="btn" href="/art-capital/">Explore Special Research ↗</a><div class="art-annotation">An independent research collection · Ten studies</div></div></div></section>
-<section class="section research" id="research"><div class="container">
-  <div class="section-heading"><div><div class="eyebrow">Research dispatches</div><h2>Latest Research</h2></div>
-    <p class="note">The ten most recently published analytical studies, across all intelligence disciplines.</p></div>
-  <div id="latest-research" class="latest-list" aria-live="polite">
-    <a class="latest-item" href="https://mariianyaas.github.io/art-capital/resale-right-paradox/"><span class="latest-number">01 / 2026-11-10</span><span><h3 class="latest-heading">The Resale Right Paradox</h3><p class="latest-summary">Eight interactive laboratories on UK artist resale royalties, auction economics and investor returns.</p></span><span class="latest-domain">Art &amp; Capital Intelligence</span><span class="latest-arrow">↗</span></a>
-  </div>
-  <div class="latest-bottom"><p class="note">Looking for a specific field of expertise? Browse the complete collection by discipline.</p>
-    <a class="btn" href="#intelligence">Explore All Research &nbsp; ↑</a></div>
+</head>
+<body id="top">
+<a class="skip" href="#research">Skip to publications</a>
+<header>
+<div class="shell mast">
+<a href="#top" class="brand" aria-label="Mariia Nyaas home"><strong>Mariia Nyaas</strong><span>Financial &amp; Risk Intelligence</span></a>
+<button type="button" class="menu" id="menu-button" aria-controls="nav" aria-expanded="false">Menu <i aria-hidden="true"></i></button>
+<nav aria-label="Main" id="nav">
+<a href="#intelligence">Research areas</a>
+<a href="#nordic">Nordic research</a>
+<a href="#special-interest">Art &amp; Capital</a>
+<a href="#research">Publications</a>
+<a href="#about">About</a>
+<a href="#connect" class="contact">Contact</a>
+</nav>
+</div>
+</header>
+<main>
+<section class="hero" id="expertise" aria-labelledby="principle">
+<div class="shell hero-inner">
+<h1 id="principle">Uncertainty is not <em>a rounding error.</em></h1>
+<div class="orbits" id="intelligence" role="group" aria-label="Research areas">
+  <div class="dial" aria-hidden="true"><div class="scale"></div><i></i></div>
+  <div class="reflection" aria-hidden="true"></div>
+  <div class="swan-wrap" id="swan-stage"><img id="swan-image" src="/assets/observer-v42/observer.webp" alt="Black swan with a scarlet bill"><canvas id="swan-canvas" aria-hidden="true"></canvas><canvas id="swan-fallback" aria-hidden="true"></canvas><button id="swan-ask" class="swan-ask" type="button" aria-label="Consult the Silent Observer" title="Consult the swan"></button></div>
+  <a class="discipline left top" href="https://mariianyaas.github.io/credit-risk/" target="_blank" rel="noopener" aria-label="Credit Risk Intelligence — Debt and affordability"><span class="topic">Credit Risk</span><span class="scope">Debt and affordability</span></a>
+<a class="discipline left mid" href="https://mariianyaas.github.io/financial/" target="_blank" rel="noopener" aria-label="Financial Intelligence — Liquidity and earnings"><span class="topic">Financial Analysis</span><span class="scope">Liquidity and earnings</span></a>
+<a class="discipline left bottom" href="https://mariianyaas.github.io/accounting/" target="_blank" rel="noopener" aria-label="Accounting &amp; Audit Intelligence — Reporting and audit"><span class="topic">Accounting &amp; Audit</span><span class="scope">Reporting and audit</span></a>
+<a class="discipline right top" href="https://mariianyaas.github.io/governance/" target="_blank" rel="noopener" aria-label="Risk &amp; Governance Intelligence — Controls and oversight"><span class="topic">Risk &amp; Governance</span><span class="scope">Controls and oversight</span></a>
+<a class="discipline right mid" href="https://mariianyaas.github.io/business/" target="_blank" rel="noopener" aria-label="Business &amp; Economic Intelligence — Growth and strategy"><span class="topic">Business &amp; Economics</span><span class="scope">Growth and strategy</span></a>
+<a class="discipline right bottom" href="https://mariianyaas.github.io/public-finance/" target="_blank" rel="noopener" aria-label="Public Finance Intelligence — Fiscal sustainability"><span class="topic">Public Finance</span><span class="scope">Fiscal sustainability</span></a>
+
+</div>
+<div class="hero-rail">
+ <a class="down" href="#nordic"><i aria-hidden="true"></i>Explore research</a>
+ <button type="button" class="consult" id="consult"><span id="swan-note" aria-live="polite" aria-atomic="true">For a second opinion, consult the swan.</span></button>
+ <button type="button" id="motion-toggle" aria-pressed="false">Pause motion</button>
+</div>
+</div>
+</section>
+<section id="nordic" class="shell nordic section" aria-labelledby="nordic-title">
+ <div class="section-heading"><h2 id="nordic-title">Nordic research</h2></div>
+ <div class="projects">
+  <a class="project credit" href="https://mariianyaas.github.io/nordic-credit-risk-architecture/" target="_blank" rel="noopener">
+    <div class="relief" aria-hidden="true"></div>
+    <h3>Nordic Credit<br>Risk Architecture</h3>
+    <p>Compare credit indicators across Denmark, Finland, Norway and Sweden in twelve dashboards.</p>
+    <span class="open">Explore the dashboards</span>
+  </a>
+  <a class="project monitor" href="https://mariianyaas.github.io/nordic-systemic-risk-monitor/" target="_blank" rel="noopener">
+    <div class="relief" aria-hidden="true"></div>
+    <h3>Nordic Financial<br>Resilience Monitor</h3>
+    <p>Trace how six risk factors interact across five Nordic markets and test hypothetical shocks.</p>
+    <span class="open">Open the monitor</span>
+  </a>
+ </div>
+</section>
+<section class="art shell" id="special-interest" aria-labelledby="art-title">
+ <div class="art-frame">
+   <div class="art-photo" aria-hidden="true"></div>
+   <div class="art-copy">
+    <p class="eyebrow">Special collection</p>
+    <h2 id="art-title"><span id="art-special-title">Art <em>&amp;</em> Capital</span></h2>
+    <p>What does a work of art earn between auctions? Explore how fees, resale rights and the timing of a sale shape returns.</p>
+    <a class="open" href="https://mariianyaas.github.io/art-capital/" target="_blank" rel="noopener">Explore the collection</a>
+   </div>
+ </div>
+</section>
+<section class="shell section publications" id="research" aria-labelledby="pub-title">
+ <div class="section-heading pubhead">
+   <h2 id="pub-title"><span id="latest-research">Publications</span></h2>
+   <div class="tools" role="search" aria-label="Publication search">
+     <label class="query"><span class="sr">Search by title, topic or keyword</span><input id="query" type="search" autocomplete="off" placeholder="Search research" maxlength="160"></label>
+     <label class="category"><span class="sr">Filter by research area</span><select id="area"><option value="">All areas</option><option value="credit-risk">Credit Risk</option><option value="financial">Financial Analysis</option><option value="accounting">Accounting &amp; Audit</option><option value="governance">Risk &amp; Governance</option><option value="business">Business &amp; Economics</option><option value="public-finance">Public Finance</option><option value="art-capital">Art &amp; Capital</option></select></label>
+   </div>
+ </div>
+ <div class="library-status">
+  <span id="report" role="status" aria-live="polite"></span>
+  <button id="reset" type="button" hidden>Clear filters</button>
+ </div>
+ <div id="study-list"><a class="study" href="https://mariianyaas.github.io/nordic-credit-risk-architecture/" target="_blank" rel="noopener"><time datetime="2026-11-29">29 Nov 2026</time><div class="words"><h3>The Nordic Credit Risk Architecture</h3><p>Initial release covering the Executive Risk Cockpit and Nordic Risk Landscape across Denmark, Finland, Norway and Sweden.</p></div><span class="field">Credit Risk</span><i class="diag"></i></a><a class="study" href="https://mariianyaas.github.io/daily-intelligence/2026-11-22/02-financial/" target="_blank" rel="noopener"><time datetime="2026-11-22">22 Nov 2026</time><div class="words"><h3>Currency Risk &amp; Treasury Decisions</h3><p>Real currency evidence, budget boundaries, hedge-policy comparisons and liquidity stress for treasury and portfolio decisions.</p></div><span class="field">Financial Analysis</span><i class="diag"></i></a><a class="study" href="https://mariianyaas.github.io/daily-intelligence/2026-11-22/05-business/" target="_blank" rel="noopener"><time datetime="2026-11-22">22 Nov 2026</time><div class="words"><h3>The Digital-Readiness Conversion Test</h3><p>Does basic digital intensity improve a next-year AI-adoption baseline?</p></div><span class="field">Business &amp; Economics</span><i class="diag"></i></a><a class="study" href="https://mariianyaas.github.io/daily-intelligence/2026-11-22/01-credit-risk/" target="_blank" rel="noopener"><time datetime="2026-11-22">22 Nov 2026</time><div class="words"><h3>The Interest-Burden Threshold Test</h3><p>When household interest intensity rises, does reported payment strain become more predictable?</p></div><span class="field">Credit Risk</span><i class="diag"></i></a><a class="study" href="https://mariianyaas.github.io/daily-intelligence/2026-11-22/07-art-capital/" target="_blank" rel="noopener"><time datetime="2026-11-22">22 Nov 2026</time><div class="words"><h3>The Museum Subsidy Resilience Test</h3><p>Public funding, own revenue and the limits of predicting cultural demand.</p></div><span class="field">Art &amp; Capital</span><i class="diag"></i></a><a class="study" href="https://mariianyaas.github.io/daily-intelligence/2026-11-22/06-public-finance/" target="_blank" rel="noopener"><time datetime="2026-11-22">22 Nov 2026</time><div class="words"><h3>The Sovereign Interest-Pass-Through Test</h3><p>Can the policy rate improve Norway’s next-year net-interest baseline?</p></div><span class="field">Public Finance</span><i class="diag"></i></a><a class="study" href="https://mariianyaas.github.io/daily-intelligence/2026-11-22/04-governance/" target="_blank" rel="noopener"><time datetime="2026-11-22">22 Nov 2026</time><div class="words"><h3>The Voice-to-Capital Mismatch</h3><p>Where reported voting rights and economic ownership cease to be interchangeable.</p></div><span class="field">Risk &amp; Governance</span><i class="diag"></i></a><a class="study" href="https://mariianyaas.github.io/daily-intelligence/2026-11-22/03-accounting/" target="_blank" rel="noopener"><time datetime="2026-11-22">22 Nov 2026</time><div class="words"><h3>The Working-Capital Warning Test</h3><p>Receivables, inventory and payables as a forward cash-conversion diagnostic.</p></div><span class="field">Accounting &amp; Audit</span><i class="diag"></i></a><a class="study" href="https://mariianyaas.github.io/daily-intelligence/2026-11-14/03-accounting/" target="_blank" rel="noopener"><time datetime="2026-11-14">14 Nov 2026</time><div class="words"><h3>The Capital-Intensity Memory Test</h3><p>Does smoothing improve the audit-planning baseline?</p></div><span class="field">Accounting &amp; Audit</span><i class="diag"></i></a><a class="study" href="https://mariianyaas.github.io/daily-intelligence/2026-11-14/06-public-finance/" target="_blank" rel="noopener"><time datetime="2026-11-14">14 Nov 2026</time><div class="words"><h3>The Fiscal-Balance Forecasting Trap</h3><p>Component smoothing versus persistence in Norway’s nominal net lending.</p></div><span class="field">Public Finance</span><i class="diag"></i></a></div>
+ <div class="pagination">
+  <button type="button" id="prev">Previous</button>
+  <span class="page" id="page"></span>
+  <button type="button" id="next">Next</button>
+ </div>
+</section>
+<section class="closing" aria-label="About and contact"><div class="shell bio">
+<div id="about">
+ <h2>About the research</h2>
+ <p>Mariia Nyaas is an independent researcher based in Norway. Her work examines how households, banks and public institutions make decisions under uncertainty.</p>
+ <p>The studies distinguish observed data from scenario assumptions so readers can trace the calculations and test how sensitive the conclusions are.</p>
+</div>
+<div id="connect">
+ <h2 id="connect-title">Contact</h2>
+ <p>Questions and research proposals are welcome. If you’ve spotted a flaw in a model, I’d especially like to hear from you.</p>
+ <div class="contact-links">
+   <a class="open" href="mailto:mariia.v.nyaas@gmail.com?subject=Conversation%20%7C%20Financial%20%26%20Risk%20Intelligence">Email Mariia</a>
+   <a class="open" href="https://www.linkedin.com/in/mariia-nyaas-1388b34b/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+   <a class="open" href="https://github.com/MariiaNyaas" target="_blank" rel="noopener noreferrer">GitHub</a>
+ </div>
+</div>
 </div></section>
-<script>
-(function(){
- const root=document.getElementById('latest-research');
- const safe=(x)=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- fetch('/research.json?v=20261110-resale-fix-2',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Catalog missing');return r.json()}).then(data=>{
-   const items=Array.isArray(data)?data:[];
-   const recent=items.filter(x=>(x.status==='published'||x.status==='published-exploratory')&&x.title&&x.url&&/^https:\/\//.test(x.url)&&/^\d{4}-\d{2}-\d{2}$/.test(x.published))
-      .sort((a,b)=>b.published.localeCompare(a.published)||(a.url?.includes('/resale-right-paradox/')?-1:0)-(b.url?.includes('/resale-right-paradox/')?-1:0)||String(a.title).localeCompare(String(b.title))).slice(0,10);
-   if(!recent.length){root.innerHTML='<p class="latest-fallback">Research publications will appear here.</p>';return}
-   root.innerHTML=recent.map((x,i)=>`<a class="latest-item" href="${safe(x.url)}"><span class="latest-number">${String(i+1).padStart(2,'0')} / ${safe(x.published)}</span><div><h3 class="latest-heading">${safe(x.title)}</h3><p class="latest-summary">${safe(x.summary||'Independent analytical research')}</p></div><span class="latest-domain">${safe(x.domain)}</span><span aria-hidden="true" class="latest-arrow">↗</span></a>`).join('');
- }).catch(()=>{root.innerHTML='<p class="latest-fallback">The research index is temporarily unavailable. Please browse the intelligence disciplines above.</p>'});
+</main>
+<footer><div class="shell foot"><span>© 2026 Mariia Nyaas</span><a class="up" href="#top">Back to top <i aria-hidden="true"></i></a></div></footer>
+<script type="application/json" id="catalog">[{"title":"The Nordic Credit Risk Architecture","domain":"Credit Risk Intelligence","summary":"Initial release covering the Executive Risk Cockpit and Nordic Risk Landscape across Denmark, Finland, Norway and Sweden.","published":"2026-11-29","url":"https://mariianyaas.github.io/nordic-credit-risk-architecture/","status":"published","key":"credit-risk","short":"Credit Risk","art":false},{"title":"Currency Risk & Treasury Decisions","domain":"Financial Intelligence","summary":"Real currency evidence, budget boundaries, hedge-policy comparisons and liquidity stress for treasury and portfolio decisions.","published":"2026-11-22","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-22/02-financial/","status":"published","key":"financial","short":"Financial Analysis","art":false},{"title":"The Digital-Readiness Conversion Test","domain":"Business & Economic Intelligence","summary":"Does basic digital intensity improve a next-year AI-adoption baseline?","published":"2026-11-22","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-22/05-business/","status":"published","key":"business","short":"Business & Economics","art":false},{"title":"The Interest-Burden Threshold Test","domain":"Credit Risk Intelligence","summary":"When household interest intensity rises, does reported payment strain become more predictable?","published":"2026-11-22","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-22/01-credit-risk/","status":"published","key":"credit-risk","short":"Credit Risk","art":false},{"title":"The Museum Subsidy Resilience Test","domain":"Art & Capital Intelligence","summary":"Public funding, own revenue and the limits of predicting cultural demand.","published":"2026-11-22","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-22/07-art-capital/","status":"published","key":"art-capital","short":"Art & Capital","art":false},{"title":"The Sovereign Interest-Pass-Through Test","domain":"Public Finance Intelligence","summary":"Can the policy rate improve Norway’s next-year net-interest baseline?","published":"2026-11-22","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-22/06-public-finance/","status":"published","key":"public-finance","short":"Public Finance","art":false},{"title":"The Voice-to-Capital Mismatch","domain":"Risk & Governance Intelligence","summary":"Where reported voting rights and economic ownership cease to be interchangeable.","published":"2026-11-22","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-22/04-governance/","status":"published","key":"governance","short":"Risk & Governance","art":false},{"title":"The Working-Capital Warning Test","domain":"Accounting & Audit Intelligence","summary":"Receivables, inventory and payables as a forward cash-conversion diagnostic.","published":"2026-11-22","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-22/03-accounting/","status":"published","key":"accounting","short":"Accounting & Audit","art":false},{"title":"The Capital-Intensity Memory Test","domain":"Accounting & Audit Intelligence","summary":"Does smoothing improve the audit-planning baseline?","published":"2026-11-14","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-14/03-accounting/","status":"published","key":"accounting","short":"Accounting & Audit","art":false},{"title":"The Fiscal-Balance Forecasting Trap","domain":"Public Finance Intelligence","summary":"Component smoothing versus persistence in Norway’s nominal net lending.","published":"2026-11-14","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-14/06-public-finance/","status":"published","key":"public-finance","short":"Public Finance","art":false},{"title":"The Power-Diversification Stress Test","domain":"Financial Intelligence","summary":"Frozen cross-zone weights versus equal weighting in a held-out half-sample.","published":"2026-11-14","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-14/02-financial/","status":"published","key":"financial","short":"Financial Analysis","art":false},{"title":"The Repayment-Strain Transmission Test","domain":"Credit Risk Intelligence","summary":"Mortgage rates, reported payment problems and the limits of a small forward test.","published":"2026-11-14","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-14/01-credit-risk/","status":"published","key":"credit-risk","short":"Credit Risk","art":false},{"title":"The Stewardship-Cell Dominance Map","domain":"Risk & Governance Intelligence","summary":"Single-name dependence inside country–industry review cells.","published":"2026-11-14","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-14/04-governance/","status":"published","key":"governance","short":"Risk & Governance","art":false},{"title":"Why the AI Pipeline Is Not a Funnel","domain":"Business & Economic Intelligence","summary":"Current use and “ever considered” are separate survey measures—not conversion stages.","published":"2026-11-14","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-14/05-business/","status":"published","key":"business","short":"Business & Economics","art":false},{"title":"Ownership Without Equal Voice","domain":"Risk & Governance Intelligence","summary":"A stewardship triage map of voting-rights wedges.","published":"2026-11-13","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-13/04-governance/","status":"published","key":"governance","short":"Risk & Governance","art":false},{"title":"The Bankruptcy Acceleration Test","domain":"Credit Risk Intelligence","summary":"Can a three-month distress signal beat the seasonal calendar?","published":"2026-11-13","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-13/01-credit-risk/","status":"published","key":"credit-risk","short":"Credit Risk","art":false},{"title":"The Cash Funding Frontier","domain":"Accounting & Audit Intelligence","summary":"Reported operating cash flow versus cash capital expenditure.","published":"2026-11-13","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-13/03-accounting/","status":"published","key":"accounting","short":"Accounting & Audit","art":false},{"title":"The In-House AI Capability Gap","domain":"Business & Economic Intelligence","summary":"Who develops AI inside the enterprise—and why adoption alone cannot answer that question?","published":"2026-11-13","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-13/05-business/","status":"published","key":"business","short":"Business & Economics","art":false},{"title":"The Revenue–Spending Asymmetry","domain":"Public Finance Intelligence","summary":"What historical revenue contractions do—and do not—say about fiscal adjustment.","published":"2026-11-13","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-13/06-public-finance/","status":"published","key":"public-finance","short":"Public Finance","art":false},{"title":"When Negative Power Prices Persist","domain":"Financial Intelligence","summary":"A state-persistence test, without a battery-profitability claim.","published":"2026-11-13","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-13/02-financial/","status":"published","key":"financial","short":"Financial Analysis","art":false},{"title":"Europe’s AI Adoption Paradox","domain":"Business & Economic Intelligence","summary":"Enterprise AI adoption, firm-size gaps and productivity across 27 EU countries, with robust intervals and a genuine year holdout.","published":"2026-11-12","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-12/05-business/","status":"published","key":"business","short":"Business & Economics","art":false},{"title":"The Depreciation Illusion","domain":"Accounting & Audit Intelligence","summary":"Six SEC issuer histories with tagged annual cash-flow reconciliation and a transparent replacement-life laboratory.","published":"2026-11-12","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-12/03-accounting/","status":"published","key":"accounting","short":"Accounting & Audit","art":false},{"title":"The Economics of Stored Electricity","domain":"Financial Intelligence","summary":"Five Norwegian bidding zones, 43,800 price observations and a chronological storage backtest with explicit cost sensitivities.","published":"2026-11-12","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-12/02-financial/","status":"published","key":"financial","short":"Financial Analysis","art":false},{"title":"The Electricity–Credit Nexus","domain":"Credit Risk Intelligence","summary":"A 226-month Oslo bankruptcy baseline, explicit identification limits and an energy-to-debt-service stress laboratory.","published":"2026-11-12","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-12/01-credit-risk/","status":"published","key":"credit-risk","short":"Credit Risk","art":false},{"title":"The Hidden Concentration of Global Capital","domain":"Risk & Governance Intelligence","summary":"NBIM issuer concentration, cross-asset watchlists and corrected real-asset aggregation at the June 2026 snapshot.","published":"2026-11-12","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-12/04-governance/","status":"published","key":"governance","short":"Risk & Governance","art":false},{"title":"Who Captures the AI Energy Dividend?","domain":"Public Finance Intelligence","summary":"Thirty years of Norwegian fiscal accounts, 36 years of electricity balances and a transparent public-capture scenario model.","published":"2026-11-12","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-12/06-public-finance/","status":"published","key":"public-finance","short":"Public Finance","art":false},{"title":"Aggregate Retail Capital Cycle","domain":"Business & Economic Intelligence","summary":"Seasonal-drift model underperforms the naive benchmark; transparent negative result.","published":"2026-11-11","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-11/business-economic/","status":"published","key":"business","short":"Business & Economics","art":false},{"title":"Capital Investment Anomaly Monitoring","domain":"Risk & Governance Intelligence","summary":"Regularized four-lag forecasting of building investment; screening diagnostic.","published":"2026-11-11","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-11/risk-governance/","status":"published","key":"governance","short":"Risk & Governance","art":false},{"title":"Investment Growth and Fiscal Signal Limits","domain":"Public Finance Intelligence","summary":"Year-on-year investment-growth model underperforms baseline; not a tax-revenue forecast.","published":"2026-11-11","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-11/public-finance/","status":"published","key":"public-finance","short":"Public Finance","art":false},{"title":"Investment Momentum and Mean Reversion","domain":"Financial Intelligence","summary":"AR(2) machinery investment forecasting; 39 out-of-sample forecasts.","published":"2026-11-11","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-11/financial/","status":"published","key":"financial","short":"Financial Analysis","art":false},{"title":"Retail Investment Stress Persistence","domain":"Credit Risk Intelligence","summary":"AR(1) retail-investment proxy; 39 out-of-sample forecasts. Not a credit-default model.","published":"2026-11-11","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-11/credit-risk/","status":"published","key":"credit-risk","short":"Credit Risk","art":false},{"title":"Transport Capital Spending: Seasonal Signals","domain":"Accounting & Audit Intelligence","summary":"Seasonal autoregression of transport investment; not an audit opinion.","published":"2026-11-11","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-11/accounting-audit/","status":"published","key":"accounting","short":"Accounting & Audit","art":false},{"title":"The Resale Right Paradox","domain":"Art & Capital Intelligence","summary":"Eight interactive laboratories on UK artist resale royalties, the 2024 reform, economic incidence, auction fees and investment returns.","published":"2026-11-10","url":"https://mariianyaas.github.io/art-capital/resale-right-paradox/","status":"published","key":"art-capital","short":"Art & Capital","art":true},{"title":"Energy Price Shock — The Nordic Margin Transmission Test","domain":"Financial Intelligence","summary":"Six-month Eurostat PPI component divergence, Nordic country comparisons and a transparent three-driver margin sensitivity; scenarios are not calibrated forecasts.","published":"2026-11-09","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-09/02-financial/","status":"published","key":"financial","short":"Financial Analysis","art":false},{"title":"The Climate Contingent Liability: From Heatwaves to Public Balance Sheets","domain":"Public Finance Intelligence","summary":"Fiscal resilience can be understated when public capital appraisal excludes contingent climate losses and avoided-loss benefits. Transparent scenario; no causal or forecast claim.","published":"2026-11-09","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-09/06-public-finance/","status":"published","key":"public-finance","short":"Public Finance","art":false},{"title":"The Flat-Industry Illusion: Concentration and Hidden Sector Rotation","domain":"Business & Economic Intelligence","summary":"An almost flat manufacturing aggregate conceals opposing sector movements; investment implications require exposure weights, not headline inference. Transparent scenario; no causal or forecast claim.","published":"2026-11-09","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-09/05-business-economic/","status":"published","key":"business","short":"Business & Economics","art":false},{"title":"The Monetary-Policy Decision Gap: How to Govern a No-Change Rate","domain":"Risk & Governance Intelligence","summary":"An unchanged policy rate can coexist with changing macro risks; board triggers should depend on risk limits, not the rate headline. Transparent, explicitly illustrative sensitivity model.","published":"2026-11-09","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-09/04-governance/","status":"published","key":"governance","short":"Risk & Governance","art":false},{"title":"The Rate-Hold Credit Cliff: Refinancing, Cash Flow and Covenant Headroom","domain":"Credit Risk Intelligence","summary":"A policy-rate hold is not a neutral credit event: refinancing spreads and debt maturities can still erode covenant headroom. Transparent, explicitly illustrative sensitivity model.","published":"2026-11-09","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-09/01-credit-risk/","status":"published","key":"credit-risk","short":"Credit Risk","art":false},{"title":"The Wage-Commitment Audit: Why One-Off Pay Distorts 2027 Cost Estimates","domain":"Accounting & Audit Intelligence","summary":"Wage agreements can create a timing and recognition problem: headline negotiated growth and permanent recurring pay need not match. Transparent, explicitly illustrative sensitivity model.","published":"2026-11-09","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-09/03-accounting-audit/","status":"published","key":"accounting","short":"Accounting & Audit","art":false},{"title":"Bank Earnings: When More Accounting Drivers Fail the Forecast Test","domain":"Financial Intelligence","summary":"Bank quarterly flows and 38-quarter expanding-window forecast benchmark; revised-data limitations.","published":"2026-11-08","url":"https://mariianyaas.github.io/financial/bank-earnings-forecast-benchmark-2026-11-08/","status":"published","key":"financial","short":"Financial Analysis","art":false},{"title":"Before the Hammer Falls — Speculative Trading & Art-Market Bubble Risk","domain":"Business & Economic Intelligence","summary":"Interactive Art & Capital research on auction-market geography, market concentration, liquidity and transaction-cost stress, with illustrative commercial decision scenarios. Not an empirically validated bubble prediction model.","published":"2026-11-08","url":"https://mariianyaas.github.io/art-capital/before-the-hammer-falls/","status":"published","key":"business","short":"Business & Economics","art":true},{"title":"Credit Loss Stress: A Transparent Sensitivity Engine","domain":"Credit Risk Intelligence","summary":"Interactive PD × LGD × EAD stress scenario; illustrative inputs, not a calibrated credit scorecard.","published":"2026-11-08","url":"https://mariianyaas.github.io/credit/credit-loss-stress-lab-2026-11-08/","status":"published","key":"credit-risk","short":"Credit Risk","art":false},{"title":"Fiscal Space: Revenue, Spending and Rate Shock","domain":"Public Finance Intelligence","summary":"Editable fiscal balance and debt-service sensitivities for a hypothetical public entity.","published":"2026-11-08","url":"https://mariianyaas.github.io/public/public-finance-fiscal-space-lab-2026-11-08/","status":"published","key":"public-finance","short":"Public Finance","art":false},{"title":"Governance Risk: Control Coverage and Residual Exposure","domain":"Risk & Governance Intelligence","summary":"Interactive event frequency, loss severity and control-effectiveness sensitivities; illustrative inputs.","published":"2026-11-08","url":"https://mariianyaas.github.io/risk/governance-control-stress-lab-2026-11-08/","status":"published","key":"governance","short":"Risk & Governance","art":false},{"title":"Retail Investment: Audit-Ready Scenario Reconciliation","domain":"Accounting & Audit Intelligence","summary":"SSB investment index observations and editable hypothetical aggregation weights; not an audit opinion.","published":"2026-11-08","url":"https://mariianyaas.github.io/accounting/retail-investment-audit-lab-2026-11-08/","status":"published","key":"accounting","short":"Accounting & Audit","art":false},{"title":"When More Variables Add Less Information","domain":"Business & Economic Intelligence","summary":"Norwegian industrial forecast robustness: AR(2) versus multifactor models, pseudo-out-of-sample.","published":"2026-11-08","url":"https://mariianyaas.github.io/business/industrial-forecast-robustness-2026-11-08/","status":"published","key":"business","short":"Business & Economics","art":false},{"title":"Bank Funding: Loans, Deposits and the Structural Gap","domain":"Financial Intelligence","summary":"Thirty-year bank loan and deposit balance comparison with adjustable funding stress.","published":"2026-11-07","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-07/02-financial/","status":"published","key":"financial","short":"Financial Analysis","art":false},{"title":"Corporate Credit Cycles and Bankruptcy Risk","domain":"Credit Risk Intelligence","summary":"Corporate credit growth and Norwegian bankruptcy cycles; historical HAC regression and interactive credit-growth sensitivity.","published":"2026-11-07","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-07/01-credit-risk/","status":"published","key":"credit-risk","short":"Credit Risk","art":false},{"title":"Headline Versus Underlying Inflation: Policy Signal Risk","domain":"Risk & Governance Intelligence","summary":"Headline CPI versus CPI-ATE inflation: variable comparisons and hypothetical inflation shocks.","published":"2026-11-07","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-07/03-governance/","status":"published","key":"governance","short":"Risk & Governance","art":false},{"title":"Input Costs Versus Output Prices: The Margin Pressure Lens","domain":"Accounting & Audit Intelligence","summary":"Labour costs versus producer prices: rebased indices and audit-oriented cost sensitivities.","published":"2026-11-07","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-07/05-accounting-audit/","status":"published","key":"accounting","short":"Accounting & Audit","art":false},{"title":"Norway's Electricity Transition: Is Generation Outpacing Demand?","domain":"Business & Economic Intelligence","summary":"Exploratory research pilot: historical electricity generation, gross consumption and cross-border flows; descriptive trend analysis with explicit limitations.","published":"2026-11-07","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-07/electricity-research-pilot/","status":"published","key":"business","short":"Business & Economics","art":false},{"title":"The Allocation of Norway's R&D Budget: Scale Versus Priorities","domain":"Public Finance Intelligence","summary":"Norwegian public R&D appropriations, ministry composition and interactive allocation scenarios.","published":"2026-11-07","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-07/04-public-finance/","status":"published","key":"public-finance","short":"Public Finance","art":false},{"title":"The Price of Silence — Monetary Policy × Art Investment","domain":"Business & Economic Intelligence","summary":"Independent Art × Capital research: observed HAUS auction liquidity and price indicators (2015–2025), plus a transparent import-based FOMC monetary-surprise regression lab. Monetary causal and art-return quantile effects not yet estimated.","published":"2026-11-07","url":"https://mariianyaas.github.io/art-capital/the-price-of-silence/","status":"published","key":"business","short":"Business & Economics","art":true},{"title":"Foreign Tourism: Growth and Concentration","domain":"Business & Economic Intelligence","summary":"Hotel demand growth is uneven across origins and channels.","published":"2026-11-06","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-06/05-business/","status":"published","key":"business","short":"Business & Economics","art":false},{"title":"Norway’s Climate Delivery Gap: Sector Concentration and the 2030 Arithmetic","domain":"Public Finance Intelligence","summary":"The national emissions decline masks divergent sector paths: road transport is falling, while industry rose in 2025. The resulting delivery risk is sector-specific, not a single national trend.","published":"2026-11-06","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-06/06-public-finance/","status":"published","key":"public-finance","short":"Public Finance","art":false},{"title":"Salmon Export Value: The Price–Volume Collision","domain":"Financial Intelligence","summary":"Volume growth can coexist with shrinking unit economics.","published":"2026-11-06","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-06/02-financial/","status":"published","key":"financial","short":"Financial Analysis","art":false},{"title":"Services Turnover: A Revenue Cut-off Warning","domain":"Accounting & Audit Intelligence","summary":"A positive quarter and a weak month can both be true.","published":"2026-11-06","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-06/03-accounting/","status":"published","key":"accounting","short":"Accounting & Audit","art":false},{"title":"The Employment Buffer Under a Higher Rate","domain":"Credit Risk Intelligence","summary":"A stable labour market can conceal the repricing of household debt service.","published":"2026-11-06","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-06/01-credit-risk/","status":"published","key":"credit-risk","short":"Credit Risk","art":false},{"title":"The Energy–Core Divergence: A Governance Stress Test","domain":"Risk & Governance Intelligence","summary":"A rising headline rate alongside stable core inflation is a governance problem of exposure mapping—not evidence that every borrower faces the same inflation shock.","published":"2026-11-06","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-06/04-governance/","status":"published","key":"governance","short":"Risk & Governance","art":false},{"title":"Energy Inflation versus Core Persistence: An ECB Policy Optionality Map","domain":"Financial Intelligence","summary":"Headline acceleration and core stability can coexist, complicating policy interpretation.","published":"2026-11-05","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-05/02-financial/","status":"published","key":"financial","short":"Financial Analysis","art":false},{"title":"Energy-Shock Transmission: Risk Appetite and Second-Round Triggers","domain":"Risk & Governance Intelligence","summary":"An energy shock should be governed through a transmission matrix, not a single headline trigger.","published":"2026-11-05","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-05/04-governance/","status":"published","key":"governance","short":"Risk & Governance","art":false},{"title":"Norway Retail Volume versus Turnover: The Price-Mix Illusion","domain":"Business & Economic Intelligence","summary":"A positive aggregate trade reading can conceal a flat retail-volume channel.","published":"2026-11-05","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-05/05-business/","status":"published","key":"business","short":"Business & Economics","art":false},{"title":"Norwegian Fiscal Buffer: Surplus Compression and Revenue Sensitivity","domain":"Public Finance Intelligence","summary":"Revenue growth alongside faster expenditure growth can compress fiscal room even while the balance remains positive.","published":"2026-11-05","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-05/06-public-finance/","status":"published","key":"public-finance","short":"Public Finance","art":false},{"title":"Norwegian Mortgage Intermediation: Bank versus Mortgage-Company Exposure","domain":"Credit Risk Intelligence","summary":"Balance-sheet location is not the same as aggregate household credit creation.","published":"2026-11-05","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-05/01-credit-risk/","status":"published","key":"credit-risk","short":"Credit Risk","art":false},{"title":"Sustainability Disclosure Controls: Energy Exposure and Materiality Thresholds","domain":"Accounting & Audit Intelligence","summary":"Rapid divergence between energy and services price dynamics raises the value of auditable exposure mapping.","published":"2026-11-05","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-05/03-accounting/","status":"published","key":"accounting","short":"Accounting & Audit","art":false},{"title":"Automatic stabilisers under slowing growth and rising unemployment","domain":"Public Finance Intelligence","summary":"A deceleration in GDP alongside a higher unemployment stock can pressure both sides of the budget, but no fiscal multiplier is estimated here. Stress unemployment-related outlays separately from cyclical revenue assumptions.","published":"2026-11-04","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-04-r2/06-public-finance/","status":"published","key":"public-finance","short":"Public Finance","art":false},{"title":"Employment stock-rate divergence and PD overlay discipline","domain":"Credit Risk Intelligence","summary":"A flat unemployment rate can hide a larger absolute distressed population, but cannot by itself establish a higher default probability. Credit officers should reconcile headcount, rate, sector and lag before recalibrating PD overlays.","published":"2026-11-04","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-04/01-credit-risk/","status":"published","key":"credit-risk","short":"Credit Risk","art":false},{"title":"Energy pass-through as a second-order risk governance test","domain":"Risk & Governance Intelligence","summary":"Energy can transmit through suppliers and wage bargaining with a lag; observed contribution shares are not causal coefficients. Require separate first-round, second-round and feedback-loop scenarios in risk appetite.","published":"2026-11-04","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-04/04-governance/","status":"published","key":"governance","short":"Risk & Governance","art":false},{"title":"Energy-driven inventory impairment watchlist","domain":"Accounting & Audit Intelligence","summary":"Higher energy inflation is an audit trigger for energy-intensive inventory carrying values, not evidence of an actual write-down. Prioritise NRV tests where production costs and selling prices diverge.","published":"2026-11-04","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-04/03-accounting/","status":"published","key":"accounting","short":"Accounting & Audit","art":false},{"title":"Going-concern headroom under competing policy-rate paths","domain":"Accounting & Audit Intelligence","summary":"A modest policy-rate shift can be nonlinear near a covenant boundary; the public rate distribution alone does not measure issuer distress. Audit covenant and liquidity sensitivities around the 2.50–2.75% policy-rate alternatives.","published":"2026-11-04","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-04-r2/03-accounting/","status":"published","key":"accounting","short":"Accounting & Audit","art":false},{"title":"Inflation forecasts and deferred-tax recoverability risk","domain":"Accounting & Audit Intelligence","summary":"Revised inflation and growth forecasts can change taxable-profit assumptions, but cannot establish DTA impairment without entity-level forecasts. Challenge consistency of budgets used for DTA recoverability and impairment testing.","published":"2026-11-04","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-04-r3/03-accounting/","status":"published","key":"accounting","short":"Accounting & Audit","art":false},{"title":"Inflation-linked revenue illusion versus real spending capacity","domain":"Public Finance Intelligence","summary":"Nominal tax bases can grow with inflation even when real fiscal room contracts; this is a hypothesis requiring national budget data. Disaggregate inflation-linked revenue from indexed expenditure before declaring fiscal improvement.","published":"2026-11-04","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-04/06-public-finance/","status":"published","key":"public-finance","short":"Public Finance","art":false},{"title":"Nominal growth resilience against the inflation forecast reset","domain":"Financial Intelligence","summary":"Stronger near-term growth forecasts can coexist with higher inflation and therefore ambiguous real cash-flow outcomes. Separate nominal revenue growth from real volumes and financing costs in valuation assumptions.","published":"2026-11-04","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-04-r2/02-financial/","status":"published","key":"financial","short":"Financial Analysis","art":false},{"title":"Public debt interest sensitivity under an unchanged ECB rate","domain":"Public Finance Intelligence","summary":"Stable ECB policy rates can coexist with changing term funding costs; debt-service effects depend on maturity structure. Publish a maturity-weighted refinancing sensitivity instead of applying a policy rate to the entire debt stock.","published":"2026-11-04","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-04-r3/06-public-finance/","status":"published","key":"public-finance","short":"Public Finance","art":false},{"title":"Rate-decision stability versus refinancing-risk persistence","domain":"Risk & Governance Intelligence","summary":"An unchanged policy decision does not imply unchanged financing conditions or stable refinancing risk. Review risk limits using market spreads and refinancing calendars, not only policy rates.","published":"2026-11-04","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-04-r3/04-governance/","status":"published","key":"governance","short":"Risk & Governance","art":false},{"title":"Real-income squeeze despite anchored long-run inflation","domain":"Credit Risk Intelligence","summary":"A persistent near-term inflation premium can erode debt-service capacity even if long-run expectations remain anchored. Stress real disposable income and affordability separately from headline nominal wage growth.","published":"2026-11-04","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-04-r3/01-credit-risk/","status":"published","key":"credit-risk","short":"Credit Risk","art":false},{"title":"Scenario governance when growth and inflation risks diverge","domain":"Risk & Governance Intelligence","summary":"A stagflation-style joint shock is not represented by one-dimensional inflation or growth stress tests. Run joint inflation-growth scenarios with independent controls and avoid double-counting.","published":"2026-11-04","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-04-r2/04-governance/","status":"published","key":"governance","short":"Risk & Governance","art":false},{"title":"Sweden–euro area inflation dispersion and margin strategy","domain":"Business & Economic Intelligence","summary":"A wide cross-border inflation gap creates pricing and procurement asymmetry, not automatic arbitrage. Localise procurement and pricing assumptions rather than applying a euro-area average to Nordic units.","published":"2026-11-04","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-04-r2/05-business/","status":"published","key":"business","short":"Business & Economics","art":false},{"title":"The euro-area growth deceleration hidden by positive GDP","domain":"Financial Intelligence","summary":"Positive quarterly GDP growth can conceal a deterioration in momentum even as year-on-year comparisons improve. Use quarter-on-quarter acceleration alongside annual growth in tactical allocation.","published":"2026-11-04","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-04-r3/02-financial/","status":"published","key":"financial","short":"Financial Analysis","art":false},{"title":"The policy-path split inside ECB forecaster expectations","domain":"Financial Intelligence","summary":"A near-even split between 2.50% and 2.75% expectations signals material funding-path disagreement, not a probability-weighted ECB forecast. Use a rate-distribution rather than a single policy-rate path in ALM decisions.","published":"2026-11-04","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-04/02-financial/","status":"published","key":"financial","short":"Financial Analysis","art":false},{"title":"The positive-GDP / weakening-momentum paradox","domain":"Business & Economic Intelligence","summary":"The euro area grew in Q3, yet quarterly momentum slowed; the distinction matters for staffing and inventory decisions. Use both level and acceleration measures in rolling forecasts.","published":"2026-11-04","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-04/05-business/","status":"published","key":"business","short":"Business & Economics","art":false},{"title":"The wage-inflation wedge and real purchasing power","domain":"Business & Economic Intelligence","summary":"Projected wage growth can exceed headline inflation in one year and not another, altering volume assumptions without predicting consumption. Scenario-test real wage assumptions against household demand and wage-sensitive costs.","published":"2026-11-04","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-04-r3/05-business/","status":"published","key":"business","short":"Business & Economics","art":false},{"title":"The youth-labour shock as an unsecured-credit early signal","domain":"Credit Risk Intelligence","summary":"Youth unemployment is a potentially earlier household cash-flow stress channel than the aggregate jobless rate, not a validated default predictor. Segment new-to-credit borrowers separately and test payment behaviour before policy changes.","published":"2026-11-04","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-04-r2/01-credit-risk/","status":"published","key":"credit-risk","short":"Credit Risk","art":false},{"title":"The AI Productivity Paradox","domain":"Financial Intelligence","summary":"An interactive evidence laboratory testing the timing of AI investment, adoption and productivity across 26 indicators, with 10 hypothetical scenario controls and transparent Federal Reserve source data.","published":"2026-11-03","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-03-r2/02-financial/","status":"published","key":"financial","short":"Financial Analysis","art":false},{"title":"A Stressed NII Estimate Needs an Evidence Chain","domain":"Accounting & Audit Intelligence","summary":"Supervisory NII paths offer a benchmark, not audit evidence for a bank’s own models.","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02-r5/03-accounting/","status":"published","key":"accounting","short":"Accounting & Audit","art":false},{"title":"Audit the Growth Narrative: GDP Level vs Pace","domain":"Accounting & Audit Intelligence","summary":"Euro area GDP growth decelerated from +0.6% to +0.4% QoQ.","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02-r4/03-accounting/","status":"published","key":"accounting","short":"Accounting & Audit","art":false},{"title":"Concentration Behind Norwegian Covered-Bond Liquidity","domain":"Risk & Governance Intelligence","summary":"The supervisor reports roughly half of banks above its 50% OMF liquidity reserve recommendation.","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02-r3/04-governance/","status":"published","key":"governance","short":"Risk & Governance","art":false},{"title":"Cyber Downtime as a Liquidity Event","domain":"Risk & Governance Intelligence","summary":"Finanstilsynet warns cyber incidents can have systemic consequences.","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02-r4/04-governance/","status":"published","key":"governance","short":"Risk & Governance","art":false},{"title":"ESRS-40a: From Reporting Scope to Audit-Ready Evidence","domain":"Accounting & Audit Intelligence","summary":"ESRS reporting controls and evidence-readiness diagnostics.","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02/03-accounting/","status":"published","key":"accounting","short":"Accounting & Audit","art":false},{"title":"Europe’s Fiscal Arithmetic: Debt Up as Deficits Persist","domain":"Public Finance Intelligence","summary":"Euro-area debt reached 88.8% of GDP in Q2 2026, with a 3.3% quarterly deficit ratio.","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02-r2/06-public-finance/","status":"published","key":"public-finance","short":"Public Finance","art":false},{"title":"Europe’s Positive GDP Print Conceals a Slower Impulse","domain":"Business & Economic Intelligence","summary":"European growth momentum and Nordic exporter revenue sensitivity.","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02/05-business/","status":"published","key":"business","short":"Business & Economics","art":false},{"title":"Europe’s Two-Speed Recovery: GDP Expansion, Industrial Contraction","domain":"Business & Economic Intelligence","summary":"Q3 GDP grew 0.4% as August industrial production fell 0.5% month on month.","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02-r2/05-business/","status":"published","key":"business","short":"Business & Economics","art":false},{"title":"From Bank Loan Loss to Capital Headroom","domain":"Credit Risk Intelligence","summary":"Supervisor stress loss intensity can reveal vulnerability concealed by low current defaults.","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02-r5/01-credit-risk/","status":"published","key":"credit-risk","short":"Credit Risk","art":false},{"title":"GDP Growth without Momentum: The European Export Check","domain":"Business & Economic Intelligence","summary":"Euro area growth slowed from 0.6% to 0.4% QoQ even as growth remains positive.","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02-r3/05-business/","status":"published","key":"business","short":"Business & Economics","art":false},{"title":"Insurance Inflation and Audit Materiality Creep","domain":"Accounting & Audit Intelligence","summary":"Sector-specific inflation at 7.9% raises a challenge for service-contract estimates.","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02-r3/03-accounting/","status":"published","key":"accounting","short":"Accounting & Audit","art":false},{"title":"Intergovernmental Loans: The Hidden Fiscal Network","domain":"Public Finance Intelligence","summary":"Euro-area intergovernmental lending is 1.3% of GDP.","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02-r5/06-public-finance/","status":"published","key":"public-finance","short":"Public Finance","art":false},{"title":"Net Interest Margin Drawdown Under Supervisory Stress","domain":"Financial Intelligence","summary":"Norwegian bank NII/assets falls from 2.0% to 1.52% in supervisory stress.","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02-r5/02-financial/","status":"published","key":"financial","short":"Financial Analysis","art":false},{"title":"Norway–ECB Rate Divergence and the FX Funding Gate","domain":"Financial Intelligence","summary":"The 200 bp policy differential is not a hedgeable FX carry profit.","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02-r3/02-financial/","status":"published","key":"financial","short":"Financial Analysis","art":false},{"title":"Norway’s Mortgage Risk Is Moving Towards the Boundary","domain":"Credit Risk Intelligence","summary":"Mortgage leverage, borrower debt-to-income and collateral stress scenarios.","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02/01-credit-risk/","status":"published","key":"credit-risk","short":"Credit Risk","art":false},{"title":"The Audit Evidence Gap Behind the Euro-Area Profit Rebound","domain":"Accounting & Audit Intelligence","summary":"Rising profit share does not substitute for revenue-cutoff and impairment evidence.","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02-r2/03-accounting/","status":"published","key":"accounting","short":"Accounting & Audit","art":false},{"title":"The Debt-Stock Drift Masked by Positive GDP","domain":"Public Finance Intelligence","summary":"Euro-area debt rose from 88.4% to 88.8% of GDP in Q2.","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02-r3/06-public-finance/","status":"published","key":"public-finance","short":"Public Finance","art":false},{"title":"The Deposit-Mix Trap for Nordic Treasury","domain":"Financial Intelligence","summary":"Household deposits increased 6%, corporate deposits 3%; equal volumes hide divergent stability.","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02-r4/02-financial/","status":"published","key":"financial","short":"Financial Analysis","art":false},{"title":"The DORA Control Gap in a High-Cyber-Risk Nordic Banking System","domain":"Risk & Governance Intelligence","summary":"Finanstilsynet warns that systemic cyber incidents remain plausible.","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02-r2/04-governance/","status":"published","key":"governance","short":"Risk & Governance","art":false},{"title":"The ECB Hold and the Two-Sided Margin Squeeze","domain":"Financial Intelligence","summary":"Asset-liability repricing and interest margin sensitivity.","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02/02-financial/","status":"published","key":"financial","short":"Financial Analysis","art":false},{"title":"The EU Growth Premium and Nordic Allocation Choice","domain":"Business & Economic Intelligence","summary":"EU Q3 growth (+0.5%) exceeded euro-area growth (+0.4%).","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02-r5/05-business/","status":"published","key":"business","short":"Business & Economics","art":false},{"title":"The EU–Euro Area Debt Gap Is Not a Credit Spread","domain":"Public Finance Intelligence","summary":"Euro-area government debt (88.8% GDP) exceeds EU debt (82.9% GDP).","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02-r4/06-public-finance/","status":"published","key":"public-finance","short":"Public Finance","art":false},{"title":"The Model-Risk Boundary of Supervisory Stress","domain":"Risk & Governance Intelligence","summary":"Stressed loan losses of 1.59% of assets should not be used as institution PDs.","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02-r5/04-governance/","status":"published","key":"governance","short":"Risk & Governance","art":false},{"title":"The Norwegian Services Inflation Wedge","domain":"Business & Economic Intelligence","summary":"Services inflation of 3.8% exceeds underlying CPI-ATE of 3.0%.","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02-r4/05-business/","status":"published","key":"business","short":"Business & Economics","art":false},{"title":"The Rate-Cut Mirage in Mortgage Underwriting","domain":"Credit Risk Intelligence","summary":"A 4.5% Norwegian policy rate leaves material transmission uncertainty before the next rate decision.","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02-r4/01-credit-risk/","status":"published","key":"credit-risk","short":"Credit Risk","art":false},{"title":"The Scandinavian Debt-Service Fault Line","domain":"Credit Risk Intelligence","summary":"Norway’s 4.50% policy rate meets a Finnish household savings shock.","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02-r2/01-credit-risk/","status":"published","key":"credit-risk","short":"Credit Risk","art":false},{"title":"The Silent Insurance-Cost Shock to Norwegian Affordability","domain":"Credit Risk Intelligence","summary":"A 7.9% insurance/financial-services price rise may erode discretionary income faster than headline CPI suggests.","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02-r3/01-credit-risk/","status":"published","key":"credit-risk","short":"Credit Risk","art":false},{"title":"The Tax-to-GDP Signal: Fiscal Space or Composition Effect?","domain":"Public Finance Intelligence","summary":"Public revenue ratios and fiscal sustainability scenarios.","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02/06-public-finance/","status":"published","key":"public-finance","short":"Public Finance","art":false},{"title":"The Transatlantic Rate Wedge: A Nordic Funding Stress Test","domain":"Financial Intelligence","summary":"ECB 2.50% versus Norges Bank 4.50%: not a carry trade forecast.","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02-r2/02-financial/","status":"published","key":"financial","short":"Financial Analysis","art":false},{"title":"Tokenised Collateral: Speed Is Not the Same as Liquidity","domain":"Risk & Governance Intelligence","summary":"Tokenised collateral eligibility, haircuts and settlement risk.","published":"2026-11-02","url":"https://mariianyaas.github.io/daily-intelligence/2026-11-02/04-governance/","status":"published","key":"governance","short":"Risk & Governance","art":false},{"title":"Early Warning Signals","domain":"Credit Risk Intelligence","summary":"Norwegian business distress and sector risk monitoring.","published":"2026-11-01","url":"https://mariianyaas.github.io/early-warning-signals-norway/","status":"published","key":"credit-risk","short":"Credit Risk","art":false},{"title":"Household Debt Pressure Index","domain":"Credit Risk Intelligence","summary":"Household affordability and interest-rate stress testing.","published":"2026-11-01","url":"https://mariianyaas.github.io/household-debt-pressure-index/","status":"published","key":"credit-risk","short":"Credit Risk","art":false}]</script>
+<script>(()=>{
+ const node=id=>document.getElementById(id),menu=node('menu-button'),nav=node('nav');
+ function showMenu(open){menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('opened',open)}
+ menu.onclick=()=>showMenu(menu.getAttribute('aria-expanded')!=='true');
+ nav.addEventListener('click',()=>showMenu(false));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('opened')){showMenu(false);menu.focus()}});
+ document.addEventListener('click',e=>{if(!e.target.closest('header'))showMenu(false)});
+ const catalog=JSON.parse(node('catalog').textContent);
+ const report=node('report'),list=node('study-list'),category=node('area'),input=node('query'),prev=node('prev'),next=node('next'),clear=node('reset');
+ const norm=v=>v.toLocaleLowerCase('en').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+ const searchable=rows=>rows.map(item=>({...item,search:norm([item.title,item.summary,item.domain,item.short,item.art?'Art & Capital':'',item.topic||''].join(' '))}));
+ let items=searchable(catalog),start=0,perPage=10;
+ const areas=new Map(catalog.map(({domain,key,short})=>[domain,{key,short}]));
+ async function refresh(){
+   const response=await fetch('/research.json',{cache:'no-store'});
+   if(!response.ok)throw Error('Research index unavailable');
+   const rows=await response.json(),seen=new Set(),updated=[];
+   for(const row of rows){
+     if(!row || !row.title || !row.url || (row.status && !/^published(?:-exploratory)?$/.test(row.status)))continue;
+     if(!/^\d{4}-\d{2}-\d{2}$/.test(row.published)||!Number.isFinite(Date.parse(row.published)))continue;
+     let u;
+     try{u=new URL(row.url,'https://mariianyaas.github.io/')}catch{continue}
+     if(u.origin!=='https://mariianyaas.github.io'||u.username||u.password||seen.has(u.href))continue;
+     seen.add(u.href);
+     let summary=String(row.summary||'').replace(' Transparent empirical limits and an interactive scenario playground.','').trim();
+     if(summary&&!/[.?!…]$/.test(summary))summary+='.';
+     const domain=areas.get(row.domain)||{key:'other',short:row.domain||'Research'};
+     updated.push({...row,...domain,url:u.href,summary,art:u.pathname.startsWith('/art-capital/')});
+   }
+   if(!updated.length)throw Error('Empty research index');
+   updated.sort((a,b)=>b.published.localeCompare(a.published)||a.title.localeCompare(b.title,'en'));
+   items=searchable(updated);
+   display();
+ }
+ const format=new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+ function el(tag,txt,cls){const a=document.createElement(tag);a.textContent=txt;if(cls)a.className=cls;return a}
+ function display(){
+   const parts=norm(input.value).split(' ').filter(Boolean),selected=category.value;
+   const rows=items.filter(item=>(!selected||selected===item.key||selected==='art-capital'&&item.art)&&parts.every(piece=>item.search.includes(piece)));
+   const count=rows.length;
+   start=Math.min(start,Math.max(0,Math.ceil(count/perPage)-1)*perPage);
+   const end=Math.min(start+perPage,count),frag=document.createDocumentFragment();
+   rows.slice(start,end).forEach(d=>{
+    let row=el('a','','study');row.href=d.url;row.target='_blank';row.rel='noopener';
+    let time=el('time',format.format(new Date(d.published+'T12:00:00Z')));time.dateTime=d.published;
+    let content=el('div','','words');content.append(el('h3',d.title),el('p',d.summary));
+    let area=el('span',selected==='art-capital'?'Art & Capital':d.short,'field');row.append(time,content,area,el('i','','diag'));frag.append(row)
+   });
+   if(!count){frag.append(el('p','No publications found. Try another term or clear the filters.','empty'))}
+   list.replaceChildren(frag);
+   report.textContent=count===1?'1 publication':count?(start+1)+'–'+end+' of '+count+' '+(count===1?'publication':'publications')+' · Newest first':'No results';
+   clear.hidden=!input.value&&!selected;
+   if(selected==='art-capital') {const extra=el('a','Browse the full Art & Capital collection','art-link open');extra.href='https://mariianyaas.github.io/art-capital/#research-collection';extra.target='_blank';extra.rel='noopener';list.append(extra)}
+   prev.disabled=start===0;next.disabled=end>=count;
+   prev.parentElement.hidden=count<=perPage;
+   node('page').textContent='Page '+(start/perPage+1)+' of '+Math.ceil(count/perPage);
+ }
+ const filter=()=>{start=0;display()};
+ input.oninput=filter;category.onchange=filter;clear.onclick=()=>{input.value='';category.value='';filter();input.focus()};
+ function page(step){start+=step*perPage;display();const dest=node('pub-title');dest.tabIndex=-1;dest.focus({preventScroll:true});node('research').scrollIntoView({block:'start'})}
+ prev.onclick=()=>page(-1);next.onclick=()=>page(1);display();
+ refresh().catch(()=>{ /* Keep the last verified catalogue when offline. */ });
+ node('consult').onclick=()=>node('swan-ask').click();
 })();
 </script>
-<section class="section" id="about"><div class="container"><div class="eyebrow">Professional perspective</div><h2>About this portfolio</h2><p class="about">This portfolio presents independent financial and risk analysis, quantitative tools and executive-oriented research. The aim is to distinguish observed evidence from scenario assumptions, connect uncertainty to management decisions and make every calculation transparent and reproducible. No confidential employer data or proprietary internal methodologies are used.</p></div></section><section class="section connect" id="connect" aria-labelledby="connect-title"><div class="container connect-inner"><div class="eyebrow">Connect & Collaborate</div><h2 id="connect-title">A Good Conversation<br>Starts with a Question.</h2><p class="intro">Whether you are considering a professional opportunity, exploring a financial challenge or have a question about the research, I welcome thoughtful conversations.</p><div class="connect-actions"><a class="connect-liquid-btn" href="mailto:mariia.v.nyaas@gmail.com?subject=Conversation%20%7C%20Financial%20%26%20Risk%20Intelligence"><span class="connect-liquid-label">Start a Conversation <span aria-hidden="true">↗</span></span></a><a class="connect-liquid-btn" href="https://www.linkedin.com/in/mariia-nyaas-1388b34b/" target="_blank" rel="noopener noreferrer"><span class="connect-liquid-label">Connect on LinkedIn <span aria-hidden="true">↗</span></span></a></div></div></section></main>
-<footer class="footer"><div class="container footerinner"><span>© 2026 Mariia Nyaas · Financial & Risk Intelligence</span><span>Independent research · <a href="https://github.com/MariiaNyaas">GitHub</a> · <a href="#connect">Connect</a></span></div></footer>
-</body></html>
+
+
+
+<script>
+(function(){
+  const stage=document.getElementById('swan-stage'), img=document.getElementById('swan-image'), canvas=document.getElementById('swan-canvas'), scene=document.getElementById('expertise'), toggle=document.getElementById('motion-toggle');
+  const note=document.getElementById('swan-note'), ask=document.getElementById('swan-ask');
+  const media=matchMedia('(prefers-reduced-motion: reduce)');
+  let paused=media.matches,raf=0,tx=0,ty=0,x=0,y=0,tilt=0,ready=false,visible=true;
+  let previousTime=0;let reaction=null,commentUntil=0,lastReaction=-Infinity,messagesIndex=0,lastPointer=null,turns=[],lastDir=0;
+  const remarks=["A bold assumption.","Correlation noted.","I shall reserve judgment.","The model has questions.","Rather optimistic, isn't it?","Let's see the evidence.","Not quite a base case."];
+  function showComment(message,duration=3100){note.textContent=message;note.classList.add('comment');commentUntil=performance.now()+duration}
+  function clearComment(){note.textContent='For a second opinion, consult the swan.';note.classList.remove('comment');commentUntil=0}
+  function toggleLabel(){toggle.textContent=paused?'Enable motion':'Pause motion';toggle.setAttribute('aria-pressed',String(paused));stage.classList.toggle('animated',ready&&!paused&&visible)}
+  function begin(){if(raf||paused||!ready||!visible)return;raf=requestAnimationFrame(frame)}
+  function react(kind){
+    const now=performance.now();
+    if(kind==='volatile'&&(reaction||now-lastReaction<8500))return;
+    const message=kind==='volatile'?'Volatility noted.':remarks[messagesIndex++%remarks.length];
+    showComment(message);
+    lastReaction=now;
+    if(paused||!ready){setTimeout(()=>{if(commentUntil&&performance.now()>=commentUntil)clearComment()},3200);return}
+    const sign=tx<-.08?-1:1;
+    reaction={kind,start:now,side:sign,baseX:x,baseY:y};
+    begin();
+  }
+  function setTarget(event){
+    if(paused || (event.pointerType==='touch' && event.type!=='pointerdown' && event.target!==ask))return;
+    const b=scene.getBoundingClientRect(), now=performance.now(),bird=stage.getBoundingClientRect();
+    tx=Math.max(-1,Math.min(1,(event.clientX-(b.left+b.width/2))/(Math.min(b.width*.42,bird.width*.82))));
+    ty=Math.max(-1,Math.min(1,(event.clientY-(bird.top+bird.height*.425))/(bird.height*.59)));
+    if(event.type==='pointermove'&&event.pointerType==='mouse'){
+      if(lastPointer&&now-lastPointer.t<240){
+        const dx=event.clientX-lastPointer.x;
+        if(Math.abs(dx)>Math.max(27,b.width*.037)){
+          const dir=Math.sign(dx);
+          if(lastDir&&dir!==lastDir)turns.push(now);
+          turns=turns.filter(t=>now-t<1150);
+          if(turns.length>=2){react('volatile');turns=[]}
+          lastDir=dir;
+        }
+      }else{turns=[];lastDir=0}
+      lastPointer={x:event.clientX,t:now};
+    }
+    begin();
+  }
+  function reset(){tx=ty=0;lastPointer=null;turns=[];lastDir=0;begin()}
+  scene.addEventListener('pointermove',setTarget,{passive:true});scene.addEventListener('pointerdown',setTarget,{passive:true});scene.addEventListener('pointerleave',reset,{passive:true});scene.addEventListener('pointercancel',reset,{passive:true});scene.addEventListener('pointerup',e=>{if(e.pointerType==='touch')setTimeout(reset,700)});
+  scene.addEventListener('focusin',e=>{if(e.target.matches('.discipline,.art-link')){const a=e.target.getBoundingClientRect();setTarget({clientX:a.left+a.width/2,clientY:a.top+a.height/2,pointerType:'keyboard'});}});
+  ask.addEventListener('click',()=>react('consult'));
+  function resetAnimation(){reaction=null;tx=ty=x=y=tilt=0;clearComment();cancelAnimationFrame(raf);raf=0;toggleLabel();if(!paused)begin()}
+  toggle.addEventListener('click',()=>{paused=!paused;resetAnimation()});
+  media.addEventListener?.('change',e=>{paused=e.matches;resetAnimation()});
+  document.addEventListener('visibilitychange',()=>{visible=!document.hidden;toggleLabel();if(visible){if(commentUntil&&performance.now()>=commentUntil)clearComment();begin()}else{cancelAnimationFrame(raf);raf=0}});
+  // True closed, photo-textured 3D geometry. All movement is spatial vertex rotation, not image warping.
+  let gl=null,gpu=null,mode='poster',ctx=null,frames=[],loaded=0;
+  const fallback=document.getElementById('swan-fallback');
+  const m={"parts": ["/assets/observer-v42/mesh-0.bin", "/assets/observer-v42/mesh-1.bin", "/assets/observer-v42/mesh-2.bin", "/assets/observer-v42/mesh-3.bin", "/assets/observer-v42/mesh-4.bin", "/assets/observer-v42/mesh-5.bin", "/assets/observer-v42/mesh-6.bin"], "bytes": 3108456, "offset": 2331360, "count": 388548, "texture": "/assets/observer-v42/plumage.jpg", "fallback": ["/assets/observer-v42/poses-0.json", "/assets/observer-v42/poses-1.json", "/assets/observer-v42/poses-2.json", "/assets/observer-v42/poses-3.json", "/assets/observer-v42/poses-4.json"]};
+  async function resource(url){
+    const response=await fetch(url);
+    if(!response.ok)throw Error('Unable to load '+url);
+    return response;
+  }
+  function shader(type,src){let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s}
+  async function initGPU(){
+    gl=canvas.getContext('webgl',{alpha:true,antialias:true,depth:true,premultipliedAlpha:false});if(!gl)throw Error('WebGL unavailable');
+    const vs=shader(gl.VERTEX_SHADER,`
+      precision highp float;
+      attribute vec3 aPos,aNormal;attribute vec2 aUV;attribute float aWeight;uniform vec3 uPose;varying vec2 vUV;varying vec3 vNormal;varying float vW;
+      vec3 turn(vec3 p,vec3 k,float a){return p*cos(a)+cross(k,p)*sin(a)+k*dot(k,p)*(1.-cos(a));}
+      void main(){
+        vec3 pivot=vec3(.225,-.006,.53),side=normalize(vec3(.59,.81,0.));
+        float yaw=uPose.x*aWeight,pitch=uPose.y*aWeight,roll=uPose.z*aWeight;
+        vec3 fwd=normalize(vec3(.81,-.59,0.));
+        vec3 p=aPos-pivot;
+        p=turn(turn(turn(p,fwd,roll),side,pitch),vec3(0.,0.,1.),yaw)+pivot;
+        vec3 n=turn(turn(turn(aNormal,fwd,roll),side,pitch),vec3(0.,0.,1.),yaw);
+        gl_Position=vec4(p.x*.94,p.z*.94+.015,p.y*.3,1.);vUV=aUV;vNormal=n;vW=aWeight;
+      }`);
+    const fs=shader(gl.FRAGMENT_SHADER,`
+      precision mediump float;uniform sampler2D uTex;varying vec2 vUV;varying vec3 vNormal;varying float vW;
+      void main(){vec3 tex=texture2D(uTex,vUV).rgb;
+        float d=clamp(dot(normalize(vNormal),normalize(vec3(-.2,-.9,.35))),-1.,1.);
+        float shade=mix(1.,.94+.06*abs(d),vW);gl_FragColor=vec4(tex*shade,1.);}
+      `);
+    let p=gl.createProgram();gl.attachShader(p,vs);gl.attachShader(p,fs);gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));gl.useProgram(p);
+    const parts=await Promise.all(m.parts.map(async url=>(await resource(url)).arrayBuffer()));
+    const data=new Uint8Array(m.bytes);
+    let off=0;
+    for(const part of parts){data.set(new Uint8Array(part),off);off+=part.byteLength}
+    if(off!==m.bytes||gl.isContextLost())throw Error('Incomplete 3D scene');
+    let vb=gl.createBuffer(),ib=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data.buffer,0,m.offset/4),gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(data.buffer,m.offset,m.count),gl.STATIC_DRAW);
+    for(let [name,num,offset] of [['aPos',3,0],['aNormal',3,12],['aUV',2,24],['aWeight',1,32]]){let at=gl.getAttribLocation(p,name);gl.enableVertexAttribArray(at);gl.vertexAttribPointer(at,num,gl.FLOAT,false,36,offset)}
+    gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clearColor(0,0,0,0);gl.disable(gl.CULL_FACE);
+    const tex=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);
+    let image=new Image();image.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,image);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+      gpu={pose:gl.getUniformLocation(p,'uPose'),count:m.count};mode='gpu';ready=true;stage.classList.add('gpu');resize();toggleLabel();begin();};
+    image.onerror=()=>initFallback();image.src=m.texture;
+    canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false;stage.classList.remove('gpu','animated');initFallback()});
+  }
+  async function initFallback(){
+    try{ctx=fallback.getContext('2d',{alpha:true});if(!ctx)throw Error('Canvas unavailable');const urls=(await Promise.all(m.fallback.map(async url=>(await resource(url)).json()))).flat();
+      if(urls.length!==45)throw Error('Incomplete rendered poses');
+      frames=urls.map(()=>null);loaded=0;urls.forEach((s,i)=>{let im=new Image();im.onload=()=>{frames[i]=im;if(++loaded===urls.length){mode='rendered';ready=true;stage.classList.add('rendered');resize();toggleLabel();begin()}};im.src=s});
+    }catch(e){toggle.disabled=true;toggle.textContent='Static view';}
+  }
+  async function init(){try{await initGPU()}catch(e){console.info('Using rendered 3D poses',e);initFallback()}}
+  function resize(){if(!ready)return;const b=stage.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),sz=Math.max(1,Math.round(Math.min(b.width,b.height)*d));let c=mode==='gpu'?canvas:fallback;c.width=c.height=sz;if(mode==='gpu')gl.viewport(0,0,sz,sz);draw()}
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+  function draw(){if(!ready)return;
+    // At rest, original authored pose. Exaggerations limited to an anatomically plausible arc.
+    const yaw=x<0?x*1.885:x*.46,pitch=clamp(y*.50,-.50,.50),roll=tilt*.14;
+    if(mode==='gpu'){gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform3f(gpu.pose,yaw,pitch,roll);gl.drawElements(gl.TRIANGLES,gpu.count,gl.UNSIGNED_SHORT,0)}
+    else if(mode==='rendered'){let ix=clamp(Math.round((x+1)*4),0,8),iy=clamp(Math.round((y+1)*2),0,4);let im=frames[iy*9+ix];if(im){ctx.clearRect(0,0,fallback.width,fallback.height);ctx.drawImage(im,0,0,fallback.width,fallback.height)}}
+  }
+  function frame(now){
+    raf=0;if(paused||!visible||!ready)return;
+    let gx=tx,gy=ty,gt=0;
+    if(reaction){
+      const r=reaction,t=(now-r.start)/1000, side=r.side;
+      // Small, purposeful pauses and a single quizzical tilt. The body is unchanged.
+      if(t<.46){gx=r.baseX*.45+side*.22;gy=-.36;gt=side*.60}
+      else if(t<1.06){gx=side*.15;gy=.14;gt=side*.74}
+      else if(t<1.30){gx=side*.15;gy=.52;gt=side*.36}
+      else if(t<1.70){gx=side*.15;gy=-.08;gt=side*.26}
+      else if(t<2.15){gx=side*.15;gy=.04;gt=side*.08}
+      else{reaction=null}
+    }
+    if(commentUntil&&now>=commentUntil)clearComment();
+    const step=previousTime?Math.min(60,now-previousTime):16.7;previousTime=now;
+    const k=1-Math.exp(-step/184);x+=(gx-x)*k;y+=(gy-y)*k;tilt+=(gt-tilt)*(1-Math.exp(-step/170));draw();
+    if(reaction||commentUntil||Math.abs(gx-x)+Math.abs(gy-y)+Math.abs(gt-tilt)>.0006)begin();
+  }
+  new ResizeObserver(resize).observe(stage);toggleLabel();init();
+})();
+</script>
+</body>
+</html>
