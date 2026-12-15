@@ -421,11 +421,11 @@ html:not(.scripted) .basic-hint{display:block;text-align:center;font:italic 1.2r
 @media(prefers-reduced-motion:reduce),(hover:none){html:not(.scripted) .basic-hint{display:none}}
 @media(prefers-reduced-motion:no-preference){
  @supports selector(:has(*)){
-  html:not(.has-motion) .lookzones{display:grid;position:absolute;inset:0;grid-template-columns:repeat(13,1fr);grid-template-rows:repeat(5,1fr);z-index:1}
+  html:not(.scripted) .lookzones{display:grid;position:absolute;inset:0;grid-template-columns:repeat(13,1fr);grid-template-rows:repeat(5,1fr);z-index:1}
   html:not(.has-motion) .discipline{z-index:2}
   html:not(.has-motion) #estimate{pointer-events:none}
   html:not(.has-motion) .orbits:has(.lookzones i:hover,.discipline:hover) #portrait:after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--pose) center/contain no-repeat;filter:saturate(.82) brightness(.96) contrast(1.06)}
-  html:not(.has-motion) .orbits:has(.lookzones i:hover,.discipline:hover) #rest{opacity:0}
+  html:not(.scripted) .orbits:has(.lookzones i:hover,.discipline:hover) #rest{opacity:0}
   @media(max-width:760px){html:not(.has-motion) .lookzones{height:var(--orbit)}}
  }
 }
@@ -637,7 +637,7 @@ html:not(.scripted) .basic-hint{display:block;text-align:center;font:italic 1.2r
 <script type="application/json" id="art-model">{"topology":[248,282,92],"texture":"/art-capital/assets/athlete-v2/scan.jpg","packed":"/art-capital/assets/athlete-v2/geometry.bin","poses":["/art-capital/assets/athlete-v2/poses-0.css","/art-capital/assets/athlete-v2/poses-1.css","/art-capital/assets/athlete-v2/poses-2.css","/art-capital/assets/athlete-v2/poses-3.css","/art-capital/assets/athlete-v2/poses-4.css"]}</script>
 <script>(()=>{
 'use strict';
-const $=id=>document.getElementById(id),stage=$('portrait'),scene=$('hero'),canvas=$('marble'),rendered=$('rendered'),toggle=$('motion'),ask=$('ask'),note=$('answer');
+const $=id=>document.getElementById(id),stage=$('portrait'),scene=$('hero'),display=$('marble'),rendered=$('rendered'),toggle=$('motion'),ask=$('ask'),note=$('answer');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),rest=[-31,-5.4,-4.2];
 let paused=reduced.matches,visible=true,draw=null,raf=0,last=0,cur=rest.slice(),goal=rest.slice(),reply=0,timer=0,resetTouch=0,counter=0,setup=false;
 const root=document.documentElement;
@@ -733,7 +733,7 @@ function ready(fn,kind){fn(cur);draw=fn;stage.dataset.mode=kind;refresh();launch
 // Orthographic software rasterizer for devices without WebGL. The atlas and
 // head/neck weights are identical to the GPU path. Keep the two surfaces separate.
 function softwareRenderer(targetCanvas,vertices,topology,tex){
- const ctx=targetCanvas.getContext('2d',{alpha:true});
+ const ctx=targetCanvas.getContext('2d',{alpha:true,willReadFrequently:true});
  if(!ctx)throw Error('2D canvas unavailable');
  const source=document.createElement('canvas'),tw=source.width=1536,th=source.height=1024;
  const texture=source.getContext('2d',{willReadFrequently:true});
@@ -864,14 +864,14 @@ async function fallback(){
  }
 }
 function useBackup(){
- draw=null;refresh();
+ draw=null;
  if(held&&stage.dataset.mode!=='soft'){
    try{
      const fn=softwareRenderer($('soft'),held.vertices,atlas.topology,held.tex);
      ready(fn,'soft');return
    }catch{}
  }
- fallback()
+ refresh();fallback()
 }
 async function init(){
  if(setup||paused)return;setup=true;
@@ -894,8 +894,12 @@ async function init(){
    }
  }
  held={vertices:v,tex};
+ // Render offscreen. Only present a finished frame to the masked portrait.
+ const canvas=document.createElement('canvas');
  const gl=canvas.getContext('webgl2',{antialias:true,alpha:true,depth:true,premultipliedAlpha:false,preserveDrawingBuffer:true});
  if(!gl)throw Error('Using software');
+ const view=display.getContext('2d',{alpha:true,willReadFrequently:true});
+ if(!view)throw Error('Presentation unavailable');
  let at=0;
  for(let r=0;r<skull+neck-1;r++){
   if(r===skull-1)continue;
@@ -935,11 +939,31 @@ async function init(){
  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clearColor(0,0,0,0);
  const rot=gl.getUniformLocation(p,'euler');
- const resize=()=>{const dim=size();if(canvas.width!==dim){canvas.width=canvas.height=dim;gl.viewport(0,0,dim,dim)}};
- resize();
+ const resize=()=>{const dim=size();if(canvas.width!==dim||canvas.height!==dim){canvas.width=canvas.height=dim;gl.viewport(0,0,dim,dim)}};
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(stage.dataset.mode==='gl')useBackup()});
- if('ResizeObserver'in window)new ResizeObserver(()=>{resize();launch()}).observe(stage);
- ready(([a,b,c])=>{gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform3f(rot,a,b,c);gl.drawElements(gl.TRIANGLES,ind.length,gl.UNSIGNED_INT,0)},'gl');
+ if('ResizeObserver'in window)new ResizeObserver(()=>{if(stage.dataset.mode==='gl')launch()}).observe(stage);
+ const centre=new Uint8Array(4);
+ let first=true;
+ ready(([a,b,c])=>{
+   resize();
+   if(gl.isContextLost())throw Error('Lost renderer');
+   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+   gl.uniform3f(rot,a,b,c);
+   gl.drawElements(gl.TRIANGLES,ind.length,gl.UNSIGNED_INT,0);
+   const n=canvas.width;
+   // The middle of the canvas lies inside the face for every allowed pose.
+   // Reject an empty frame before it replaces the last valid view.
+   centre[3]=0;
+   gl.readPixels(n>>1,n>>1,1,1,gl.RGBA,gl.UNSIGNED_BYTE,centre);
+   if(!centre[3])throw Error('Empty model frame');
+   if(display.width!==n||display.height!==n){display.width=display.height=n;first=true}
+   view.globalCompositeOperation='copy';
+   view.drawImage(canvas,0,0);
+   if(first||Math.abs(a-goal[0])+Math.abs(b-goal[1])<.05){
+     if(!view.getImageData(n>>1,n>>1,1,1).data[3])throw Error('Empty display frame');
+     first=false
+   }
+ },'gl');
  if(gl.getError()!==gl.NO_ERROR)throw Error('GPU unavailable')
  }catch{useBackup()}
 }
