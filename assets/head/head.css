@@ -1,0 +1,28 @@
+.research-portrait {
+  position:relative;
+  width:100%;
+  aspect-ratio:1;
+  isolation:isolate;
+  user-select:none;
+  -webkit-user-select:none;
+  touch-action:pan-y pinch-zoom;
+}
+.research-portrait > :is(img,canvas) {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:contain;
+  pointer-events:none;
+}
+.research-portrait > img {
+  filter:saturate(.82) brightness(.96) contrast(1.06);
+  -webkit-mask-image:linear-gradient(#000 75%,#000a 83%,transparent 93%);
+  mask-image:linear-gradient(#000 75%,#000a 83%,transparent 93%);
+}
+.research-portrait:not([data-mode="soft"]) > .rp-model,
+.research-portrait:not([data-mode="frames"]) > .rp-frame,
+.research-portrait:is([data-mode="soft"],[data-mode="frames"]) > .rp-poster {
+  visibility:hidden;
+}
