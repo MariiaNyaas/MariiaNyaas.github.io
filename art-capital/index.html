@@ -1,57 +1,950 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Art & Capital Intelligence — independent data-driven research on art market cycles, auctions, valuation and investment risk."><link rel="canonical" href="https://mariianyaas.github.io/art-capital/"><title>Art &amp; Capital Intelligence | Mariia Nyaas</title>
-<style>
-:root{--navy:#071521;--gold:#e1b65e;--gold-soft:#ceb382;--ivory:#f4eee4;--muted:#c7cdd4;--line:#67717a}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#091725;color:var(--ivory);font:16px/1.58 Georgia,'Times New Roman',serif}a{color:inherit;text-decoration:none}a:focus-visible{outline:2px solid var(--gold);outline-offset:5px}.wrap{max-width:1536px;margin:0 auto;padding:0 40px}
-.site-header{background:#081521;border-bottom:1px solid rgba(209,171,97,.65)}.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:28px}.identity{display:flex;align-items:center;gap:30px;white-space:nowrap}.brand{font-size:25px;letter-spacing:.22em}.identity .bar{height:26px;border-left:1px solid #55616c}.identity .descriptor{font-size:18px}.nav-links{display:flex;gap:40px;align-items:center;font-size:17px}.nav-links a:hover{color:var(--gold)}
-.hero{position:relative;isolation:isolate;border-bottom:1px solid var(--gold-soft);background-color:#071521;background-image:linear-gradient(90deg,#081621 0%,rgba(8,22,33,.96) 42%,rgba(8,22,33,.22) 77%,rgba(8,22,33,.05) 100%),url('/art-capital/assets/art-hero.avif');background-position:center,right center;background-size:cover,auto 100%;background-repeat:no-repeat}.hero-content{min-height:426px;padding:43px 40px 47px}.eyebrow{color:var(--gold);font:500 15px/1.5 Georgia,serif;letter-spacing:.28em;text-transform:uppercase}.hero h1{font:400 clamp(40px,4.3vw,67px)/1.09 Georgia,serif;letter-spacing:-.018em;margin:16px 0 10px;max-width:930px}.hero .subtitle{font-size:30px;line-height:1.28;margin:0 0 12px}.intro{font-size:20px;line-height:1.57;max-width:715px;margin:0 0 29px}.actions{display:flex;align-items:center;gap:25px;flex-wrap:wrap}.btn{display:inline-block;padding:12px 29px;border:1px solid var(--gold);border-radius:11px;font-size:18px;min-height:50px}.btn-primary{background:linear-gradient(130deg,#ffdf91,#bb8b3d);color:#111924;border-color:#d5aa57;font-weight:600}.btn:hover{filter:brightness(1.12)}
-.research{padding:22px 0 72px;background:radial-gradient(ellipse at 40% 0%,#0f2030,#081522 78%)}.section-heading{display:flex;align-items:baseline;justify-content:space-between;gap:30px}.section-heading h2{font:400 clamp(35px,3.1vw,48px)/1.2 Georgia,serif;margin:10px 0 23px}.count{font-style:italic;font-size:21px;color:var(--ivory)}.art-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.art-card{position:relative;isolation:isolate;display:block;overflow:hidden;min-height:166px;padding:19px 26px;border:1px solid rgba(167,179,187,.7);border-radius:15px;background:#081724;transition:transform .2s,border-color .2s,box-shadow .2s}.art-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 10px 25px rgba(0,0,0,.22)}.art-card .card-image{position:absolute;z-index:-1;inset:0 0 0 auto;width:46%;background-image:url('/art-capital/assets/art-textures-atlas.avif');background-size:300% 200%;background-repeat:no-repeat;mask-image:linear-gradient(90deg,transparent 0%,black 53%);opacity:.96}.art-card-1 .card-image{background-position:0 0}.art-card-2 .card-image{background-position:50% 0}.art-card-3 .card-image{background-position:100% 0}.art-card-4 .card-image{background-position:0 100%}.art-card-5 .card-image{background-position:50% 100%}.art-card-6 .card-image{background-position:100% 100%}.art-card:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(8,21,33,.2) 0%,transparent 60%);pointer-events:none}.card-top{display:flex;align-items:center;gap:24px;color:var(--gold)}.card-symbol{line-height:0}.card-no{font:17px Georgia,serif;letter-spacing:.14em}.art-card h3{font:400 clamp(19px,1.55vw,26px)/1.24 Georgia,serif;margin:1px 0 9px 69px}.art-card p{font-size:16px;line-height:1.45;color:#e2e4e4;margin:0 24px 0 69px;max-width:315px}.circle-arrow{position:absolute;right:22px;bottom:24px;border:1px solid var(--gold);border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font:20px Georgia,serif;color:var(--gold)}
-.methodology{padding:4px 0 52px}.methodology p{max-width:920px;color:var(--muted);font:14px/1.8 system-ui,sans-serif}.methodology h2{font-size:24px;font-weight:400}.footer{border-top:1px solid #425267;padding:26px 0 35px;color:#9aa9ba;font:13px system-ui,sans-serif}.footer a{color:var(--gold-soft)}
-@media(max-width:1250px){.identity .descriptor{font-size:15px}.nav-links{gap:19px;font-size:15px}.hero .subtitle{font-size:26px}.intro{max-width:600px}.art-card{padding:18px}.art-card h3,.art-card p{margin-left:55px}.card-top{gap:14px}}
-@media(max-width:950px){.brand{font-size:19px}.identity{gap:15px}.identity .descriptor{display:none}.identity .bar{display:none}.hero{background-size:cover,auto 100%;background-position:center,120% center}.hero-content{min-height:405px}.hero h1{max-width:750px}.intro{max-width:560px}.art-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.wrap{padding:0 20px}.nav{min-height:65px;flex-wrap:wrap;padding:12px 0}.brand{font-size:16px}.nav-links{gap:14px;flex-wrap:wrap;font-size:12px}.hero{background-image:linear-gradient(90deg,rgba(7,18,29,.95),rgba(7,18,29,.58)),url('/art-capital/assets/art-hero.avif');background-size:cover,auto 100%;background-position:center,right center}.hero-content{padding:39px 20px 43px;min-height:480px}.eyebrow{font-size:11px}.hero h1{font-size:40px}.hero .subtitle{font-size:23px}.intro{font-size:16px}.actions{gap:12px}.btn{font-size:15px;padding:11px 17px}.research{padding-top:22px}.section-heading h2{font-size:36px}.count{font-size:15px;white-space:nowrap}.art-grid{grid-template-columns:1fr;gap:16px}.art-card{min-height:170px}.art-card h3{font-size:23px}.art-card p{font-size:15px}}
-.art-card-7 .card-image{background-image:linear-gradient(135deg,rgba(8,22,35,.35),rgba(8,22,35,.05)),url("/art-capital/assets/art-hero.avif");background-position:center;background-size:cover}.art-card-7 .card-symbol{font:40px Georgia,serif;color:#e1b65e}.art-card-8 .card-image{background-image:linear-gradient(135deg,rgba(8,22,35,.35),rgba(8,22,35,.05)),url("/art-capital/assets/art-hero.avif");background-position:65% center;background-size:cover}.art-card-8 .card-symbol{font:40px Georgia,serif;color:#e1b65e}.art-card-9 .card-image,.art-card-10 .card-image,.art-card-11 .card-image{background-image:linear-gradient(105deg,rgba(8,22,35,.68) 0%,rgba(8,22,35,.2) 72%),url('/art-capital/assets/art-column-relief.svg?v=1');background-position:center,right center;background-size:cover,cover}.art-card-10 .card-symbol{display:inline-flex;align-items:center;justify-content:center;width:45px;height:45px;color:#e1b65e}.art-card-10 .card-symbol svg{display:block}.art-card-11 .card-symbol{font:40px Georgia,serif;color:#e1b65e}
-.library-toolbar{display:flex;gap:16px;align-items:end;flex-wrap:wrap;margin:0 0 23px}.library-field{display:flex;flex-direction:column;gap:8px;flex:1;min-width:220px;max-width:420px;font:13px/1.5 system-ui,sans-serif;color:var(--gold-soft)}.library-field input,.library-field select{width:100%;padding:13px 15px;border:1px solid rgba(167,179,187,.7);border-radius:6px;background:#102639;color:var(--ivory);font:14px system-ui,sans-serif}.library-field input::placeholder{color:#b9c1c9}.library-field input:focus-visible,.library-field select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}.art-card[hidden]{display:none!important}.library-empty{padding:25px 0;color:var(--muted);font:15px system-ui,sans-serif}@media(max-width:620px){.library-field{max-width:none;min-width:100%}}
-</style></head><body>
-<header class="site-header"><div class="wrap nav"><div class="identity"><a class="brand" href="/">MARIIA NYAAS</a><span class="bar" aria-hidden="true"></span><span class="descriptor">Financial &amp; Risk Intelligence</span></div><nav class="nav-links" aria-label="Research navigation"><a href="/#intelligence">Disciplines</a><a href="/#research">Research</a><a href="#methodology">Methodology</a><a href="/#about">About</a><a href="/#connect">Connect</a></nav></div></header>
-<main><section class="hero"><div class="wrap hero-content"><div class="eyebrow">Special Interest · Research Laboratory</div><h1>Art &amp; Capital Intelligence</h1><p class="subtitle">The Economics of Art as an Asset Class</p><p class="intro">Independent research on art markets, valuation dynamics, capital flows, liquidity and investment risk — with data, models and interactive scenarios.</p><div class="actions"><a class="btn btn-primary" href="#research-collection">Explore Research ↓</a><a class="btn" href="#methodology">Methodology</a></div></div></section>
-<section class="research" id="research-collection"><div class="wrap"><div class="section-heading"><h2>Research Collection</h2><span class="count" id="research-count" aria-live="polite">10 studies</span></div><div class="library-toolbar"><label class="library-field">Search Research<input type="search" id="art-search" placeholder="Search research by title or topic…" autocomplete="off" aria-label="Search Research"></label><label class="library-field">Sort Research<select id="art-sort" aria-label="Sort Research"><option value="newest">Newest First</option><option value="oldest">Oldest First</option><option value="title">Title A to Z</option></select></label></div><div class="art-grid" id="art-research-grid"><a class="art-card art-card-1" data-order="1" href="./market-cycle/" aria-label="Explore The Art Market Cycle"><span class="card-image" aria-hidden="true"></span><span class="card-content"><span class="card-top"><span class="card-symbol"><svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 19v-5h3v5M11 19V9h3v10M17 19V5h3v14M4 9l5-4 4 2 6-5M16 2h3v3"/></svg></span><span class="card-no">01</span></span><h3>The Art Market Cycle</h3><p>Global market dynamics, turnover and sensitivity to economic shocks.</p></span><span class="circle-arrow" aria-hidden="true">→</span></a>
-<a class="art-card art-card-2" data-order="2" href="./auction-barbell/" aria-label="Explore The Auction Barbell"><span class="card-image" aria-hidden="true"></span><span class="card-content"><span class="card-top"><span class="card-symbol"><svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l5 5M7 12l5 5M4 15l9-9 5 5-9 9H4v-5zM13 4l3-3 7 7-3 3zM2 22h20"/></svg></span><span class="card-no">02</span></span><h3>The Auction Barbell</h3><p>Polarisation of the auction market: record highs vs. a shrinking mid-tier.</p></span><span class="circle-arrow" aria-hidden="true">→</span></a>
-<a class="art-card art-card-3" data-order="3" href="./geographic-exposure/" aria-label="Explore Geography of Art Capital"><span class="card-image" aria-hidden="true"></span><span class="card-content"><span class="card-top"><span class="card-symbol"><svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c4 4 4 16 0 20M12 2c-4 4-4 16 0 20M4.5 6h15M4.5 18h15"/></svg></span><span class="card-no">03</span></span><h3>Geography of Art Capital</h3><p>Where art capital concentrates — US, UK and China — and the currency risk.</p></span><span class="circle-arrow" aria-hidden="true">→</span></a>
-<a class="art-card art-card-4" data-order="4" href="./dealer-margins/" aria-label="Explore Dealer Economics"><span class="card-image" aria-hidden="true"></span><span class="card-content"><span class="card-top"><span class="card-symbol"><svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8l10-5 10 5-10 5zM2 13l10 5 10-5M2 18l10 5 10-5"/></svg></span><span class="card-no">04</span></span><h3>Dealer Economics</h3><p>Gallery economics, revenue streams and margin pressure.</p></span><span class="circle-arrow" aria-hidden="true">→</span></a>
-<a class="art-card art-card-5" data-order="5" href="./digital-channel/" aria-label="Explore Digital Art Sales"><span class="card-image" aria-hidden="true"></span><span class="card-content"><span class="card-top"><span class="card-symbol"><svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="15" rx="1"/><path d="M8 22h8M12 18v4"/></svg></span><span class="card-no">05</span></span><h3>Digital Art Sales</h3><p>The rise of online sales and the changing structure of demand.</p></span><span class="circle-arrow" aria-hidden="true">→</span></a>
-<a class="art-card art-card-6" data-order="6" href="./art-ownership-irr/" aria-label="Explore Art Ownership IRR"><span class="card-image" aria-hidden="true"></span><span class="card-content"><span class="card-top"><span class="card-symbol"><svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="8" cy="5" rx="6" ry="3"/><path d="M2 5v5c0 4 12 4 12 0V5M2 10v5c0 4 12 4 12 0v-5M2 15v4c0 4 12 4 12 0v-4M15 12c4-2 7-1 7 2s-5 5-9 3M14 19c4 2 8 1 8-2v-3"/></svg></span><span class="card-no">06</span></span><h3>Art Ownership IRR</h3><p>The investment case for art: returns, fees, liquidity and inflation.</p></span><span class="circle-arrow" aria-hidden="true">→</span></a><a class="art-card art-card-7" data-order="7" href="./invisible-art-market/" aria-label="Explore The Invisible Art Market"><span class="card-image" aria-hidden="true"></span><span class="card-content"><span class="card-top"><span class="card-symbol" aria-hidden="true">✧</span><span class="card-no">07</span></span><h3>The Invisible Art Market</h3><p>Where new collector demand may emerge: 24 countries, 14 cross-sector indicators and a commercial pilot model.</p></span><span class="circle-arrow" aria-hidden="true">→</span></a><a class="art-card art-card-8" data-order="8" href="./the-price-of-silence/" aria-label="Explore The Price of Silence"><span class="card-image" aria-hidden="true"></span><span class="card-content"><span class="card-top"><span class="card-symbol" aria-hidden="true">◈</span><span class="card-no">08</span></span><h3>The Price of Silence</h3><p>Monetary-policy surprises, art investment liquidity, robust estimates and hidden transaction-selection risk.</p></span><span class="circle-arrow" aria-hidden="true">→</span></a><a class="art-card art-card-9" data-order="9" href="./before-the-hammer-falls/" aria-label="Explore Before the Hammer Falls"><span class="card-image" aria-hidden="true"></span><span class="card-content"><span class="card-top"><span class="card-symbol"><svg viewBox="0 0 24 24" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v3H4zM7 8v4m10-4v4M5 12h14l-2 3H7zM12 15v5M8 20h8"/><path d="M3 3h18" stroke-dasharray="2 3"/></svg></span><span class="card-no">09</span></span><h3>Before the Hammer Falls</h3><p>Speculative trading and bubble-risk signals: global auction geography, liquidity scenarios and commercial decision intelligence.</p></span><span class="circle-arrow" aria-hidden="true">→</span></a><a class="art-card art-card-10" data-order="10" href="./resale-right-paradox/" aria-label="Explore The Resale Right Paradox"><span class="card-image" aria-hidden="true"></span><span class="card-content"><span class="card-top"><span class="card-symbol" aria-hidden="true"><svg width="43" height="43" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 12h30M14 12v8m20-8v8M24 8v27" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M14 20 6 33h16L14 20Zm20 0-8 13h16L34 20Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M6 33c2 5 14 5 16 0m4 0c2 5 14 5 16 0M16 39h16M12 43h24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="card-no">10</span></span><h3>The Resale Right Paradox</h3><p>Artist’s Resale Right: UK 2024 reform, royalty thresholds, buyer–seller incidence, eight interactive research laboratories and investor return scenarios.</p></span><span class="circle-arrow" aria-hidden="true">→</span></a></div><p class="library-empty" id="art-no-results" hidden>No research matches your search.</p></div></section>
-<section class="methodology" id="methodology"><div class="wrap"><h2>Methodology &amp; Data Integrity</h2><p>Research preview. Each study distinguishes source observations from illustrative financial scenarios. Market turnover should not be interpreted as investment performance. Source descriptions and modelling limitations are provided within each individual study.</p></div></section></main><footer class="footer"><div class="wrap"><a href="/">← Return to Main Portfolio</a> · Independent research · Evidence. Insight. Decision.</div></footer><script>
-(function(){
-'use strict';
-const grid=document.getElementById('art-research-grid');
-const search=document.getElementById('art-search');
-const sort=document.getElementById('art-sort');
-const count=document.getElementById('research-count');
-const empty=document.getElementById('art-no-results');
-grid.insertAdjacentHTML('beforeend','<a class="art-card art-card-11" data-order="11" href="/daily-intelligence/2026-11-22/07-art-capital/" aria-label="Explore The Museum Subsidy Resilience Test"><span class="card-image" aria-hidden="true"></span><span class="card-content"><span class="card-top"><span class="card-symbol" aria-hidden="true">◫</span><span class="card-no">11</span></span><h3>The Museum Subsidy Resilience Test</h3><p>Public funding, own revenue and the limits of predicting cultural demand.</p></span><span class="circle-arrow" aria-hidden="true">→</span></a>');
-const cards=Array.from(grid.querySelectorAll('.art-card'));
-function update(){
-const query=search.value.trim().toLocaleLowerCase('en');
-const order=sort.value;
-const ordered=cards.slice().sort((a,b)=>{
-if(order==='title')return a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent,'en');
-const delta=Number(b.dataset.order)-Number(a.dataset.order);
-return order==='oldest'?-delta:delta;
-});
-const fragment=document.createDocumentFragment();
-let visible=0;
-for(const card of ordered){
-const text=(card.querySelector('h3').textContent+' '+card.querySelector('p').textContent).toLocaleLowerCase('en');
-card.hidden=!text.includes(query);
-if(!card.hidden)visible++;
-fragment.appendChild(card);
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08090a">
+<link rel="canonical" href="https://mariianyaas.github.io/art-capital/">
+<link rel="preload" as="image" href="/art-capital/assets/athlete-v2/portrait.webp" fetchpriority="high">
+<meta property="og:title" content="Art &amp; Capital Intelligence | Mariia Nyaas">
+<meta property="og:description" content="Research on the economics of collecting, auction markets, cultural institutions and the costs of ownership.">
+<meta property="og:url" content="https://mariianyaas.github.io/art-capital/">
+<meta property="og:image" content="https://mariianyaas.github.io/art-capital/assets/art-hero.avif">
+<meta name="description" content="Art & Capital Intelligence by Mariia Nyaas. Research on the economics of collecting, auction markets, cultural institutions and the costs of ownership.">
+<title>Art &amp; Capital Intelligence | Mariia Nyaas</title>
+<link rel="icon" href="data:,">
+<style>@font-face{font-family:'Observer';font-weight:400;font-style:normal;font-display:swap;src:url(/assets/observer-v42/cormorant.woff) format('woff')}
+@font-face{font-family:'Observer';font-weight:400;font-style:italic;font-display:swap;src:url(/assets/observer-v42/cormorant-italic.woff) format('woff')}
+@font-face{font-family:'DM Sans';font-weight:400;font-style:normal;font-display:swap;src:url(/assets/observer-v42/dm-sans.woff) format('woff')}
+/*Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+/*Copyright 2015 the Cormorant Project Authors (github.com/CatharsisFonts/Cormorant)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+
+
+:root{color-scheme:dark;--bg:#08090a;--ink:#ecebe7;--ash:#a4a6a9;--edge:#2b2c2e;--sub:#babbbd;--line:#454548;--red:#d0514a;--serif:Observer,Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--max:1344px;--gap:clamp(2.3rem,5.3vw,6rem);--head:5.65rem}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg);scroll-padding-top:1rem}
+body{margin:0;color:var(--ink);background:var(--bg);font:400 1rem/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a,button,select,input{color:inherit;font:inherit}
+a,button{text-decoration:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{border:0;background:none;cursor:pointer;padding:0}
+button:disabled{cursor:default}
+:focus-visible{outline:1px solid #dedede;outline-offset:6px}
+::selection{color:white;background:#762e2c}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0;font-weight:400}
+h1,h2,h3{font-family:var(--serif);line-height:1.04}
+i,em{font-weight:400}
+.shell{margin:auto;width:min(var(--max),calc(100% - var(--gap)*2))}
+.skip,.sr{width:1px;height:1px;position:absolute;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{z-index:10;left:12px;top:12px;padding:.75rem 1rem;background:#151515;width:auto;height:auto;clip-path:none}
+header{position:relative;z-index:5;background:#08090a;border-bottom:1px solid #292a2b}
+.mast,.foot,.hero-rail,nav,.tools,.section-heading,.library-status,.pagination,.contact-links{display:flex;align-items:center;justify-content:space-between}
+.mast{min-height:var(--head);gap:1.5rem}
+.brand{display:inline-flex;flex-direction:column;gap:.42rem;white-space:nowrap;line-height:1}
+.brand strong{font:400 1.62rem/1 var(--serif);letter-spacing:.114em;text-transform:uppercase}
+.brand span{font-size:.635rem;letter-spacing:.177em;text-transform:uppercase;color:#b1b2b5}
+nav{gap:clamp(1.5rem,2.85vw,3.1rem);font-size:.94rem;color:#c7c8c9}
+nav a{position:relative;padding:.65rem 0;transition:color .25s ease}
+nav a:hover,.foot a:hover,.down:hover,.consult:hover,#motion-toggle:hover{color:#fff}
+nav a:not(.contact):after{content:"";position:absolute;bottom:.3rem;left:0;right:0;height:1px;background:#cecfcf;transform:scaleX(0);transform-origin:left;transition:.25s}
+nav a:hover:after{transform:scaleX(1)}
+nav .contact{padding:.65rem 1.4rem;color:#f1f1ed;border:1px solid #48494b;border-radius:2px;transition:.25s}
+nav .contact:hover{background:#e9e7e2;color:#08090a}
+.menu{display:none}
+
+:root{--gold:#d2b071;--edge:#303030;--ash:#b9b6b0;--bg:#08090a;--ink:#eeeae3;--max:1380px;--head:clamp(4.9rem,9.2svh,5.8rem)}
+::selection{background:#815f32;color:white}
+:focus-visible{outline-color:#dab674}
+h2:focus{outline:none}
+.hero{isolation:isolate;position:relative;overflow:hidden;background:radial-gradient(ellipse 48% 62% at 50% 54%,#202021 0%,#101114 45%,var(--bg) 97%);border-bottom:1px solid var(--edge)}
+.hero-inner{--orbit:min(42vw,57svh,630px);--lead:clamp(2.6rem,5.2vw,6rem);position:relative}
+.title{text-align:center;padding-top:clamp(1.45rem,3.6svh,3.25rem);padding-bottom:clamp(1.1rem,3svh,2.3rem)}
+h1{font-size:clamp(4.5rem,min(7.3vw,10.7svh),8rem);font-weight:400;line-height:.98;letter-spacing:-.045em}
+em{color:var(--gold)}
+h1 em{margin:0 .025em 0 -.025em;font-size:.91em}
+.title p{color:#c7c2bb;font:italic clamp(1.34rem,1.85vw,1.82rem)/1.25 var(--serif);margin-top:.68rem;letter-spacing:-.011em}
+.orbits{position:relative;height:var(--orbit);display:grid;place-items:center;isolation:isolate}
+.sculpture{position:absolute;width:var(--orbit);height:var(--orbit);left:50%;top:50%;transform:translate(-50%,-50%)}
+.halo,.rim,#portrait,#gilding,#portrait>*{position:absolute}
+.halo{inset:0;border-radius:50%;border:1px solid #b99b6559;background:radial-gradient(ellipse at center,#141514 10%,#111214 42%,#1a1916 76%,#101114 98%)}
+.halo:before,.halo:after{position:absolute;content:"";border-radius:50%;inset:2.45%;border:1px solid #d3b47827}
+.halo:after{inset:1.25%;border:none;background:repeating-conic-gradient(#dec18f60 0 .17deg,transparent .18deg 3deg);mask:radial-gradient(closest-side,transparent 98.7%,#000 99%)}
+.rim{inset:5%;border:1px solid #c29d6633;border-radius:50%}
+#gilding{width:116%;height:116%;left:-8%;top:-8%}
+#portrait{inset:-4.5%;top:-6.5%;bottom:-2.5%;touch-action:pan-y;mask-image:linear-gradient(black 0 75%,#000a 83%,transparent 93%)}
+#portrait img,#portrait canvas,#estimate{width:100%;height:100%;inset:0;object-fit:contain;pointer-events:none}
+#portrait img,#portrait canvas{filter:saturate(.82) brightness(.96) contrast(1.06)}
+#portrait #estimate{pointer-events:auto;width:65%;height:83%;inset:7% 17.5% 10%;border-radius:46%;z-index:2}
+#marble,#rendered{display:none}
+#portrait.on #rest{opacity:0}
+#portrait.on[data-mode=gl] #marble,#portrait.on[data-mode=frames] #rendered{display:block}
+.discipline{position:absolute;display:flex;flex-direction:column;gap:.38rem;transform:translateY(-50%);top:26%;line-height:1.15;padding:1.25rem var(--lead) 1.25rem 0;text-align:right;align-items:flex-end;z-index:1;max-width:calc(50% - var(--orbit)*.438)}
+.discipline.low{top:74%}
+.discipline.left{right:calc(50% + var(--orbit)*.438)}
+.discipline.right{left:calc(50% + var(--orbit)*.438);text-align:left;align-items:flex-start;padding:1.25rem 0 1.25rem var(--lead)}
+.topic{font:400 clamp(1.75rem,2.67vw,2.85rem)/1.13 var(--serif);letter-spacing:-.033em;transition:color .25s,transform .28s}
+.scope{font-size:clamp(.89rem,1.08vw,1.065rem);color:#acaaa6;line-height:1.38;transition:color .24s}
+.discipline:before,.discipline:after{content:"";position:absolute;top:50%;right:0;transition:.3s}
+.discipline:before{width:calc(var(--lead) - 1.15rem);height:1px;background:linear-gradient(to left,#bc9c69b0,#bc9c6944)}
+.discipline:after{width:6px;height:6px;transform:translate(50%,-50%);border-radius:50%;background:#d5b577;box-shadow:0 0 0 4px #151515,0 0 0 5px #8a7048}
+.discipline.right:before,.discipline.right:after{left:0;right:auto}
+.discipline.right:before{transform:rotate(180deg)}
+.discipline.right:after{transform:translate(-50%,-50%)}
+.discipline:is(:hover,:focus-visible) .topic{color:#ebc98b;transform:translateY(-2px)}
+.discipline:is(:hover,:focus-visible) .scope{color:#e9e4d9}
+.discipline:is(:hover,:focus-visible):after{background:#ffe7bb;box-shadow:0 0 0 4px #28211a,0 0 0 5px #d0b27d,0 0 15px 5px #ca934767}
+.hero-rail{display:grid;grid-template-columns:1fr auto 1fr;min-height:clamp(4.6rem,10svh,7.6rem);margin-top:clamp(.4rem,1.7svh,1rem);color:#c1bfb9;font-size:.93rem}
+#ask,.collection-link,#motion{display:inline-flex;align-items:center;gap:.7rem;min-height:44px;transition:.22s}
+#ask{font:italic 1.28rem/1.25 var(--serif);justify-self:center;color:#c7b89f}
+.collection-link{justify-self:start}
+#motion{justify-self:end}
+.collection-link i{display:block;width:14px;height:12px;border-block:1px solid;position:relative}
+.collection-link i:after{content:"";height:1px;position:absolute;top:4.5px;width:100%;background:currentColor}
+#motion:before{content:"";display:block;box-sizing:content-box;border-inline:1.7px solid;width:3.5px;height:12px}
+#motion[aria-pressed=true]:before{width:0;height:0;border:6px solid transparent;border-left:9px solid currentColor;border-right:0}
+#ask:hover,.collection-link:hover,#motion:hover,.foot a:hover{color:#efcf95}
+.collection{padding-block:clamp(3.4rem,6vw,6.5rem)}
+.collection-head,.selector,.results{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+h2{font-size:clamp(2.75rem,4.35vw,4.6rem);letter-spacing:-.045em}
+.tools{gap:1.4rem}
+.tools label{position:relative;border-bottom:1px solid #635d52}
+.tools input,.tools select{display:block;background:transparent;border:0;border-radius:0;min-height:46px;appearance:none;outline:none}
+.tools label:focus-within{border-color:var(--gold)}
+.tools input{width:13.4rem;padding:0 .35rem 0 1.9rem}
+.search:before{content:"";width:13px;height:13px;border:1.6px solid #bbb7ad;position:absolute;left:1px;top:14px;border-radius:50%;pointer-events:none}
+.search:after{content:"";height:7px;border-left:1.5px solid #bbb7ad;position:absolute;left:14px;top:24.5px;transform:rotate(-45deg);pointer-events:none}
+input::placeholder{color:#b9b6af}
+select{padding:0 2rem 0 0;width:9.8rem;cursor:pointer}
+option{color:var(--ink);background:#141517}
+.sort:after{content:"";position:absolute;right:.5rem;top:39%;width:7px;height:7px;transform:rotate(45deg);border-bottom:1px solid;border-right:1px solid;pointer-events:none}
+.selector{margin:2.15rem 0 .95rem}
+.filters{display:flex;gap:clamp(1.1rem,2.6vw,3rem);flex-wrap:wrap}
+.filters button,.results{font-size:.96rem;color:#aeada9;line-height:1.2}
+.filters button{position:relative;min-height:44px;transition:.2s}
+.filters button:hover,.filters button[aria-pressed=true]{color:#e2c18a}
+.filters button[aria-pressed=true]:after{content:"";position:absolute;bottom:0;left:0;right:0;border-bottom:1px solid #d9b67a}
+.results{font-size:.9rem}
+#clear{color:#d8b477;min-height:40px}
+#art-research-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:4.4%}
+.art-card{display:grid;grid-template-columns:clamp(6.4rem,9vw,9.8rem) 1fr;gap:clamp(1.05rem,1.7vw,1.8rem);align-items:center;padding:clamp(1.3rem,2.3vw,2.2rem) 0;border-top:1px solid var(--edge);transition:border-color .3s}
+.art-card .tile{display:block;overflow:hidden;aspect-ratio:1;background:#151513}
+.tile b{display:block;background-image:url(/art-capital/assets/athlete-v2/collection.webp);background-position:var(--pos);background-size:407% 305%;width:100%;height:100%;transition:transform .65s,filter .4s;filter:saturate(.73) brightness(.89)}
+.art-card:is(:hover,:focus-visible) .tile b{transform:scale(1.07);filter:none}
+.art-card:is(:hover,:focus-visible){border-color:#a68a5e}
+.art-card:is(:hover,:focus-visible) h3{color:#edcd97}
+.art-card small{display:block;color:#cab284;letter-spacing:.125em;text-transform:uppercase;font-size:.75rem}
+h3{font:400 clamp(1.72rem,2.1vw,2.25rem)/1.04 var(--serif);letter-spacing:-.028em;margin:.55rem 0 .6rem;transition:color .3s}
+.art-card p,.essay p{font:400 1rem/1.5 var(--sans);color:#bdbcb8;text-wrap:pretty}
+#art-no-results{padding:4rem 0;border-top:1px solid var(--edge)}
+#methodology{border-block:1px solid var(--edge);background:#0e0f11;overflow:hidden}
+.method{display:grid;grid-template-columns:1fr .88fr;gap:7%;align-items:stretch}
+.original{background-image:linear-gradient(90deg,#0e0f11 0%,transparent 32%,transparent 80%,#0e0f11 100%),linear-gradient(0deg,#0e0f11,transparent 35%,transparent 70%,#0e0f11),url(/art-capital/assets/art-hero.avif);background-position:center;background-size:cover;filter:saturate(.72)}
+.essay{padding:clamp(3.2rem,5vw,5rem) 0}
+.essay h2{font-size:clamp(2.55rem,3.7vw,4rem);margin-bottom:1.45rem}
+.essay p+p{margin-top:1rem}
+.essay a{display:inline-block;border-bottom:1px solid #9e8256;margin-top:1.6rem;padding-bottom:.22rem;color:#dac193}
+.foot{min-height:5.6rem;color:#b3b1ad;font-size:.92rem}
+@media(max-width:1120px){
+ :root{--gap:4vw}
+ .hero-inner{--lead:4vw}
+ nav{gap:2.4vw}
+ .brand strong{font-size:1.45rem}.brand span{font-size:.57rem}
+ .scope{font-size:.9rem;text-wrap:balance}
+ .art-card{grid-template-columns:6.4rem 1fr}
+ .art-card p{font-size:.97rem}
 }
-grid.appendChild(fragment);
-count.textContent=visible+' '+(visible===1?'study':'studies');
-empty.hidden=visible!==0;
+@media(max-width:960px){
+ :root{--gap:4.8vw;--head:4.8rem}
+ .mast{position:relative}
+ .menu{display:flex;gap:.8rem;align-items:center;min-height:44px}
+ .menu i{height:8px;width:22px;border-block:1px solid}
+ .menu[aria-expanded=true] i{height:0;border-bottom:none}
+ nav{display:none;position:absolute;left:calc(-1 * var(--gap));right:calc(-1 * var(--gap));top:100%;background:#0d0e10;padding:.4rem var(--gap) 1.7rem;border-bottom:1px solid #3b3c3f;box-shadow:0 20px 40px #0009}
+ nav.opened{display:grid;grid-template-columns:1fr 1fr;gap:0 1rem}
+ nav a,nav .contact{padding:.95rem 0;border:none;border-top:1px solid var(--edge);border-radius:0;color:var(--ink)}
+ nav .contact:hover{background:transparent;color:white}
+ .collection-head{flex-wrap:wrap}
+ .topic{font-size:1.75rem}
+ .collection{padding-block:3rem}
+ #art-research-grid{grid-template-columns:1fr}
+ .art-card{grid-template-columns:7.1rem 1fr;gap:1.35rem}
+ .selector{flex-wrap:wrap;margin:1.2rem 0 .8rem}
+ .tools{gap:1rem}.tools input{width:11rem}.tools select{width:8.5rem}
+ .method{grid-template-columns:1fr .7fr;gap:3%}
 }
-search.addEventListener('input',update);
-sort.addEventListener('change',update);
-update();
+@media(max-width:760px){
+ :root{--head:4.3rem}
+ .hero-inner{--orbit:min(78vw,42svh,23rem)}
+ .title{padding:1.55rem 0 1.25rem}
+ .brand strong{font-size:1.34rem}.brand span{font-size:.53rem}
+ h1{font-size:clamp(3.15rem,14vw,4.65rem)}
+ .title p{font-size:clamp(1.16rem,4.65vw,1.34rem);margin-top:.46rem}
+ .orbits{height:auto;display:grid;grid-template-columns:1fr 1fr;column-gap:5%;grid-template-rows:calc(var(--orbit) + 1.05rem) auto auto;align-items:stretch;justify-items:stretch}
+ .sculpture{top:0;transform:translateX(-50%);grid-column:1/3}
+ .orbits .discipline{max-width:none;position:relative;top:auto;right:auto;left:auto;transform:none;gap:.22rem;align-items:flex-start;justify-content:flex-start;text-align:left;border-top:1px solid #4c4438;padding:.88rem 0;line-height:1.2}
+ .discipline:before,.discipline:after{display:none}
+ .discipline.left{grid-column:1}.discipline.right{grid-column:2}
+ .discipline.high{grid-row:2}.discipline.low{grid-row:3}
+ .topic{font-size:clamp(1.42rem,5.8vw,1.94rem)}
+ .scope{font-size:.875rem;max-width:98%}
+ .hero-rail{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;min-height:0;gap:0;margin:0;padding:.38rem 0 .58rem;border-top:1px solid var(--edge);font-size:.9rem}
+ #ask{grid-row:2;grid-column:1/3;min-height:36px;font-size:1.15rem}
+ .selector{gap:.65rem}
+ .filters{gap:.1rem 1.1rem}.filters button{font-size:.9rem;min-height:40px}
+ .tools{display:grid;width:100%;grid-template-columns:minmax(0,1fr) 8rem;gap:.9rem}
+ .tools input,.tools select{width:100%;min-width:0}
+ .results{justify-content:space-between;width:100%;min-height:2rem}
+ #clear{min-height:2rem}
+ .collection-head{gap:1.15rem}
+ .collection{padding:2.6rem 0}
+ h2{font-size:clamp(2.2rem,9.4vw,3rem)}
+ .art-card{gap:.95rem;grid-template-columns:min(22.5vw,7.1rem) 1fr;align-items:start;padding:1.45rem 0}
+ .art-card .tile{margin-top:.18rem}
+ .art-card h3{font-size:1.64rem;margin:.4rem 0 .52rem}
+ .art-card p{font-size:.94rem;line-height:1.44}
+ .art-card small{font-size:.72rem}
+ .method{display:flex;gap:0;flex-direction:column-reverse}
+ .essay{padding:1rem 0 3rem}.essay h2{font-size:clamp(2rem,8.2vw,2.9rem)}
+ .original{aspect-ratio:2/1;margin-top:1.5rem;background-position:center,center,center 44%}
+ .foot{min-height:4.7rem}
+}
+@media(max-width:365px){
+ .brand strong{font-size:1.13rem}.brand span{font-size:.45rem}
+ .menu{font-size:.91rem}
+ .hero-inner{--orbit:72vw}
+ .tools{grid-template-columns:1fr;gap:.3rem}
+ .art-card h3{font-size:1.45rem}
+ .art-card p{font-size:.91rem}
+ .filters{gap:0 1.05rem}
+}
+@media(min-width:761px) and (max-height:750px){
+ :root{--head:4.25rem}
+ .title{padding:1.1rem 0 1.05rem}
+ h1{font-size:clamp(3.25rem,9.7svh,5.25rem)}
+ .title p{font-size:1.28rem;margin-top:.4rem}
+ .hero-rail{min-height:4.25rem;margin-top:.4rem}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* A pointer-only alternative if scripts are unavailable in a document viewer. */
+#soft, .lookzones, .basic-hint {display:none}
+#portrait.on[data-mode=soft] #soft{display:block}
+html:not(.scripted) :is(#ask,#motion,#estimate,.tools,.filters,.menu){display:none}
+html:not(.scripted) .basic-hint{display:block;text-align:center;font:italic 1.2rem/1.3 var(--serif);color:#c7b89f}
+@media(max-width:760px){html:not(.scripted) .basic-hint{grid-row:2;grid-column:1/-1;padding-bottom:.5rem}}
+@media(prefers-reduced-motion:reduce),(hover:none){html:not(.scripted) .basic-hint{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ @supports selector(:has(*)){
+  html:not(.has-motion) .lookzones{display:grid;position:absolute;inset:0;grid-template-columns:repeat(13,1fr);grid-template-rows:repeat(5,1fr);z-index:1}
+  html:not(.has-motion) .discipline{z-index:2}
+  html:not(.has-motion) #estimate{pointer-events:none}
+  html:not(.has-motion) .orbits:has(.lookzones i:hover,.discipline:hover) #portrait:after{content:"";position:absolute;inset:0;pointer-events:none;background:var(--pose) center/contain no-repeat;filter:saturate(.82) brightness(.96) contrast(1.06)}
+  html:not(.has-motion) .orbits:has(.lookzones i:hover,.discipline:hover) #rest{opacity:0}
+  @media(max-width:760px){html:not(.has-motion) .lookzones{height:var(--orbit)}}
+ }
+}
+#estimate{touch-action:pan-y}
+#motion[aria-pressed=true]{color:#e7ca94}
+@media(pointer:coarse){#estimate{touch-action:none}}
+</style>
+<noscript>
+<link rel="stylesheet" href="/art-capital/assets/athlete-v2/poses-0.css">
+<link rel="stylesheet" href="/art-capital/assets/athlete-v2/poses-1.css">
+<link rel="stylesheet" href="/art-capital/assets/athlete-v2/poses-2.css">
+<link rel="stylesheet" href="/art-capital/assets/athlete-v2/poses-3.css">
+<link rel="stylesheet" href="/art-capital/assets/athlete-v2/poses-4.css">
+</noscript>
+</head>
+<body id="top">
+<a class="skip" href="#research-collection">Skip to research</a>
+<header>
+ <div class="mast shell">
+  <a class="brand" href="https://mariianyaas.github.io/" aria-label="Mariia Nyaas home"><strong>Mariia Nyaas</strong><span>Financial &amp; Risk Intelligence</span></a>
+  <button type="button" class="menu" id="menu-button" aria-expanded="false" aria-controls="nav">Menu <i aria-hidden="true"></i></button>
+  <nav id="nav" aria-label="Main">
+   <a href="https://mariianyaas.github.io/">Research home</a>
+   <a href="#research-collection" data-all>Collection</a>
+   <a href="#methodology">Methodology</a>
+   <a href="https://mariianyaas.github.io/#about">About</a>
+   <a href="https://mariianyaas.github.io/#connect" class="contact">Contact</a>
+  </nav>
+ </div>
+</header>
+<main>
+ <section class="hero" id="hero" aria-labelledby="headline">
+  <div class="shell hero-inner">
+   <div class="title">
+    <h1 id="headline">Art <em>&amp;</em> Capital</h1>
+    <p>Beauty is in the eye of the bidder.</p>
+   </div>
+   <div class="orbits" aria-label="Browse by topic" role="group">
+    <div class="sculpture">
+     <div class="halo" aria-hidden="true"><div class="rim"></div><canvas id="gilding" width="1200" height="1200"></canvas></div>
+     <div id="portrait">
+      <img alt="Head of a classical athlete carved in marble" id="rest" src="/art-capital/assets/athlete-v2/portrait.webp" width="1060" height="1060">
+      <canvas id="marble" aria-hidden="true"></canvas>
+      <canvas id="soft" aria-hidden="true"></canvas>
+      <img alt="" id="rendered">
+      <button type="button" id="estimate" aria-label="Ask the athlete for a valuation"></button>
+     </div>
+    </div>
+    <div aria-hidden="true" class="lookzones"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <a href="#research-collection" data-section="markets" class="discipline left high"><span class="topic">Art markets</span><span class="scope">Cycles, geography &amp; demand</span></a>
+<a href="#research-collection" data-section="auctions" class="discipline left low"><span class="topic">Auctions</span><span class="scope">Prices, speculation &amp; liquidity</span></a>
+<a href="#research-collection" data-section="institutions" class="discipline right high"><span class="topic">Institutions</span><span class="scope">Galleries, museums &amp; online sales</span></a>
+<a href="#research-collection" data-section="ownership" class="discipline right low"><span class="topic">Ownership</span><span class="scope">Costs, royalties &amp; returns</span></a>
+
+   </div>
+   <div class="hero-rail">
+    <a class="collection-link" href="#research-collection" data-all><i aria-hidden="true"></i><span id="explore">All 11 studies</span></a>
+    <span class="basic-hint">Move the pointer over the portrait</span>
+    <button id="ask" type="button"><span id="answer" aria-live="polite">Ask the athlete for a valuation</span></button>
+    <button type="button" id="motion" aria-pressed="false">Enable motion</button>
+   </div>
+  </div>
+ </section>
+ <section class="shell collection" id="research-collection" aria-labelledby="library-title">
+  <div class="collection-head">
+   <h2 id="library-title" tabindex="-1">Research collection</h2>
+   <div class="tools" role="search">
+    <label class="search"><span class="sr">Search by title, topic or keyword</span><input id="art-search" type="search" placeholder="Search studies" autocomplete="off" maxlength="150"></label>
+    <label class="sort"><span class="sr">Sort studies</span><select id="art-sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A–Z</option></select></label>
+   </div>
+  </div>
+  <div class="selector">
+   <div class="filters" role="group" aria-label="Study topics">
+    <button type="button" data-filter="all" aria-pressed="true">All studies</button><button type="button" data-filter="markets" aria-pressed="false">Art markets</button><button type="button" data-filter="auctions" aria-pressed="false">Auctions</button><button type="button" data-filter="institutions" aria-pressed="false">Institutions</button><button type="button" data-filter="ownership" aria-pressed="false">Ownership</button>
+   </div>
+   <div class="results"><span id="research-count" role="status" aria-live="polite">11 studies</span><button type="button" id="clear" hidden>Clear filters</button></div>
+  </div>
+  <div id="art-research-grid"><a class="art-card art-card-11" data-order="11" href="https://mariianyaas.github.io/daily-intelligence/2026-11-22/07-art-capital/" data-topic="institutions" data-keywords="Public funding, own revenue and the limits of predicting cultural demand. Galleries, museums &amp; online sales" target="_blank" rel="noopener">
+ <span aria-hidden="true" class="tile"><b style="--pos:0.0% 0%"></b></span>
+ <div><small>Institutions</small> <h3>The Museum Subsidy Resilience Test</h3> <p>How far can a museum’s own revenue cushion a fall in public funding?</p></div></a>
+<a class="art-card art-card-10" data-order="10" href="https://mariianyaas.github.io/art-capital/resale-right-paradox/" data-topic="ownership" data-keywords="Artist’s Resale Right: UK 2024 reform, royalty thresholds, buyer–seller incidence, eight interactive research laboratories and investor return scenarios. Costs, royalties &amp; returns" target="_blank" rel="noopener">
+ <span aria-hidden="true" class="tile"><b style="--pos:66.666% 0%"></b></span>
+ <div><small>Ownership</small> <h3>The Resale Right Paradox</h3> <p>When an artist earns a resale royalty, who bears the cost?</p></div></a>
+<a class="art-card art-card-9" data-order="9" href="https://mariianyaas.github.io/art-capital/before-the-hammer-falls/" data-topic="auctions" data-keywords="Speculative trading and bubble-risk signals: global auction geography, liquidity scenarios and commercial decision intelligence. Prices, speculation &amp; liquidity" target="_blank" rel="noopener">
+ <span aria-hidden="true" class="tile"><b style="--pos:99.999% 0%"></b></span>
+ <div><small>Auctions</small> <h3>Before the Hammer Falls</h3> <p>When does a rush of bids start to look like speculation?</p></div></a>
+<a class="art-card art-card-8" data-order="8" href="https://mariianyaas.github.io/art-capital/the-price-of-silence/" data-topic="auctions" data-keywords="Monetary-policy surprises, art investment liquidity, robust estimates and hidden transaction-selection risk. Prices, speculation &amp; liquidity" target="_blank" rel="noopener">
+ <span aria-hidden="true" class="tile"><b style="--pos:0.0% 50%"></b></span>
+ <div><small>Auctions</small> <h3>The Price of Silence</h3> <p>Which works disappear from the sales data when liquidity dries up?</p></div></a>
+<a class="art-card art-card-7" data-order="7" href="https://mariianyaas.github.io/art-capital/invisible-art-market/" data-topic="markets" data-keywords="Where new collector demand may emerge: 24 countries, 14 cross-sector indicators and a commercial pilot model. Cycles, geography &amp; demand" target="_blank" rel="noopener">
+ <span aria-hidden="true" class="tile"><b style="--pos:66.666% 50%"></b></span>
+ <div><small>Art markets</small> <h3>The Invisible Art Market</h3> <p>Where might new collectors emerge? A study of 24 countries.</p></div></a>
+<a class="art-card art-card-6" data-order="6" href="https://mariianyaas.github.io/art-capital/art-ownership-irr/" data-topic="ownership" data-keywords="The investment case for art: returns, fees, liquidity and inflation. Costs, royalties &amp; returns" target="_blank" rel="noopener">
+ <span aria-hidden="true" class="tile"><b style="--pos:0.0% 100%"></b></span>
+ <div><small>Ownership</small> <h3>Art Ownership IRR</h3> <p>How do fees, inflation and the holding period affect the return on a work of art?</p></div></a>
+<a class="art-card art-card-5" data-order="5" href="https://mariianyaas.github.io/art-capital/digital-channel/" data-topic="institutions" data-keywords="The rise of online sales and the changing structure of demand. Galleries, museums &amp; online sales" target="_blank" rel="noopener">
+ <span aria-hidden="true" class="tile"><b style="--pos:99.999% 50%"></b></span>
+ <div><small>Institutions</small> <h3>Digital Art Sales</h3> <p>What happens when a larger share of art sales moves online?</p></div></a>
+<a class="art-card art-card-4" data-order="4" href="https://mariianyaas.github.io/art-capital/dealer-margins/" data-topic="institutions" data-keywords="Gallery economics, revenue streams and margin pressure. Galleries, museums &amp; online sales" target="_blank" rel="noopener">
+ <span aria-hidden="true" class="tile"><b style="--pos:33.333% 0%"></b></span>
+ <div><small>Institutions</small> <h3>Dealer Economics</h3> <p>How much pressure can a gallery absorb when costs rise?</p></div></a>
+<a class="art-card art-card-3" data-order="3" href="https://mariianyaas.github.io/art-capital/geographic-exposure/" data-topic="markets" data-keywords="Where art capital concentrates — US, UK and China — and the currency risk. Cycles, geography &amp; demand" target="_blank" rel="noopener">
+ <span aria-hidden="true" class="tile"><b style="--pos:33.333% 100%"></b></span>
+ <div><small>Art markets</small> <h3>Geography of Art Capital</h3> <p>What does exposure to the US market mean for art sales?</p></div></a>
+<a class="art-card art-card-2" data-order="2" href="https://mariianyaas.github.io/art-capital/auction-barbell/" data-topic="auctions" data-keywords="Polarisation of the auction market: record highs vs. a shrinking mid-tier. Prices, speculation &amp; liquidity" target="_blank" rel="noopener">
+ <span aria-hidden="true" class="tile"><b style="--pos:66.666% 100%"></b></span>
+ <div><small>Auctions</small> <h3>The Auction Barbell</h3> <p>How sensitive are public auction sales to a change in demand?</p></div></a>
+<a class="art-card art-card-1" data-order="1" href="https://mariianyaas.github.io/art-capital/market-cycle/" data-topic="markets" data-keywords="Global market dynamics, turnover and sensitivity to economic shocks. Cycles, geography &amp; demand" target="_blank" rel="noopener">
+ <span aria-hidden="true" class="tile"><b style="--pos:33.333% 50%"></b></span>
+ <div><small>Art markets</small> <h3>The Art Market Cycle</h3> <p>How does art market turnover respond to an economic shock?</p></div></a>
+</div>
+  <p id="art-no-results" hidden>No studies found. Try a shorter phrase or clear the filters.</p>
+ </section>
+ <section id="methodology" aria-labelledby="method-title">
+  <div class="shell method">
+   <div class="essay">
+    <h2 id="method-title">Methodology <em>&amp;</em> data</h2>
+    <p>The price at the hammer tells us what the winning bidder offered. To estimate what the seller earned, we also need the purchase price, fees, holding period and costs of ownership.</p>
+    <p>Each study identifies its sources and separates observed figures from assumptions. The scenarios let you change those assumptions. An increase in market turnover alone tells us little about an individual collector’s return.</p>
+    <a href="https://mariianyaas.github.io/#connect">Discuss the research</a>
+   </div>
+   <div class="original" role="img" aria-label="Detail of the original Art and Capital athlete with a gold brushstroke"></div>
+  </div>
+ </section>
+</main>
+<footer><div class="shell foot"><a href="https://mariianyaas.github.io/">© 2026 Mariia Nyaas</a><a href="#top">Back to top</a></div></footer>
+<script>(()=>{
+ const $=id=>document.getElementById(id),nav=$('nav'),menu=$('menu-button'),search=$('art-search'),sort=$('art-sort'),counter=$('research-count'),grid=$('art-research-grid'),reset=$('clear'),empty=$('art-no-results');
+ function open(active){nav.classList.toggle('opened',active);menu.setAttribute('aria-expanded',String(active))}
+ menu.onclick=()=>open(!nav.classList.contains('opened'));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('opened')){open(false);menu.focus()}});
+ document.addEventListener('click',e=>{if(e.target.closest('nav')||!e.target.closest('header'))open(false)});
+ const cards=Array.from(grid.querySelectorAll('.art-card')),btns=Array.from(document.querySelectorAll('[data-filter]'));
+ let topic='all';
+ const norm=s=>s.toLocaleLowerCase('en').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+ function update(){
+   const terms=norm(search.value).split(' ').filter(Boolean), order=sort.value;
+   const rows=cards.slice().sort((a,b)=>order==='title'?a.querySelector('h3').textContent.localeCompare(b.querySelector('h3').textContent,'en'):(order==='oldest'?1:-1)*(a.dataset.order-b.dataset.order));
+   const frag=document.createDocumentFragment();let n=0;
+   for(const card of rows){
+     const text=norm([card.textContent,card.dataset.keywords,card.dataset.topic].join(' '));
+     const visible=(topic==='all'||card.dataset.topic===topic)&&terms.every(t=>text.includes(t));
+     card.hidden=!visible;if(visible)n++;frag.append(card)
+   }
+   grid.replaceChildren(frag);counter.textContent=n+(n===1?' study':' studies');reset.hidden=topic==='all'&&!search.value;empty.hidden=n!==0;
+   btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===topic)));
+   $('explore').textContent='All '+cards.length+' studies'
+ }
+ function choose(key){topic=key;search.value='';update()}
+ function jump(key){
+   choose(key);
+   if(location.hash!=='#research-collection'){try{history.pushState(null,'','#research-collection')}catch{}}
+   $('library-title').focus({preventScroll:true});$('research-collection').scrollIntoView({block:'start'})
+ }
+ document.querySelectorAll('[data-all],.discipline').forEach(a=>a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();jump(a.dataset.section||'all')});
+ btns.forEach(b=>b.onclick=()=>{topic=b.dataset.filter;update()});
+ search.oninput=update;sort.onchange=update;reset.onclick=()=>{choose('all');search.focus()};update();
+ // Retain the complete specialist collection, then add newly published research by URL.
+ if(location.protocol==='https:'&&location.hostname==='mariianyaas.github.io'){
+   fetch('/research.json',{cache:'no-store'}).then(r=>r.ok?r.json():[]).then(rows=>{
+     const canonical=u=>u.pathname.replace(/\/+$/,'').replace(/\/index\.html$/,'');
+     const seen=new Set(cards.map(a=>canonical(new URL(a.href))));
+     let order=cards.reduce((n,c)=>Math.max(n,Number(c.dataset.order)),0);
+     for(const d of rows.slice().reverse()){
+       if(!d.title||!d.url||d.status!=='published')continue;
+       let u;try{u=new URL(d.url,location.origin)}catch{continue}
+       if(u.origin!==location.origin||seen.has(canonical(u))||canonical(u)==='/art-capital')continue;
+       if(d.domain!=='Art & Capital Intelligence'&&!u.pathname.startsWith('/art-capital/'))continue;
+       seen.add(canonical(u));
+       const text=[d.title,d.summary].join(' '),k=/museum|subsid|dealer|galler|institution|digital/i.test(text)?'institutions':/royalt|resale|ownership|fees|holding period/i.test(text)?'ownership':/auction|liquidity|hammer/i.test(text)?'auctions':'markets';
+       const c=cards.find(a=>a.dataset.topic===k).cloneNode(true);
+       c.href=u.href;c.dataset.order=++order;c.dataset.keywords=text;c.querySelector('h3').textContent=d.title;c.querySelector('p').textContent=d.summary||'';
+       cards.push(c)
+     }
+     update();
+   }).catch(()=>{})
+ }
 })();
-</script></body></html>
+</script>
+<script>(()=>{
+ const c=document.getElementById('gilding'),ctx=c.getContext('2d');
+ if(!ctx)return;
+ let seed=131;
+ function random(){seed=(seed*16807)%2147483647;return seed/2147483647}
+ ctx.translate(600,600);
+ function gold(st,ln,width){
+  for(let n=0;n<560;n++){
+   const offset=(random()+random()+random()-1.5)*width,d=st+random()*ln*.99,extent=(.03+random()**2*.61)*Math.min(ln,st+ln-d);
+   const g=80+Math.round(random()*105);
+   ctx.strokeStyle='rgba('+(g+57)+','+g+','+Math.round(g*.59)+','+(.07+random()*.49)+')';
+   ctx.lineWidth=.45+random()*2.2;
+   ctx.beginPath();
+   for(let j=0;j<=24;j++){
+    const a=d+extent*j/24,b=Math.sin(Math.PI*(a-st)/ln);
+    const r=468+Math.sin(a*3.7)*5+(offset+Math.sin(8*a+n*.07)*2+random()**3*2.4)*b;
+    ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r)
+   }
+   ctx.stroke()
+  }
+  for(let j=0;j<2800;j++){
+   const t=random(),a=st+t*ln,r=465+(random()-.5)*(12+width*6*random())*Math.sin(Math.PI*t);
+   ctx.fillStyle='rgba(215,170,95,'+(.05+.54*random())+')';
+   ctx.fillRect(r*Math.cos(a),r*Math.sin(a),random()**3*4+.5,random()*2+.6)
+  }
+ }
+ gold(1.79,1.92,24);gold(-1.32,1.57,14)
+})();
+</script>
+<script type="application/json" id="art-model">{"topology":[248,282,92],"texture":"/art-capital/assets/athlete-v2/scan.jpg","packed":"/art-capital/assets/athlete-v2/geometry.bin","poses":["/art-capital/assets/athlete-v2/poses-0.css","/art-capital/assets/athlete-v2/poses-1.css","/art-capital/assets/athlete-v2/poses-2.css","/art-capital/assets/athlete-v2/poses-3.css","/art-capital/assets/athlete-v2/poses-4.css"]}</script>
+<script>(()=>{
+'use strict';
+const $=id=>document.getElementById(id),stage=$('portrait'),scene=$('hero'),canvas=$('marble'),rendered=$('rendered'),toggle=$('motion'),ask=$('ask'),note=$('answer');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)'),rest=[-31,-5.4,-4.2];
+let paused=reduced.matches,visible=true,draw=null,raf=0,last=0,cur=rest.slice(),goal=rest.slice(),reply=0,timer=0,resetTouch=0,counter=0,setup=false;
+const root=document.documentElement;
+const estimate=$('estimate');
+let lastPoint=null,press=null,wasDrag=false,held=null;
+const atlas=JSON.parse($('art-model').textContent);
+const image=src=>new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>resolve(i);i.onerror=reject;i.src=src});
+function refresh(){
+  toggle.setAttribute('aria-pressed',String(paused));toggle.textContent=paused?'Enable motion':'Pause motion';
+  root.classList.toggle('has-motion',paused||!!draw);
+  stage.classList.toggle('on',!!draw&&!paused);
+}
+// Webviews sometimes throttle animation frames even when the user is moving
+// the pointer. Only run the timer while the visible sculpture is in motion.
+let watchdog=0;
+function launch(){
+  if(raf||paused||!visible||document.hidden||!draw)return;
+  if(!last)last=performance.now()-8;
+  const run=()=>{clearTimeout(watchdog);tick(performance.now())};
+  raf=requestAnimationFrame(run);
+  watchdog=setTimeout(()=>{if(raf){cancelAnimationFrame(raf);run()}},68)
+}
+function tick(t){
+  raf=0;if(!draw||document.hidden||!visible||paused)return;
+  let target=goal;
+  if(reply){
+    const dt=(t-reply)*.001;
+    if(dt<.55)target=[0,1,0];
+    else if(dt<1.2)target=[-6,-3,7];
+    else if(dt<1.55)target=[-5,6,5];
+    else if(dt<2.25)target=[-4,-2,2];else reply=0;
+  }
+  const dt=last?Math.max(1,Math.min(220,t-last)):16;last=t;
+  let error=0;
+  for(let i=0;i<3;i++){
+    let d=target[i]-cur[i];cur[i]+=d*(1-Math.exp(-dt/(i===2?148:101)));error+=Math.abs(d);
+  }
+  try{draw(cur)}catch{useBackup();return}if(error>.035||reply) launch();else last=0;
+}
+// Keep looking at the latest point, including when the cursor crosses text, links or the masthead.
+function aim(x,y){
+ if(paused||!visible||document.hidden)return;
+ const b=stage.getBoundingClientRect();
+ if(!b.width||!b.height)return;
+ const cx=b.left+b.width*.5,cy=b.top+b.height*.41;
+ const dx=Math.tanh((x-cx)/(b.width*.45)),dy=Math.tanh((y-cy)/(b.height*.34));
+ goal=[dx*43,dy*12,dx*2.2];launch()
+}
+function reset(){
+ lastPoint=null;press=null;goal=rest.slice();clearTimeout(resetTouch);launch()
+}
+function face(e){
+ if(paused||e.isPrimary===false)return;
+ const touch=e.pointerType==='touch'||e.type.startsWith('touch');
+ const pt=e.touches?.[0]||e;
+ const x=pt.clientX,y=pt.clientY;
+ if(!Number.isFinite(x)||!Number.isFinite(y))return;
+ if(touch&&!scene.contains(e.target)&&!press)return;
+ const down=/down|start/.test(e.type);
+ if(down){press={x,y};wasDrag=false}
+ if(press&&Math.hypot(x-press.x,y-press.y)>6)wasDrag=true;
+ if(reply&&(!lastPoint||Math.hypot(x-lastPoint.x,y-lastPoint.y)>1||down))reply=0;
+ clearTimeout(resetTouch);lastPoint={x,y};aim(x,y);
+ if(touch)resetTouch=setTimeout(reset,1900);
+}
+function release(e){press=null;if(e.pointerType==='touch'||e.type==='touchend'){clearTimeout(resetTouch);resetTouch=setTimeout(reset,1900)}}
+const opts={capture:true,passive:true};
+if('PointerEvent' in window){
+ document.addEventListener('pointermove',face,opts);document.addEventListener('pointerdown',face,opts);
+ document.addEventListener('pointerup',release,opts);document.addEventListener('pointercancel',reset,opts);
+}else{
+ for(const ev of ['mousemove','mousedown','touchstart','touchmove'])document.addEventListener(ev,face,opts);
+ for(const ev of ['mouseup','touchend'])document.addEventListener(ev,release,opts);
+}
+root.addEventListener('mouseleave',reset);
+window.addEventListener('blur',reset);
+window.addEventListener('scroll',()=>{if(lastPoint)aim(lastPoint.x,lastPoint.y)},opts);
+scene.addEventListener('focusin',e=>{if(e.target.matches('.discipline:focus-visible')){const b=e.target.getBoundingClientRect();aim(b.left+b.width/2,b.top+b.height/2)}});
+scene.addEventListener('focusout',()=>{if(!lastPoint)reset()});
+const lines=['The plinth is extra.','I was told the market was liquid.','I last changed hands in antiquity.','I have reservations about the reserve.','My estimate? Somewhere between two estimates.'];
+function consult(){
+ clearTimeout(timer);note.textContent=lines[counter++%lines.length];
+ if(!paused){reply=performance.now();launch()}
+ timer=setTimeout(()=>note.textContent='Ask the athlete for a valuation',4050)
+}
+ask.onclick=consult;estimate.onclick=e=>{if(!wasDrag||e.detail===0)consult();wasDrag=false};
+function motion(off){paused=off;lastPoint=null;cur=rest.slice();goal=rest.slice();reply=0;last=0;refresh();if(!paused){init();launch()}}
+toggle.onclick=()=>motion(!paused);reduced.addEventListener?.('change',e=>motion(e.matches));
+if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible){if(lastPoint)aim(lastPoint.x,lastPoint.y);launch()}}).observe(stage);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)launch()});
+function size(){let s=Math.min(1420,Math.round(stage.clientWidth*Math.min(2.4,devicePixelRatio||1)));return Math.max(2,s)}
+function ready(fn,kind){fn(cur);draw=fn;stage.dataset.mode=kind;refresh();launch()}
+// Orthographic software rasterizer for devices without WebGL. The atlas and
+// head/neck weights are identical to the GPU path. Keep the two surfaces separate.
+function softwareRenderer(targetCanvas,vertices,topology,tex){
+ const ctx=targetCanvas.getContext('2d',{alpha:true});
+ if(!ctx)throw Error('2D canvas unavailable');
+ const source=document.createElement('canvas'),tw=source.width=1536,th=source.height=1024;
+ const texture=source.getContext('2d',{willReadFrequently:true});
+ texture.drawImage(tex,0,0,tw,th);
+ const pixels=texture.getImageData(0,0,tw,th).data;
+ const [cols,head,neck]=topology,step=3,list=[],faces=[];
+ function surface(start,rows){
+   let last=-1;
+   for(let r=0;;r=Math.min(rows-1,r+step)){
+     const first=list.length/10;
+     for(let c=0;c<cols;c+=step){
+       const i=((start+r)*cols+c)*10;
+       for(let j=0;j<10;j++)list.push(vertices[i+j]);
+     }
+     if(last>=0){
+       const n=first-last;
+       for(let j=0;j<n;j++){
+         const k=(j+1)%n;
+         faces.push(last+j,first+j,last+k,last+k,first+j,first+k);
+       }
+     }
+     last=first;
+     if(r===rows-1)break;
+   }
+ }
+ surface(0,head);surface(head,neck);
+ const v=Float32Array.from(list),indices=Uint32Array.from(faces),xyz=new Float32Array(v.length);
+ const rad=Math.PI/180;
+ let N=0,image,color,depth;
+ const rgb=new Float64Array(3);
+ function sample(u,v,w){
+   u-=.5; v-=.5;
+   const col=u|0,row=v|0,i=4*(row*tw+col),j=i+4*tw;
+   const a=u-col,b=v-row,s=w*(1-b),t=w*b;
+   const w0=s*(1-a),w1=s*a,w2=t*(1-a),w3=t*a;
+   for(let k=0;k<3;k++)
+     rgb[k]+=pixels[i+k]*w0+pixels[i+k+4]*w1+pixels[j+k]*w2+pixels[j+k+4]*w3;
+ }
+ return function draw([yaw,pitch,roll]){
+   const size=Math.max(220,Math.min(520,Math.round((targetCanvas.clientWidth||480)*Math.min(2,window.devicePixelRatio||1))));
+   if(N!==size){
+     N=targetCanvas.width=targetCanvas.height=size;
+     image=ctx.createImageData(N,N);color=image.data;depth=new Float32Array(N*N)
+   }
+   depth.fill(-Infinity);color.fill(0);
+   const scale=N/1100;
+   let prev=-1,cy,sy,cp,sp,cr,sr;
+   for(let i=0;i<v.length;i+=10){
+     const w=v[i+8]*rad;
+     if(prev!==w){
+       prev=w;cy=Math.cos(yaw*w);sy=Math.sin(yaw*w);
+       cp=Math.cos(pitch*w);sp=Math.sin(pitch*w);
+       cr=Math.cos(roll*w);sr=Math.sin(roll*w);
+     }
+     const x=v[i],y=v[i+1]-70,z=v[i+2];
+     const X=x*cr-y*sr,Y=x*sr+y*cr,Z=z*cp-Y*sp;
+     xyz[i]=(Z*sy+X*cy+550)*scale-.5;
+     xyz[i+1]=(z*sp+Y*cp+620)*scale-.5;
+     xyz[i+2]=Z*cy-X*sy;
+   }
+   for(let j=0;j<indices.length;j+=3){
+     const a=indices[j]*10,b=indices[j+1]*10,c=indices[j+2]*10;
+     const x=xyz[a],y=xyz[a+1],bx=xyz[b],by=xyz[b+1],cx=xyz[c],cyy=xyz[c+1];
+     const e=bx-x,f=by-y,g=cx-x,h=cyy-y,det=e*h-f*g;
+     if(Math.abs(det)<1e-6)continue;
+     const x0=Math.max(0,Math.ceil(Math.min(x,bx,cx))),x1=Math.min(N-1,Math.floor(Math.max(x,bx,cx)));
+     const y0=Math.max(0,Math.ceil(Math.min(y,by,cyy))),y1=Math.min(N-1,Math.floor(Math.max(y,by,cyy)));
+     const inv=1/det;
+     for(let row=y0;row<=y1;row++){
+       const dy=row-y;
+       for(let col=x0;col<=x1;col++){
+         const dx=col-x,B=(dx*h-dy*g)*inv,C=(dy*e-dx*f)*inv,A=1-B-C;
+         if(A<-.00001||B<-.00001||C<-.00001)continue;
+         const pos=row*N+col,z=xyz[a+2]*A+xyz[b+2]*B+xyz[c+2]*C;
+         if(z<=depth[pos])continue;
+         depth[pos]=z;
+         const blend=v[a+7]*A+v[b+7]*B+v[c+7]*C,shade=v[a+9]*A+v[b+9]*B+v[c+9]*C;
+         rgb[0]=rgb[1]=rgb[2]=0;
+         if(blend<1)sample(v[a+3]*A+v[b+3]*B+v[c+3]*C,v[a+4]*A+v[b+4]*B+v[c+4]*C,(1-blend)*shade);
+         if(blend>0)sample(v[a+5]*A+v[b+5]*B+v[c+5]*C,v[a+6]*A+v[b+6]*B+v[c+6]*C,blend*shade);
+         const q=pos*4;color[q]=rgb[0];color[q+1]=rgb[1];color[q+2]=rgb[2];color[q+3]=255;
+       }
+     }
+   }
+   ctx.putImageData(image,0,0);
+ };
+}
+
+let loadingFrames=false;
+async function fallback(){
+ if(loadingFrames)return;
+ loadingFrames=true;
+ const rows=await Promise.all(atlas.poses.map(async url=>{
+  try{
+   const r=await fetch(url);
+   if(r.ok){
+    const frames=(await r.text()).match(/data:image\/webp;base64,[A-Za-z0-9+/=]+/g);
+    if(frames&&frames.length===13)return frames;
+   }
+  }catch{}
+  return Array(13).fill(null)
+ }));
+ const urls=[].concat(...rows);
+ const frames=new Map();
+ let shown=-1,received=0;
+ function nearest([a,b]){
+  const x=a*6/43+6,y=b/6+2;
+  let closest=Infinity,n=shown;
+  for(const k of frames.keys()){
+   const d=(k%13-x)**2+(Math.floor(k/13)-y)**2;
+   if(d<closest){n=k;closest=d}
+  }
+  if(n!==shown){rendered.src=frames.get(n).src;shown=n}
+ }
+ if(!urls.some(Boolean)){toggle.hidden=true;return}
+ const order=[32,28,26,38,6,58,...urls.map((_,k)=>k)];
+ for(const i of new Set(order)){
+   if(!urls[i]){received++;continue;}
+   image(urls[i]).then(pic=>{
+     frames.set(i,pic);
+     if(frames.size===2)ready(nearest,'frames');
+     else if(frames.size>2)launch()
+   }).catch(()=>{}).finally(()=>{
+     if(++received===urls.length&&frames.size<2){
+       draw=null;refresh();toggle.hidden=true;root.classList.remove('has-motion');
+     }
+   })
+ }
+}
+function useBackup(){
+ draw=null;refresh();
+ if(held&&stage.dataset.mode!=='soft'){
+   try{
+     const fn=softwareRenderer($('soft'),held.vertices,atlas.topology,held.tex);
+     ready(fn,'soft');return
+   }catch{}
+ }
+ fallback()
+}
+async function init(){
+ if(setup||paused)return;setup=true;
+ try{
+ 
+ if(typeof DecompressionStream!=='function')throw Error('Using rendered poses');
+ const [cols,skull,neck]=atlas.topology,n=cols*(skull+neck);
+ const model=fetch(atlas.packed).then(response=>{
+   if(!response.ok||!response.body)throw Error('Model unavailable');
+   return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+ });
+ const [data,tex]=await Promise.all([model,image(atlas.texture)]);
+ const diff=new Int16Array(data),v=new Float32Array(n*10),ind=new Uint32Array(6*cols*(skull+neck-2));
+ if(diff.length!==v.length)throw Error('Missing vertex data');
+ for(let j=0;j<10;j++){
+   let value=0;
+   for(let i=0;i<n;i++){
+     value=(value+diff[j*n+i])<<16>>16;
+     v[i*10+j]=value/(j<3?32:j<7?16:16000)
+   }
+ }
+ held={vertices:v,tex};
+ const gl=canvas.getContext('webgl2',{antialias:true,alpha:true,depth:true,premultipliedAlpha:false,preserveDrawingBuffer:true});
+ if(!gl)throw Error('Using software');
+ let at=0;
+ for(let r=0;r<skull+neck-1;r++){
+  if(r===skull-1)continue;
+  for(let k=0;k<cols;k++){
+    const a=r*cols+k,b=r*cols+(k+1)%cols;
+    ind[at++]=a;ind[at++]=a+cols;ind[at++]=b;ind[at++]=b;ind[at++]=a+cols;ind[at++]=b+cols
+  }
+ }
+ function shader(type,s){const sh=gl.createShader(type);gl.shaderSource(sh,s);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh}
+ const vs=shader(gl.VERTEX_SHADER,`#version 300 es
+ precision highp float;
+ in vec3 position,props;in vec4 atlasUV;uniform vec3 euler;
+ out vec4 uv;out vec2 surface;
+ vec2 turn(vec2 p,float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c)*p;}
+ void main(){
+ vec3 p=position-vec3(0.,70.,0.);
+ vec3 a=radians(euler)*props.y;
+ p.xy=turn(p.xy,a.z);p.zy=turn(p.zy,a.y);p.zx=turn(p.zx,a.x);
+ p.y+=70.;
+ gl_Position=vec4(p.x/550.,-p.y/550.,-p.z/650.,1.);
+ uv=atlasUV/vec4(1536.,1024.,1536.,1024.);surface=props.xz;
+ }`);
+ const fs=shader(gl.FRAGMENT_SHADER,`#version 300 es
+ precision highp float;
+ in vec4 uv;in vec2 surface;uniform sampler2D scan;out vec4 color;
+ void main(){vec3 c=mix(texture(scan,uv.xy).rgb,texture(scan,uv.zw).rgb,surface.x);
+ color=vec4(c*surface.y,1.);}`);
+ const p=gl.createProgram();gl.attachShader(p,vs);gl.attachShader(p,fs);gl.linkProgram(p);
+ if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error('Shader unavailable');
+ gl.useProgram(p);
+ const vb=gl.createBuffer(),ib=gl.createBuffer();
+ gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,v,gl.STATIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,ind,gl.STATIC_DRAW);
+ for(const [name,num,off] of [['position',3,0],['atlasUV',4,12],['props',3,28]]){
+  const loc=gl.getAttribLocation(p,name);gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,num,gl.FLOAT,false,40,off)
+ }
+ const texture=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,texture);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,tex);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+ gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clearColor(0,0,0,0);
+ const rot=gl.getUniformLocation(p,'euler');
+ const resize=()=>{const dim=size();if(canvas.width!==dim){canvas.width=canvas.height=dim;gl.viewport(0,0,dim,dim)}};
+ resize();
+ canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();if(stage.dataset.mode==='gl')useBackup()});
+ if('ResizeObserver'in window)new ResizeObserver(()=>{resize();launch()}).observe(stage);
+ ready(([a,b,c])=>{gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform3f(rot,a,b,c);gl.drawElements(gl.TRIANGLES,ind.length,gl.UNSIGNED_INT,0)},'gl');
+ if(gl.getError()!==gl.NO_ERROR)throw Error('GPU unavailable')
+ }catch{useBackup()}
+}
+root.classList.add('scripted');refresh();init();
+})();
+</script>
+</body>
+</html>
