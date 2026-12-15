@@ -1,0 +1,109 @@
+/* A final page in the same type as the two opening portraits. */
+.closing{
+  border-top:1px solid var(--edge);
+  background:radial-gradient(ellipse 27% 69% at 50% 51%,#191a1d 0%,#101113 51%,#08090a00 100%);
+}
+.closing-grid{
+  display:grid;grid-template-columns:minmax(0,1fr) 27% minmax(0,1fr);
+  align-items:center;column-gap:5%;padding-block:clamp(4.9rem,7.7vw,8.4rem) clamp(6rem,8.85vw,10rem)
+}
+#about,#connect{min-width:0;scroll-margin-top:clamp(3rem,10svh,7rem);outline:none}
+#about{grid-area:1/1}
+#connect{grid-area:1/3}
+.closing h2{
+  font-size:clamp(2.55rem,4.03vw,4.4rem);
+  letter-spacing:-.046em;line-height:1.05;margin-bottom:clamp(1.4rem,1.95vw,2rem)
+}
+.closing h2 em{color:#cccac8;letter-spacing:-.056em}
+.closing-copy{color:#c2c3c6;font-size:clamp(1rem,1.16vw,1.105rem);line-height:1.6;max-width:40ch;text-wrap:pretty}
+.marginalia{font:italic 400 clamp(1.55rem,2.03vw,2.13rem)/1.22 var(--serif);letter-spacing:-.019em;color:#dfdfdc;text-wrap:pretty}
+#about .marginalia{margin-top:1.5rem}
+#connect .marginalia{margin-top:.38rem;font-size:clamp(1.33rem,1.68vw,1.72rem);text-wrap:balance}
+.correspondence{display:flex;flex-direction:column;align-items:flex-start;gap:.52rem;margin-top:1.5rem;width:fit-content;max-width:100%}
+.letter{
+  display:inline-flex;align-items:center;justify-content:center;gap:.84rem;
+  min-height:3.38rem;padding:.54rem 1.65rem .58rem 1.36rem;max-width:100%;
+  color:#edece9;border:1px solid transparent;border-radius:3rem;
+  background:radial-gradient(ellipse at 42% -50%,#212226 1%,#121316 51%,#0a0b0d 93%) padding-box,
+             linear-gradient(155deg,#35363a,#68696b 23%,#353639 52%,#292a2d 73%,#55575b) border-box;
+  box-shadow:inset 0 1px 2px #060709,0 0 0 3px #08090a,0 5px 15px #0007;
+  font:400 clamp(1.4rem,1.72vw,1.68rem)/1.14 var(--serif);letter-spacing:-.023em;
+  transition:box-shadow .3s ease,color .3s ease;
+}
+.letter em{color:inherit}
+.letter-icon{width:1.77rem;height:1.56rem;flex:none;color:#d4d4d2;margin-top:-.17rem}
+.letter .flap,.letter .seal{transform-origin:16px 9.5px;transition:transform .38s cubic-bezier(.22,.65,.23,1)}
+.letter:is(:hover,:focus-visible){color:white;box-shadow:inset 0 0 0 1px #bebfc124,0 0 0 3px #08090a,0 5px 20px #0009}
+.letter:is(:hover,:focus-visible) .flap,.letter:is(:hover,:focus-visible) .seal{transform:scaleY(-.72)}
+.letter:active{box-shadow:inset 0 3px 10px #000d}
+.letter:focus-visible{outline:1px solid #d7d7d9;outline-offset:5px}
+@media(prefers-reduced-motion:reduce){
+  .letter:is(:hover,:focus-visible) :is(.flap,.seal){transform:none}
+  .letter,.letter .flap,.letter .seal{transition:none}
+}
+html[data-still=true] .letter:is(:hover,:focus-visible) :is(.flap,.seal){transform:none}
+.profiles a:after{content:"";position:absolute;left:0;right:0;height:1px;background:#cccdd1;transform:scaleX(0);transform-origin:0;transition:transform .32s ease}
+.profiles a:is(:hover,:focus-visible){color:#fff}
+.profiles a:is(:hover,:focus-visible):after{transform:scaleX(1)}
+.profiles{display:flex;align-items:center;gap:1.1rem;align-self:center}
+.profiles a{position:relative;display:flex;align-items:center;min-height:44px;font-size:.96rem;color:#c9cacb}
+.profiles a:after{bottom:6px}
+.profiles span{width:1.95rem;height:1px;background:linear-gradient(90deg,#46474b,#64666a,#46474b)}
+.plume{
+  grid-area:1/2;position:relative;isolation:isolate;width:100%;aspect-ratio:1;
+  display:block;overflow:visible;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:pan-y pinch-zoom
+}
+.plume-ring{position:absolute;inset:2%;border:1px solid #acaeb32e;border-radius:50%;mask-image:linear-gradient(45deg,#0003,#000 30%,#000 70%,#0003)}
+.plume-ring:before,.plume-ring:after{content:"";position:absolute;inset:6px;border-radius:50%}
+.plume-ring:before{border:1px solid #979aa014}
+.plume-ring:after{
+  background:repeating-conic-gradient(#b7b9be61 0 .29deg,transparent .35deg 15deg);
+  mask:radial-gradient(closest-side,transparent calc(100% - 6px),#000 calc(100% - 5px),#000 calc(100% - .8px),transparent)
+}
+.plume:focus-visible{outline:1px dashed #999b9f;outline-offset:.7rem;border-radius:50%}
+.plume>*{pointer-events:none}
+.plume:after{content:"";position:absolute;inset:-5% -2% calc(-12% - 1.9rem);background:transparent}
+.plume img{display:block;position:absolute;top:-6.9%;left:-4.1%;width:112%;height:auto;transform-origin:6.06% 97.45%}
+.plume canvas{display:none;position:absolute;top:-30%;left:-25%;width:150%;height:160%}
+.plume.rendered canvas{display:block}
+.plume.rendered img{visibility:hidden}
+.plume .trace{width:100%;height:100%;position:absolute;inset:0;overflow:visible}
+.ink{
+  position:absolute;top:112%;left:2.7%;width:clamp(6px,.56vw,9px);aspect-ratio:1;
+  border-radius:50%;transform:translate(-50%,-50%) scale(var(--drop,1));
+  background:radial-gradient(circle at 34% 25%,#d34e60 0%,#b52c2d 54%,#861e1a 100%);
+  box-shadow:0 0 9px #9f2e254d
+}
+#plume-note{
+  position:absolute;top:calc(112% + .82rem);left:0;right:0;
+  font:italic 1.16rem/1.2 var(--serif);color:#d5d5d3;
+  text-align:center;opacity:0;transition:opacity .48s
+}
+.plume:is(:focus-visible,.conclusion) #plume-note{opacity:1}
+.plume-ring{transition:border-color .4s}
+.plume:is(:focus-visible,:hover) .plume-ring{border-color:#999da54a}
+.foot{min-height:5.85rem;border-top:1px solid var(--edge);font-size:.9rem;color:#a9abae}
+.foot .up{color:#c6c7c9}
+@media (min-width:761px){
+  #about,#connect{align-self:start;padding-top:clamp(.25rem,1vw,1.25rem)}
+}
+@media (min-width:761px) and (max-width:1080px){
+  .closing-grid{grid-template-columns:minmax(0,1fr) 22% minmax(0,1fr);column-gap:3.3%}
+  .closing h2{font-size:4.16vw}
+  .closing-copy{line-height:1.48}
+}
+@media (max-width:760px){
+  .closing{background:radial-gradient(ellipse 62% 29% at 50% 47%,#17181b 0%,#08090a00 100%)}
+  .closing-grid{display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(1.75rem,6.7vw,2.5rem);padding:clamp(3.25rem,9vw,4.6rem) 0 2.65rem}
+  .closing h2{font-size:clamp(2.28rem,10.5vw,3.58rem);margin-bottom:1.17rem}
+  .closing-copy{line-height:1.52;text-wrap:balance;max-width:36ch;margin-inline:auto}
+  .marginalia{max-width:31ch;margin-inline:auto;font-size:clamp(1.45rem,5.9vw,1.85rem);text-wrap:balance}
+  #about .marginalia{margin-top:1.1rem}
+  #connect .marginalia{margin-top:.65rem}
+  .plume{width:clamp(10rem,46vw,13.7rem);margin-block:.5rem 3.25rem}
+  .ink{width:6px}
+  .plume-ring:after{inset:4px}
+  .correspondence{align-items:center;margin:1.36rem auto 0}
+  .profiles{gap:1.3rem}
+  .foot{min-height:4.8rem;font-size:.875rem}
+}
