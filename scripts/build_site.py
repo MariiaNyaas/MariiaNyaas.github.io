@@ -35,7 +35,7 @@ def main():
   if OUT.exists():shutil.rmtree(OUT)
   OUT.mkdir()
   # Copy existing site without modifying the repository. Do not expose private config/code.  
-  allowed_folders={'nordic-credit-risk-architecture','credit-risk','credit','financial','accounting','governance','risk','business','public-finance','public','daily-intelligence','early-warning-signals-norway','household-debt-pressure-index','art-capital','nordic-systemic-risk-monitor'}
+  allowed_folders={'nordic-credit-appetite-lab','nordic-credit-risk-architecture','credit-risk','credit','financial','accounting','governance','risk','business','public-finance','public','daily-intelligence','early-warning-signals-norway','household-debt-pressure-index','art-capital','nordic-systemic-risk-monitor'}
   for p in ROOT.iterdir():
     if p.name.startswith('.') or p.name in {'scripts','_site','__pycache__'}:continue
     if p.is_file() and p.suffix.lower() in {'.html','.css','.js','.json','.xml','.txt','.png','.jpg','.jpeg','.webp','.svg','.ico','.pdf'}:
@@ -75,7 +75,7 @@ def main():
     page=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{esc(domain)} | Mariia Nyaas</title><meta name="description" content="Independent research and interactive financial intelligence: {esc(domain)}."><link rel="canonical" href="{BASE}/{slug}/">{PALETTE}</head><body><header><a href="/">MARIIA NYAAS</a><nav><a href="/">← All Disciplines</a><a href="/#research">Latest Research</a><a href="/#connect">Connect</a></nav></header><main><div class="kicker">Research Library · {len(entries)} published</div><h1>{esc(domain)}</h1><p>Independent research, transparent methods and decision-oriented analytics.</p><div class="controls"><input id="q" aria-label="Search studies" placeholder="Search research…"><select id="sort" aria-label="Sort studies"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="az">Title A–Z</option></select></div><section id="cards" class="cards">{cards}</section><p id="empty" hidden>No research matches your search.</p></main><footer class="foot">Mariia Nyaas · Evidence. Insight. Decision.</footer><script>const box=document.querySelector('#cards'),input=document.querySelector('#q'),sort=document.querySelector('#sort'),cards=[...box.children];function filter(){{let a=cards.filter(x=>x.textContent.toLowerCase().includes(input.value.toLowerCase()));a.sort((x,y)=>{{if(sort.value==='az')return x.querySelector('a').textContent.localeCompare(y.querySelector('a').textContent);let d=x.querySelector('.meta').textContent.localeCompare(y.querySelector('.meta').textContent);return sort.value==='old'?d:-d;}});box.replaceChildren(...a);document.querySelector('#empty').hidden=a.length>0}}input.addEventListener('input',filter);sort.addEventListener('change',filter)</script></body></html>'''
     folder=OUT/slug;folder.mkdir(exist_ok=True)
     (folder/'index.html').write_text(page,encoding='utf-8')
-  urls=[BASE+'/']+[BASE+'/'+s+'/' for s in DOMAINS.values()]+[r['url'] for r in data]
+  urls=[BASE+'/',BASE+'/nordic-credit-appetite-lab/']+[BASE+'/'+s+'/' for s in DOMAINS.values()]+[r['url'] for r in data]
   from xml.sax.saxutils import escape
   xml='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('<url><loc>'+escape(u)+'</loc></url>\n' for u in dict.fromkeys(urls))+'</urlset>\n'
   (OUT/'sitemap.xml').write_text(xml,encoding='utf-8')
