@@ -1,0 +1,113 @@
+/* The shared shell owns the page, selectors and navigation. */
+#mtn-root .mtn-canvas{display:grid;grid-template-columns:minmax(0,2fr) minmax(335px,1fr);padding:0;overflow:hidden}
+.mtn-main,.mtn-focus{min-width:0;display:flex;flex-direction:column;padding:var(--pad)}
+.mtn-main{padding-bottom:16px}
+.mtn-main>.row,.mtn-peers>.row,.mtn-frontier>.row{flex-wrap:wrap;gap:12px}
+.mtn-main .note,.mtn-peers .note,.mtn-frontier .note{margin-top:6px}
+.mtn-main .seg,.mtn-peers .seg{flex:none}
+#mtn-plot{flex:1;min-height:clamp(300px,23vw,408px);margin-top:16px;position:relative}
+#mtn-plot>svg.mtn-svg,#mtn-boundary>svg.mtn-svg{position:absolute;inset:0}
+svg.mtn-svg,svg.mtn-spark{display:block;stroke:none;fill:none;width:100%;height:100%;stroke-linejoin:round;stroke-linecap:round;stroke-width:1}
+svg.mtn-svg text{fill:var(--dim);font:12px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+svg.mtn-svg .axisTitle{font-size:13px;fill:#d2e0ee}
+svg.mtn-svg .north,svg.mtn-svg .south{letter-spacing:.12em;font-size:11px;fill:#efb2a0}
+svg.mtn-svg .south{fill:#80d9d1}
+svg.mtn-svg .mtn-grid{stroke:#a5bddc24}
+svg.mtn-svg .mtn-zero{stroke:#c5d8f09c;stroke-dasharray:5 4}
+svg.mtn-svg .mtn-tag text{font-size:13px;font-weight:600}
+svg.mtn-svg .mtn-tag[data-m-country],#mtn-rows tr{cursor:pointer}
+svg.mtn-svg .mtn-tag[data-m-country]:hover rect{stroke:#fff}
+#mtn-markets,.mtn-key{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 clamp(10px,1.65vw,25px)}
+#mtn-markets button{font-weight:400;color:var(--dim)}
+#mtn-markets button:is([aria-pressed=true],:hover){color:white}
+#mtn-markets i,.mtn-key span:before{width:9px;height:9px;background:var(--mtn-color);border-radius:50%}
+#mtn-markets button[aria-pressed=true] i{box-shadow:0 0 0 3px #102137,0 0 0 4px var(--mtn-color)}
+.mtn-player{border-top:1px solid var(--line);padding-top:14px;margin-top:10px}
+.mtn-player .row{gap:12px}
+#mtn-play{min-width:103px;min-height:37px}
+.mtn-play{width:0;height:0;border:solid transparent;border-width:6px 0 6px 10px;border-left-color:currentColor}
+.mtn-pause{width:10px;height:12px;border-inline:3px solid currentColor}
+#mtn-speed{width:44px;border:1px solid var(--line);border-radius:8px}
+#mtn-jump{color:var(--gold);margin-right:auto;text-decoration:underline;text-decoration-color:#f6cf8e75;text-underline-offset:4px}
+#mtn-stamp{font:1.38rem var(--serif);white-space:nowrap}
+#mtn-scrub{display:block;margin:5px 0 0;touch-action:pan-y}
+#mtn-marks{position:relative;height:26px}
+#mtn-marks button{position:absolute;white-space:nowrap;min-height:24px;color:var(--dim);font-size:.83rem;font-weight:400}
+#mtn-marks button:hover{color:var(--gold)}
+.mtn-focus{border-left:1px solid var(--line);background:linear-gradient(136deg,#172b42,#102137)}
+#mtn-country{display:flex;align-items:center;gap:13px;margin:18px 0 13px;font-size:2rem}
+#mtn-country svg.flag{width:31px}
+#mtn-stat{display:flex;align-items:baseline;justify-content:space-between;gap:6px;color:var(--dim);font-size:.84rem}
+#mtn-stat b{display:block;color:var(--fg);font:clamp(1.15rem,1.6vw,1.6rem) var(--serif);white-space:nowrap;letter-spacing:-.03em;margin-bottom:4px}
+#mtn-stat>div:first-child b{color:var(--gold);font-size:clamp(2.25rem,3.1vw,3.45rem);line-height:1}
+#mtn-trace{margin:10px 0 15px}
+#mtn-trace svg.mtn-spark{height:auto;max-height:85px}
+#mtn-trace .note{font-size:.8rem}
+#mtn-reading,#mtn-why p{line-height:1.52;color:#d5e0ed;font-size:.95rem}
+#mtn-reading{min-height:4.56em}
+#mtn-why{border-top:1px solid var(--line);margin:15px 0 19px;padding-top:16px}
+#mtn-why h3{margin-bottom:6px;color:var(--gold)}
+#mtn-why p{min-height:6.08em}
+.mtn-focus .outline{margin-top:auto;width:100%}
+.mtn-peers,.mtn-frontier{margin-top:var(--gap)}
+.mtn-peers .table{margin-bottom:0}
+.mtn-peers table{border-spacing:0;min-width:715px}
+.mtn-peers th,.mtn-peers td{padding:7px 8px;border-bottom:1px solid #91a7bd1c}
+.mtn-peers tbody tr:hover{background:#789abb16}
+.mtn-peers th button[aria-pressed=true]{color:var(--gold)}
+.mtn-peers svg.mtn-spark{height:36px;width:142px;margin:auto}
+#mtn-boundary{position:relative;height:clamp(275px,23vw,360px);margin:18px 0 0;cursor:crosshair}
+.mtn-key{gap:8px 20px;font-size:.9rem;margin:4px 0 15px}
+.mtn-key span{display:flex;align-items:center;gap:7px}
+.mtn-key span:before{content:'';background:currentColor}
+@media(prefers-reduced-motion:no-preference){
+ svg.mtn-svg .mtn-arrive{animation:mtn-arrival .5s ease-out both}
+ svg.mtn-svg .mtn-draw{stroke-dasharray:1;animation:mtn-draw .5s ease-out both}
+ svg.mtn-svg .mtn-stepping{animation:mtn-tag-in .55s ease-out both}
+}
+@keyframes mtn-arrival{from{transform:translate(var(--fromX),var(--fromY))}to{transform:translate(0,0)}}
+@keyframes mtn-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes mtn-tag-in{0%,65%{opacity:0}100%{opacity:1}}
+@media(max-width:1080px){
+ #mtn-root .mtn-canvas{grid-template-columns:minmax(0,1.8fr) minmax(314px,1fr)}
+ #mtn-markets{gap:0 14px}
+ #mtn-markets button{font-size:.84rem}
+ #mtn-root .seg button{padding-inline:11px}
+}
+@media(max-width:900px){
+ #mtn-root .mtn-canvas{display:block}
+ #mtn-plot{min-height:330px}
+ .mtn-focus{display:grid;grid-template-columns:1fr 1fr;gap:14px 25px;align-items:start;border-left:0;border-top:1px solid var(--line)}
+ .mtn-focus>.row{grid-column:1/-1}
+ #mtn-country,#mtn-trace,#mtn-why{margin:0}
+ #mtn-why{border:0;padding:0}
+ #mtn-reading,#mtn-why p{min-height:0}
+ .mtn-focus .outline{align-self:end}
+}
+@media(max-width:640px){
+ .mtn-main{padding:17px 13px 12px}
+ #mtn-plot{min-height:300px}
+ .mtn-focus{display:flex;align-items:stretch;gap:14px}
+ #mtn-stat b{font-size:1.35rem}
+ #mtn-country{font-size:1.85rem}
+ #mtn-why{padding-top:14px;border-top:1px solid var(--line)}
+ #mtn-trace{display:none}
+ .mtn-player .row{gap:7px}
+ #mtn-play{min-width:77px;padding:0 9px;font-size:.85rem}
+ #mtn-speed{width:35px}
+ #mtn-jump,#mtn-marks button{font-size:.78rem}
+ #mtn-stamp{font-size:1.12rem}
+ .mtn-peers .table{margin-inline:-8px}
+ .mtn-peers th:first-child{position:sticky;left:0;background:#102137}
+ .mtn-peers th button{padding-inline:3px}
+ .mtn-key{font-size:.83rem;justify-content:start;gap:5px 10px}
+ #mtn-markets{gap:0 12px}
+ #mtn-markets button{font-size:.81rem;min-height:32px}
+}
+@media(max-width:375px){
+ #mtn-jump{max-width:54px;line-height:1.3}
+ #mtn-stamp{font-size:1rem}
+ #mtn-play{min-width:64px;font-size:.79rem;padding:0 6px}
+ #mtn-stat b{font-size:1.15rem}
+ #mtn-root .seg button{font-size:.83rem}
+}
