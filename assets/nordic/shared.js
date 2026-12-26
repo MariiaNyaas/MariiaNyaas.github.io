@@ -78,10 +78,13 @@ function watchData({file,folder,parse,accept,render,backup,afterCheck}){
    display(parse(backup),'embedded');return;
   }
   if(current&&!accept(d,current))return;
+  if(current&&origin.startsWith(remote)&&!url.startsWith(remote)&&accept(current,d))return;
   const changed=!current||JSON.stringify(d)!==JSON.stringify(current);
   if(changed||origin==='embedded'){
    current=d;origin=url;
    $('rawJson').href=url==='embedded'?file:url;
+   document.querySelectorAll('a[href="./'+file+'"]').forEach(a=>{a.dataset.observationLink='true'});
+   document.querySelectorAll('[data-observation-link]').forEach(a=>a.href=$('rawJson').href);
    render(current,url);$('download').disabled=false;
   }
  }
@@ -90,12 +93,15 @@ function watchData({file,folder,parse,accept,render,backup,afterCheck}){
   if(!force&&Date.now()-stamp<3600000)return;
   $('refresh').disabled=true;$('refresh').setAttribute('aria-busy','true');
   inFlight=(async()=>{
-   const local=get(file), upstream=get(remote);
+   // Use a shared cache window on page loads. Explicit refreshes request a fresh copy.
+   const version=force&&stamp?Date.now():Math.floor(Date.now()/300000);
+   const localURL=file+'?release='+version, remoteURL=remote+'?release='+version;
+   const local=get(localURL), upstream=get(remoteURL);
    const handle=async (promise,url)=>{
     let data;try{data=await promise}catch{return false}
     display(data,url);return true;
    };
-   const [here,latest]=await Promise.all([handle(local,file),handle(upstream,remote)]);
+   const [here,latest]=await Promise.all([handle(local,localURL),handle(upstream,remoteURL)]);
    if(!current&&backup)display(parse(backup),'embedded');
    if(current)afterCheck(current,{origin,here,latest});
    else{
