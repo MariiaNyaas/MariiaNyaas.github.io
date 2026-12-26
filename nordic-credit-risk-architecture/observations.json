@@ -9,7 +9,7 @@
     "FP.CPI.TOTL.ZG": {
       "label": "Consumer price inflation (annual %)",
       "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/FP.CPI.TOTL.ZG?date=2008:2025&format=json&per_page=100",
-      "source_updated": "2026-11-11",
+      "source_updated": "2026-12-16",
       "countries": {
         "DNK": [
           [
@@ -312,7 +312,7 @@
     "NE.CON.PRVT.KD.ZG": {
       "label": "Household consumption growth (annual %)",
       "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/NE.CON.PRVT.KD.ZG?date=2008:2025&format=json&per_page=100",
-      "source_updated": "2026-11-11",
+      "source_updated": "2026-12-16",
       "countries": {
         "DNK": [
           [
@@ -377,15 +377,15 @@
           ],
           [
             2023,
-            -2.54119843838072
+            -2.06305635101664
           ],
           [
             2024,
-            0.980116176306538
+            1.16212288179864
           ],
           [
             2025,
-            2.28974361978996
+            2.14029242995484
           ]
         ],
         "FIN": [
@@ -455,11 +455,11 @@
           ],
           [
             2024,
-            -0.185417572791508
+            0.289083217204805
           ],
           [
             2025,
-            -0.237268868754427
+            -1.14711705532281
           ]
         ],
         "NOR": [
@@ -603,11 +603,11 @@
           ],
           [
             2024,
-            0.805280885084997
+            1.38234198848708
           ],
           [
             2025,
-            1.63843484585009
+            1.9546435044127
           ]
         ]
       }
@@ -615,7 +615,7 @@
     "FR.INR.LEND": {
       "label": "Lending interest rate (%)",
       "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/FR.INR.LEND?date=2008:2025&format=json&per_page=100",
-      "source_updated": "2026-11-11",
+      "source_updated": "2026-12-16",
       "countries": {
         "DNK": [
           [
@@ -918,7 +918,7 @@
     "NV.IND.MANF.ZS": {
       "label": "Manufacturing value added (% of GDP)",
       "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/NV.IND.MANF.ZS?date=2008:2025&format=json&per_page=100",
-      "source_updated": "2026-11-11",
+      "source_updated": "2026-12-16",
       "countries": {
         "DNK": [
           [
@@ -983,15 +983,15 @@
           ],
           [
             2023,
-            16.3542735783544
+            15.661632909567
           ],
           [
             2024,
-            17.8578664866005
+            17.298017949487
           ],
           [
             2025,
-            18.7369141237837
+            18.4018526432027
           ]
         ],
         "FIN": [
@@ -1053,19 +1053,19 @@
           ],
           [
             2022,
-            15.7551618539463
+            15.7090213762238
           ],
           [
             2023,
-            14.4759253493526
+            14.458357013218
           ],
           [
             2024,
-            14.2311580366169
+            14.1987535804687
           ],
           [
             2025,
-            14.2406529564814
+            14.1793507770164
           ]
         ],
         "NOR": [
@@ -1209,11 +1209,11 @@
           ],
           [
             2024,
-            13.0688641772728
+            12.6948634021927
           ],
           [
             2025,
-            12.4529549976796
+            12.3141341083562
           ]
         ]
       }
@@ -1221,7 +1221,7 @@
     "NE.EXP.GNFS.ZS": {
       "label": "Exports of goods and services (% of GDP)",
       "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/NE.EXP.GNFS.ZS?date=2008:2025&format=json&per_page=100",
-      "source_updated": "2026-11-11",
+      "source_updated": "2026-12-16",
       "countries": {
         "DNK": [
           [
@@ -1286,15 +1286,15 @@
           ],
           [
             2023,
-            69.3143620591443
+            68.6589634956561
           ],
           [
             2024,
-            71.0020132043046
+            69.7035723684195
           ],
           [
             2025,
-            70.117072547021
+            69.2049794360332
           ]
         ],
         "FIN": [
@@ -1356,19 +1356,19 @@
           ],
           [
             2022,
-            46.2847802806846
+            46.2586903251791
           ],
           [
             2023,
-            42.7684474643322
+            42.8547857810695
           ],
           [
             2024,
-            41.9032366762925
+            41.57978786968
           ],
           [
             2025,
-            42.3266920911003
+            42.848574967262
           ]
         ],
         "NOR": [
@@ -1512,11 +1512,11 @@
           ],
           [
             2024,
-            54.4971396815443
+            54.201844812673
           ],
           [
             2025,
-            53.2286033614108
+            52.7095222005071
           ]
         ]
       }
@@ -1524,7 +1524,7 @@
     "FB.BNK.CAPA.ZS": {
       "label": "Bank capital to assets (%)",
       "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/FB.BNK.CAPA.ZS?date=2008:2025&format=json&per_page=100",
-      "source_updated": "2026-11-11",
+      "source_updated": "2026-12-16",
       "countries": {
         "DNK": [
           [
@@ -1827,7 +1827,7 @@
     "EG.USE.COMM.FO.ZS": {
       "label": "Fossil fuel energy consumption (% of total)",
       "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/EG.USE.COMM.FO.ZS?date=2008:2025&format=json&per_page=100",
-      "source_updated": "2026-11-11",
+      "source_updated": "2026-12-16",
       "countries": {
         "DNK": [
           [
@@ -2130,7 +2130,7 @@
     "FB.AST.NPER.ZS": {
       "label": "Bank nonperforming loans (% of gross loans)",
       "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/FB.AST.NPER.ZS?date=2008:2025&format=json&per_page=100",
-      "source_updated": "2026-11-11",
+      "source_updated": "2026-12-16",
       "countries": {
         "DNK": [
           [
@@ -2433,7 +2433,7 @@
     "SL.UEM.TOTL.ZS": {
       "label": "Unemployment (% of labour force, modelled ILO estimate)",
       "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/SL.UEM.TOTL.ZS?date=2008:2025&format=json&per_page=100",
-      "source_updated": "2026-11-11",
+      "source_updated": "2026-12-16",
       "countries": {
         "DNK": [
           [
@@ -2736,7 +2736,7 @@
     "NY.GDP.MKTP.KD.ZG": {
       "label": "Real GDP growth (annual %)",
       "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/NY.GDP.MKTP.KD.ZG?date=2008:2025&format=json&per_page=100",
-      "source_updated": "2026-11-11",
+      "source_updated": "2026-12-16",
       "countries": {
         "DNK": [
           [
@@ -2801,15 +2801,15 @@
           ],
           [
             2023,
-            0.604587766175584
+            1.12683479946783
           ],
           [
             2024,
-            3.47783593140312
+            3.86107524082766
           ],
           [
             2025,
-            2.92843280014236
+            3.45442131600836
           ]
         ],
         "FIN": [
@@ -2871,19 +2871,19 @@
           ],
           [
             2022,
-            0.763041912763526
+            0.575451632724139
           ],
           [
             2023,
-            -1.28973484453397
+            -1.21822913823434
           ],
           [
             2024,
-            0.374566568538427
+            0.993820460428836
           ],
           [
             2025,
-            0.173444509584499
+            0.842841033269124
           ]
         ],
         "NOR": [
@@ -3027,11 +3027,11 @@
           ],
           [
             2024,
-            1.01779633304398
+            1.99017174586122
           ],
           [
             2025,
-            1.54316373266217
+            1.39683405129519
           ]
         ]
       }
@@ -3039,7 +3039,7 @@
     "FS.AST.PRVT.GD.ZS": {
       "label": "Domestic credit to private sector by banks (% of GDP)",
       "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/FS.AST.PRVT.GD.ZS?date=2008:2025&format=json&per_page=100",
-      "source_updated": "2026-11-11",
+      "source_updated": "2026-12-16",
       "countries": {
         "DNK": [
           [
@@ -3104,11 +3104,11 @@
           ],
           [
             2023,
-            147.482098497207
+            147.832182762653
           ],
           [
             2024,
-            144.062236896793
+            141.230898532037
           ],
           [
             2025,
@@ -3174,15 +3174,15 @@
           ],
           [
             2022,
-            96.1977943524903
+            96.3665312851706
           ],
           [
             2023,
-            93.2129448178605
+            93.3052230186811
           ],
           [
             2024,
-            92.0244354023472
+            91.971783553201
           ],
           [
             2025,
@@ -3260,7 +3260,7 @@
           ],
           [
             2025,
-            null
+            125.770146990167
           ]
         ],
         "SWE": [
@@ -3330,7 +3330,7 @@
           ],
           [
             2024,
-            125.28961467527
+            124.289267843948
           ],
           [
             2025,
