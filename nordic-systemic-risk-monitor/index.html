@@ -1,46 +1,285 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Five Nordic markets: transparent, multi-factor financial vulnerability surveillance, daily source checks and interactive stress sensitivity."><title>Nordic Financial Resilience Monitor | Financial & Risk Intelligence</title><style>
-:root{--bg:#0e1929;--panel:#152439;--line:#354358;--gold:#ceb382;--muted:#acb8c6;--white:#f4f1eb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.65 Inter,Arial,sans-serif}a{color:var(--gold)}header{border-bottom:1px solid var(--line)}.wrap{max-width:1220px;margin:auto;padding:25px}h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.17}h1{font-size:clamp(38px,5vw,65px);margin:14px 0}h2{font-size:30px}.eyebrow{color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-size:11px}.muted,small{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.panel{background:var(--panel);border:1px solid var(--line);padding:19px;border-radius:5px}.panel h3{margin:0 0 8px;font-size:22px}.big{font:34px Georgia,serif;color:var(--gold)}section{padding:28px 0;border-top:1px solid var(--line)}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--line)}th{color:var(--gold)}.scroll{overflow:auto}select,input{accent-color:var(--gold)}select{padding:10px;background:var(--panel);color:var(--white);border:1px solid var(--line)}input[type=range]{width:100%}.warn{border-left:3px solid var(--gold);padding:12px 16px;background:#1b2b42}.status{font-size:11px;letter-spacing:.08em;color:var(--muted)}.bar{height:8px;background:#2a394c;border-radius:5px;overflow:hidden;margin:8px 0}.bar>span{display:block;height:100%;background:var(--gold)}.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.label{font-size:12px;color:var(--muted)}.button{background:transparent;border:1px solid var(--gold);color:var(--gold);padding:9px 14px;cursor:pointer}footer{padding:35px 0;color:var(--muted)}@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}@media(max-width:520px){.grid{grid-template-columns:1fr}}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07172a">
+<meta name="description" content="Test unemployment and inflation shocks in five Nordic markets and explore six risk factors, funding, liquidity and repricing.">
+<link rel="canonical" href="https://mariianyaas.github.io/nordic-systemic-risk-monitor/">
+<title>Nordic Financial Resilience Monitor · Mariia Nyaas</title>
+<link rel="preload" as="image" href="../assets/nordic/fjord.webp">
+<link rel="stylesheet" href="../assets/nordic/nordic.css">
+<link rel="stylesheet" href="sections.css">
+<script defer src="../assets/nordic/shared.js"></script>
+<script defer src="sections.js"></script>
+<script defer src="monitor.js"></script>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 2 5v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="playicon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m6 4 14 8-14 8z"/></symbol>
+<symbol id="pauseicon" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4h5v16H5zm9 0h5v16h-5z"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
+<symbol id="adjust" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h9m5 0h4"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="M4 11a8.2 8.2 0 1 1 2 7M4 5v6h6"/></symbol>
+<symbol id="chart" viewBox="0 0 24 24"><path d="m2 17 6-7 5 4 8-10M2 21h20"/></symbol>
+<symbol id="radar" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 5 5 3v4l-5 3-5-3v-4Z"/></symbol>
+<symbol id="information" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+</svg>
+<header>
+<div class="frame mast">
+<a class="brand" href="../" aria-label="Mariia Nyaas research site">
+<span>Mariia Nyaas</span></a>
+<nav aria-label="Dashboards">
+<a href="../nordic-credit-risk-architecture/"><svg class="icon"><use href="#chart"/></svg>Credit risk</a>
+<a href="../nordic-systemic-risk-monitor/" aria-current="page"><svg class="icon"><use href="#radar"/></svg>Resilience</a>
+</nav>
+<div class="actions">
+<button id="methods" aria-label="Sources and methodology" title="Sources and methodology"><svg class="icon"><use href="#book"/></svg><span>Methodology</span></button>
+<button id="download" disabled aria-label="Export data as CSV" title="Export data as CSV"><svg class="icon"><use href="#save"/></svg><span>CSV</span></button>
+</div>
+</div>
+</header>
+<main class="frame">
+<section class="hero">
+<div class="eyebrow"><span></span>Financial &amp; Risk Intelligence</div>
+<h1 id="heading">Nordic <em>Financial Resilience</em></h1>
+<p id="insight">Loading published observations…</p>
+</section>
+<div id="resView" hidden>
+<div class="toolsRow monitorNav">
+<div class="jump"><button id="chooseSection" aria-expanded="false" aria-controls="sectionList"><svg class="icon"><use href="#grid"/></svg>Monitor sections<svg class="icon"><use href="#down"/></svg></button>
+<div class="jumpList" hidden id="sectionList"></div></div>
+<div class="dataStatus"><span id="source" role="status">Reading the most recent observations…</span><button id="refresh" class="reload"><svg class="icon"><use href="#undo"/></svg>Refresh</button></div></div>
+<div class="panels">
+<section class="panel profile" id="profile">
+<div class="row">
+<h2>Vulnerability profile</h2>
+<label class="picker country"><span id="chosenName"></span><svg class="icon"><use href="#down"/></svg><select id="chosen" aria-label="Market for the risk profile"></select></label>
+</div>
+<div class="muted">Six factors on a 0–100 scale. Higher scores indicate greater vulnerability.</div>
+<div class="radarBox">
+<div id="spider"></div>
+<div class="scores">
+<div class="score blue"><span>Baseline</span><strong id="baseScore"></strong></div>
+<div class="score gold"><span>Scenario</span><strong id="shockScore"></strong></div>
+<div class="score"><span>Change</span><strong id="deltaScore"></strong></div>
+</div>
+</div>
+<div class="fine" id="driver"></div>
+</section>
+<section class="panel scenario">
+<div class="row"><h2>Scenario test</h2><button class="reset" id="resetScenario" aria-label="Remove all shocks" title="Remove all shocks"><svg class="icon"><use href="#undo"/></svg></button></div>
+<p class="muted">Apply the same shock to all five markets.</p>
+<div class="segment presets" aria-label="Illustrative scenarios" role="group">
+<button data-shocks="0,0">Baseline</button><button data-shocks="1,1">+1 pp</button><button data-shocks="3,3">+3 pp</button>
+</div>
+<div class="shock">
+<div class="row"><label for="u">Unemployment</label><output id="uout" for="u"></output></div>
+<input type="range" min="0" max="5" value="1" step="0.25" id="u"><div class="bounds"><span>0</span><span>+5 pp</span></div>
+</div>
+<div class="shock">
+<div class="row"><label for="i">CPI inflation</label><output id="iout" for="i"></output></div>
+<input type="range" min="0" max="6" value="1" step="0.25" id="i"><div class="bounds"><span>0</span><span>+6 pp</span></div>
+</div>
+<p class="fine">These hypothetical shifts are in percentage points. The other four inputs stay fixed.</p>
+</section>
+</div>
+<section class="panel comparison" id="regional">
+<div class="row"><h2>Five Nordic markets</h2><div class="legend"><span class="blue">Baseline</span><span class="gold">Scenario</span></div></div>
+<p class="muted" id="vintages"></p>
+<div id="ranking"></div><p class="fine" id="sensitivity"></p>
+</section>
+<section class="panel factors" id="contributions">
+<h2 id="detailTitle"></h2><div class="muted">Raw observations and their contribution to the index, in points.</div>
+<div class="scroll" id="factorTable"></div>
+</section>
+</div>
+<div id="monitor-sections" hidden>
+  <div class="mx-links" role="navigation" aria-label="Monitor tools and research">
+    <a href="#market-data">Source data</a><a href="#early-warning">Early warning</a>
+    <a href="#transmission-lab">Transmission</a><a href="#treasury">Treasury &amp; ALM</a>
+    <a href="#decision">Committee questions</a><a href="#model-governance">Governance</a>
+    <a href="#validation">Validation</a>
+  </div>
 
-/* Coordinated Nordic leather-motion identity */
-.monitor-hero{position:relative;isolation:isolate;overflow:hidden;margin:14px 0 30px;padding:48px 45px;border:1px solid #526074;border-radius:14px;background:radial-gradient(ellipse at 77% 20%,#28384b,transparent 47%),linear-gradient(125deg,#091320,#13243a 54%,#071321);box-shadow:inset 0 1px #e3c99726}
-.monitor-hero::before{content:"";position:absolute;inset:-65%;z-index:-1;background:repeating-radial-gradient(ellipse at 67% 44%,transparent 0 9px,#c8d4dc0b 10px,transparent 11px,#00000020 14px,transparent 18px),radial-gradient(ellipse at 70% 50%,#b0c0d01a,transparent 40%);animation:monitor-drift 23s ease-in-out infinite alternate}
-.monitor-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(108deg,transparent 16%,#d5c09b12 44%,transparent 67%);background-size:230% 100%;animation:monitor-sheen 16s ease-in-out infinite}
-.monitor-grain{position:absolute;inset:0;z-index:-1;opacity:.23;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");mix-blend-mode:soft-light}
-.monitor-hero h1{margin:17px 0 18px;max-width:850px}.monitor-hero .muted{max-width:800px}.monitor-hero .eyebrow{font-weight:600}.monitor-hero .hero-meta{margin-top:26px;padding-top:15px;border-top:1px solid #d5c09b36;color:#ceb382;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
-.panel{box-shadow:inset 0 1px #f4f1eb09}.panel:focus-within{border-color:#ceb3828a}
-.button:hover{background:#ceb382;color:#0e1929}.button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #ceb382;outline-offset:4px}
-@keyframes monitor-drift{from{transform:translate3d(-3%,0,0) rotate(-7deg)}to{transform:translate3d(5%,2%,0) rotate(5deg)}}@keyframes monitor-sheen{0%,20%{background-position:110% 0}75%,100%{background-position:-110% 0}}
-@media(max-width:700px){.monitor-hero{padding:34px 24px}.monitor-hero h1{font-size:38px}}
-@media(prefers-reduced-motion:reduce){.monitor-hero::before,.monitor-hero::after{animation:none}}
+  <section class="panel" id="market-data">
+    <div class="row">
+      <h2>Five-market risk lens</h2>
+      <button type="button" class="mx-refresh" id="mx-refresh">Refresh displayed data</button>
+    </div>
+    <p class="muted" id="mx-stamp" role="status">Checking published observations…</p>
+    <p class="muted">The daily check looks for new annual observations. Select a market to update its profile and stress tests.</p>
+    <div id="mx-cards" class="mx-cards" aria-label="Baseline vulnerability scores"></div>
+    <h3>Comparable country diagnostics</h3>
+    <p class="muted">Values are percentages. Each cell gives the reference year. The score excludes missing inputs, shown as a dash.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Country indicators by reference year">
+      <table id="mx-table"></table>
+    </div>
+    <p class="fine" id="mx-provenance"></p>
+  </section>
 
-/* Institutional decision intelligence extension */
-.insight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.metric{font:30px Georgia,serif;color:var(--gold)}.micro{font-size:12px;color:var(--muted)}.pill{display:inline-block;border:1px solid #ceb38277;padding:3px 9px;border-radius:20px;color:var(--gold);font-size:11px;letter-spacing:.04em}.rankrow{display:grid;grid-template-columns:110px 1fr 70px;align-items:center;gap:10px;margin:10px 0}.ranktrack{height:9px;background:#2a394c;border-radius:8px;overflow:hidden}.rankfill{height:100%;background:linear-gradient(90deg,#668aa0,#ceb382)}.controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.controls label{display:block;font-size:12px;color:var(--muted)}.controls input,.controls select{width:100%;margin-top:7px}.action-table td:first-child{color:var(--gold)}.fineprint{font-size:12px;color:var(--muted)}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tabs button{background:#17273b;color:var(--white);border:1px solid #526074;padding:9px 12px;cursor:pointer}.tabs button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:#293447}@media(max-width:800px){.insight-grid,.controls{grid-template-columns:1fr}.rankrow{grid-template-columns:90px 1fr 55px}}
-</style></head><body><header><div class="wrap row"><a href="/" style="text-decoration:none;letter-spacing:.08em">MARIIA NYAAS · FINANCIAL & RISK INTELLIGENCE</a><a href="/">Return to portfolio</a></div></header><main class="wrap"><div class="monitor-hero"><span class="monitor-grain" aria-hidden="true"></span><p class="eyebrow">Institutional surveillance / Nordic region</p><h1>Nordic Financial<br>Resilience Monitor</h1><p class="muted">Norway · Sweden · Denmark · Finland · Iceland | Five-market vulnerability diagnostics, transparent data vintages and scenario transmission. No fabricated real-time readings.</p><div class="hero-meta">Five markets &nbsp; / &nbsp; Six risk factors &nbsp; / &nbsp; Daily source checks</div></div><div class="warn"><strong>Research-stage monitor.</strong> The composite is a descriptive, equal-weight vulnerability diagnostic with judgemental thresholds and potentially asynchronous annual observations, not a validated default forecast, bank rating or probability of crisis. Source data are predominantly annual; the daily refresh checks for new releases rather than implying daily macroeconomic observations.</div><section><div class="row"><div><h2>Five-market risk lens</h2><p class="muted" id="stamp">Loading source metadata…</p></div><button class="button" id="refresh">Refresh displayed data</button></div><div class="grid" id="cards" aria-live="polite"></div></section><section><h2>Comparable country diagnostics</h2><p class="muted">Each observation is labelled with its reference year. Missing inputs are excluded from the score and disclosed; no imputation or zero-filling.</p><div class="scroll"><table><thead><tr><th>Market</th><th>Unemployment %</th><th>CPI inflation %</th><th>GDP growth %</th><th>Private credit / GDP %</th><th>Bank NPL %</th><th>Bank equity / assets %</th><th>Coverage</th></tr></thead><tbody id="table"></tbody></table></div></section><section><h2>Transmission laboratory</h2><p class="muted">User-controlled, explicitly hypothetical sensitivity: shocks are applied to latest available country indicators, not calibrated econometric elasticities.</p><div class="two"><div class="panel"><label for="country">Market</label><p><select id="country"><option value="NOR">Norway</option><option value="SWE">Sweden</option><option value="DNK">Denmark</option><option value="FIN">Finland</option><option value="ISL">Iceland</option></select></p><label>Unemployment shock: <output id="uout">+1.0 pp</output></label><input id="u" type="range" min="0" max="5" step=".25" value="1"><label>Inflation shock: <output id="iout">+1.0 pp</output></label><input id="i" type="range" min="0" max="6" step=".25" value="1"><label>Credit contraction: <output id="cout">-5.0%</output></label><input id="c" type="range" min="0" max="25" step="1" value="5"></div><div class="panel"><div class="label">Illustrative stressed diagnostic</div><div class="big" id="stress">—</div><p id="stressnote" class="muted">Waiting for source observations.</p><p class="label">Assumptions: unemployment and inflation shift in percentage points; credit contraction is reported separately as an adverse flow shock and is not netted against outstanding credit exposure. NPL, capital and GDP are held fixed. The sensitivity is not a predictive estimate.</p></div></div></section><section id="early-warning"><div class="row"><div><p class="eyebrow">Level 01 · surveillance</p><h2>Early-warning intelligence</h2></div><span class="pill">Descriptive · not forecast</span></div><p class="muted">Transparent decomposition of observed vulnerability. Factor contributions use the existing six-factor specification; missing observations remain missing. Cross-market scores are not default probabilities.</p><div class="controls"><div><label for="radar-country">Market</label><select id="radar-country"><option value="NOR">Norway</option><option value="SWE">Sweden</option><option value="DNK">Denmark</option><option value="FIN">Finland</option><option value="ISL">Iceland</option></select></div><div><label for="radar-factor">Analytical lens</label><select id="radar-factor"><option value="all">All six indicators</option><option value="macro">Macro conditions</option><option value="bank">Credit and banking</option></select></div></div><div class="insight-grid" style="margin-top:18px"><article class="panel"><div class="label">Observed vulnerability score</div><div class="metric" id="radar-score">—</div><div class="micro" id="radar-coverage"></div></article><article class="panel"><div class="label">Largest measured vulnerability contribution</div><div class="metric" style="font-size:24px" id="radar-driver">—</div><div class="micro" id="radar-driver-note"></div></article><article class="panel"><div class="label">Data currency</div><div class="metric" style="font-size:24px" id="radar-vintage">—</div><div class="micro">Reference-year range; not an intraday observation</div></article></div><div class="panel" style="margin-top:15px"><h3>Risk-factor decomposition</h3><div id="factor-bars" aria-live="polite"></div><p class="fineprint">The factor contribution is an illustrative directional transformation, not an estimated causal effect. Higher bars indicate greater vulnerability under the published heuristic.</p></div></section>
-<section id="transmission"><p class="eyebrow">Level 02 · mechanisms</p><h2>Transmission pathways & competing explanations</h2><p class="muted">Structured hypotheses to investigate before interpreting an observed signal as evidence of causation.</p><div class="insight-grid"><article class="panel"><h3>Rates → households</h3><p>Policy and market rates can raise debt-service costs at repricing dates, compress disposable income and increase arrears.</p><p class="micro">Alternative: income growth, fixed-rate contracts, tax relief and savings buffers may offset the channel.</p></article><article class="panel"><h3>Property → collateral</h3><p>Declining real-estate valuations may amplify loss given default and tighten credit availability.</p><p class="micro">Alternative: conservative initial LTV, amortisation and guarantees may dampen transmission.</p></article><article class="panel"><h3>Funding → liquidity</h3><p>Higher wholesale spreads and shorter funding maturities can increase refinancing pressure.</p><p class="micro">Alternative: stable deposits, central-bank facilities and pre-funded liquidity may absorb shocks.</p></article></div><p class="fineprint">These are mechanisms to test, not demonstrated causal estimates for any country. Identification requires time-series controls, lags, alternative specifications and independent data.</p></section>
-<section id="model-governance"><p class="eyebrow">Research integrity · transparent evidence</p><h2>Research Integrity &amp; Model Assurance</h2><p class="muted">The monitor combines documented annual observations with transparent, judgement-based vulnerability indicators. Each analytical layer is identified by its evidential scope; scenario calculations are not presented as empirical forecasts.</p><div class="insight-grid"><article class="panel"><h3>Data provenance</h3><p>World Bank indicator codes and reference years are disclosed for every market. Annual observations are not a synchronized point-in-time panel.</p><span class="pill">Source-documented</span></article><article class="panel"><h3>Model scope</h3><p>The six-factor index is a descriptive comparison. Capital / assets is an accounting leverage proxy, not regulatory CET1; a credit contraction is treated as a flow shock, not an improvement in outstanding-credit risk.</p><span class="pill">Descriptive methodology</span></article><article class="panel"><h3>Scenario assumptions</h3><p>Treasury and liquidity sensitivities use explicit, editable hypothetical balance-sheet inputs. They are not institution-specific NII forecasts, EVE, LCR or NSFR.</p><span class="pill">Scenario-based sensitivity</span></article></div><details class="panel" style="margin-top:16px"><summary style="cursor:pointer;color:var(--gold);font-size:17px">Methodology &amp; Model Governance — detailed assurance register</summary><p class="muted">The register distinguishes the current evidence from further tests required for decision-grade validation. Labels describe scope rather than imply a completed independent audit.</p><div class="scroll"><table><thead><tr><th>Assurance dimension</th><th>Current evidence and limitation</th><th>Classification</th></tr></thead><tbody><tr><td>Source traceability</td><td>World Bank indicator identifiers and country-specific reference years are disclosed; upstream national series have not been reconciled individually.</td><td>Source-documented</td></tr><tr><td>Point-in-time comparability</td><td>Some indicators refer to 2024, others to 2025. Comparisons are indicative rather than a synchronized cross-section.</td><td>Mixed reporting vintages</td></tr><tr><td>Independent source reconciliation</td><td>Central-bank and IMF links provide reference context, not independently reconciled observations.</td><td>Reconciliation pending</td></tr><tr><td>Weights and thresholds</td><td>Equal weights and fixed bounds are judgemental; stability under alternative specifications has not been established.</td><td>Sensitivity testing required</td></tr><tr><td>Out-of-sample predictive performance</td><td>No event-labelled historical panel, walk-forward test, discrimination or calibration assessment is included.</td><td>Predictive validation not established</td></tr><tr><td>ALM / interest-rate risk</td><td>Annualised parallel-rate NII arithmetic; no repricing ladder, behavioural deposits or EVE calculation.</td><td>Scenario-based sensitivity</td></tr><tr><td>Liquidity analysis</td><td>Simple liquid-buffer less cash-outflow arithmetic; no regulatory LCR/NSFR calculation.</td><td>Simplified liquidity analysis</td></tr></tbody></table></div><div class="two" style="margin-top:15px"><article><h3>Interpretive discipline</h3><p>Observed credit stocks, lending flows and banking losses are distinct measures. Shared macroeconomic drivers can explain co-movement without establishing causality. The accounting capital-to-assets ratio must not be compared with CET1 requirements.</p></article><article><h3>Validation pathway</h3><p>Future empirical assessment requires consistent historical vintages, independent source reconciliation, sensitivity tests, pre-specified outcomes, rolling out-of-sample evaluation and uncertainty reporting. These steps are not claimed as completed.</p></article></div></details><p class="fineprint" style="margin-top:16px">This research provides comparative financial vulnerability diagnostics and exploratory scenario analysis. Results should be interpreted alongside underlying data, model assumptions and institutional risk assessments.</p></section><section id="treasury"><div class="row"><div><p class="eyebrow">Level 03 · decision sandbox</p><h2>Treasury & ALM sensitivity laboratory</h2></div><span class="pill">Hypothetical bank · user assumptions</span></div><p class="muted">A reproducible annualised parallel-rate balance-sheet arithmetic sandbox, not a repricing ladder, EVE model or regulatory liquidity calculation. Inputs are supplied by the user and are <strong>not</strong> bank-specific observed data or empirically calibrated macro elasticities.</p><div class="tabs" id="scenario-tabs"><button type="button" data-scenario="base" aria-pressed="true">Base case</button><button type="button" data-scenario="adverse" aria-pressed="false">Adverse</button><button type="button" data-scenario="severe" aria-pressed="false">Severe</button></div><div class="two"><div class="panel"><div class="controls"><div><label for="alm-assets">Interest-earning assets (NOK bn)</label><input id="alm-assets" type="number" min="0" step="1" value="100"></div><div><label for="alm-liab">Interest-bearing liabilities (NOK bn)</label><input id="alm-liab" type="number" min="0" step="1" value="90"></div><div><label for="alm-asset-beta">Asset repricing pass-through (%)</label><input id="alm-asset-beta" type="number" min="0" max="200" step="5" value="60"></div><div><label for="alm-liab-beta">Liability repricing pass-through (%)</label><input id="alm-liab-beta" type="number" min="0" max="200" step="5" value="85"></div><div><label for="alm-rate">Rate shock (basis points)</label><input id="alm-rate" type="range" min="-300" max="400" step="25" value="100"><output id="alm-rate-out">+100 bp</output></div><div><label for="alm-spread">Wholesale spread shock (basis points)</label><input id="alm-spread" type="range" min="0" max="400" step="25" value="75"><output id="alm-spread-out">+75 bp</output></div><div><label for="alm-wholesale">Wholesale share of liabilities (%)</label><input id="alm-wholesale" type="number" min="0" max="100" value="35"></div><div><label for="alm-liquidity">Initial liquid asset buffer (NOK bn)</label><input id="alm-liquidity" type="number" min="0" step="1" value="20"></div><div><label for="alm-outflow">Stress cash outflow (NOK bn)</label><input id="alm-outflow" type="number" min="0" step="1" value="8"></div><div><label for="alm-rollover">Wholesale maturities in horizon (%)</label><input id="alm-rollover" type="number" min="0" max="100" value="20"></div></div></div><div class="panel"><div class="label">Illustrative annualised NII sensitivity</div><div class="metric" id="alm-nii">—</div><p class="micro">NOK bn/year, simple parallel-shock repricing arithmetic</p><div class="label">Incremental annual wholesale funding cost</div><div class="metric" id="alm-cost">—</div><p class="micro">NOK bn/year; reported separately from NII rate effect</p><div class="label">Illustrative post-outflow liquidity buffer</div><div class="metric" id="alm-buffer">—</div><p class="micro">NOK bn; excludes collateral, haircuts and regulatory cash-flow weights</p><div class="label">Wholesale maturities exposed</div><div class="metric" id="alm-roll">—</div><p class="micro">NOK bn over user-defined horizon</p></div></div><p class="warn"><strong>Model boundary:</strong> Not a regulatory LCR/NSFR calculation, IRRBB EVE model, bank forecast, liquidity survival horizon or validated NII projection. Spread cost is a separate scenario channel and should not be added to the rate sensitivity without verifying overlapping exposures.</p></section>
-<section id="decision"><p class="eyebrow">Level 05 · committee use</p><h2>Institutional decision intelligence</h2><p class="muted">A decision framework translating observable triggers into questions for ALCO, Risk Committee and Investment Committee; not automatic recommendations.</p><div class="scroll"><table class="action-table"><thead><tr><th>Potential trigger</th><th>Interpretation to test</th><th>Decision question</th><th>Required confirmation</th></tr></thead><tbody><tr><td>Funding spread widening</td><td>Market repricing or liquidity premium?</td><td>Revisit maturity ladder and funding diversification?</td><td>Issuer spreads, deposit flows, funding maturities</td></tr><tr><td>Household debt-service pressure</td><td>Payment burden or income deterioration?</td><td>Review affordability assumptions and early-arrears triggers?</td><td>DSR, income, arrears, repricing cohorts</td></tr><tr><td>Real-estate weakness</td><td>Collateral impairment or temporary repricing?</td><td>Reassess concentration limits and LGD sensitivities?</td><td>Transaction prices, LTV distribution, vintage losses</td></tr><tr><td>Cross-border divergence</td><td>Country-specific shock or common factor?</td><td>Review geographic limits and correlation assumptions?</td><td>BIS exposures, currency basis, sector exposures</td></tr></tbody></table></div></section>
-<section id="validation"><p class="eyebrow">Level 04 · evidence discipline</p><h2>Validation & independent-source register</h2><div class="insight-grid"><article class="panel"><h3>Verified in current implementation</h3><p>Country-level observations, reference years, source metadata and deterministic scenario arithmetic are visible and reproducible from the page.</p></article><article class="panel"><h3>Not yet verified</h3><p>Out-of-sample predictive accuracy, real-time historical vintages, independent-source reconciliation, crisis-event calibration, cross-border contagion elasticities and causal identification.</p></article><article class="panel"><h3>Required validation tests</h3><p>Rolling-origin backtests, naive benchmark comparisons, sensitivity to thresholds and weights, missingness diagnostics, alternative explanations and revision-vintage testing.</p></article></div><p>Independent reference datasets for subsequent reconciliation: <a href="https://data.bis.org/">BIS statistics</a> · <a href="https://data.imf.org/">IMF Data</a> · <a href="https://ec.europa.eu/eurostat">Eurostat</a> · <a href="https://www.oecd.org/en/data.html">OECD Data</a> · <a href="https://www.norges-bank.no/en/">Norges Bank</a> · <a href="https://www.riksbank.se/en-gb/">Sveriges Riksbank</a> · <a href="https://www.nationalbanken.dk/en">Danmarks Nationalbank</a> · <a href="https://www.suomenpankki.fi/en/">Bank of Finland</a> · <a href="https://www.cb.is/">Central Bank of Iceland</a>.</p><p class="fineprint">Reference links are not claims of independently reconciled data. Different publishers can reuse the same upstream observations. This release does not present unsupported forecast accuracy or causal coefficients.</p></section>
-<section><h2>Methodology, independent evidence &amp; governance</h2><div class="two"><div class="panel"><h3>Six-factor vulnerability specification</h3><p>For each market, transform available indicators into directional risk scores using fixed, explicitly illustrative bounds: unemployment 2–12%, absolute CPI inflation 0–12%, negative GDP growth 0–8%, private credit / GDP 40–200%, NPL 0–15%, capital-to-assets shortfall relative to a non-regulatory 8% reference point. Each factor is clipped to 0–100 and the arithmetic mean is reported if at least four of six indicators are present.</p><p>Direction and bounds are judgemental; the 8% equity-to-assets reference is not a CET1 requirement and is not a regulatory capital threshold. Inflation below zero is not symmetrically penalised. A score cannot be compared to a calibrated probability of distress. The denominator changes with coverage; inspect coverage before comparing countries.</p></div><div class="panel"><h3>Source integrity</h3><p>Machine-readable observations: <a href="https://api.worldbank.org/v2/">World Bank Indicators API</a>. The World Bank consolidates upstream statistical series; this is <em>not</em> six independently verified data providers. Cross-check context: <a href="https://www.norges-bank.no/en/">Norges Bank</a>, <a href="https://www.riksbank.se/en-gb/">Riksbank</a>, <a href="https://www.nationalbanken.dk/en">Danmarks Nationalbank</a>, <a href="https://www.suomenpankki.fi/en/">Bank of Finland</a>, <a href="https://www.cb.is/">Central Bank of Iceland</a>, and <a href="https://data.imf.org/">IMF</a>.</p><p id="provenance">Data provenance loading…</p></div></div><p class="warn"><strong>Validation gate:</strong> historical walk-forward backtests, real-time publication vintages, independent provider reconciliation, calibration and uncertainty intervals are NOT VERIFIED. Therefore no crisis probability, confidence interval, or predictive accuracy claim is shown. Historical values may be revised by the source.</p></section><footer>© Financial & Risk Intelligence · Methodological transparency first · <a href="/">Main portfolio</a></footer></main>
-<script>
-const COUNTRIES=[['NOR','Norway','🇳🇴'],['SWE','Sweden','🇸🇪'],['DNK','Denmark','🇩🇰'],['FIN','Finland','🇫🇮'],['ISL','Iceland','🇮🇸']];
-const FACTORS=[['unemployment','SL.UEM.TOTL.ZS','Unemployment'],['inflation','FP.CPI.TOTL.ZG','CPI inflation'],['gdp','NY.GDP.MKTP.KD.ZG','GDP growth'],['credit','FS.AST.PRVT.GD.ZS','Private credit / GDP'],['npl','FB.AST.NPER.ZS','Bank NPL'],['capital','FB.BNK.CAPA.ZS','Bank capital / assets']];
-const EMBEDDED_DATA={"checked_at":"2026-11-10T12:31:55+00:00","last_success":"2026-11-10T12:31:55+00:00","status":"ok","countries":{"DNK":{"capital":{"indicator":"FB.BNK.CAPA.ZS","source":"World Bank Indicators API","value":5.316206,"year":"2025"},"credit":{"indicator":"FS.AST.PRVT.GD.ZS","source":"World Bank Indicators API","value":144.062237,"year":"2024"},"gdp":{"indicator":"NY.GDP.MKTP.KD.ZG","source":"World Bank Indicators API","value":2.928433,"year":"2025"},"inflation":{"indicator":"FP.CPI.TOTL.ZG","source":"World Bank Indicators API","value":1.890061,"year":"2025"},"npl":{"indicator":"FB.AST.NPER.ZS","source":"World Bank Indicators API","value":1.47148,"year":"2025"},"unemployment":{"indicator":"SL.UEM.TOTL.ZS","source":"World Bank Indicators API","value":5.529,"year":"2025"}},"FIN":{"capital":{"indicator":"FB.BNK.CAPA.ZS","source":"World Bank Indicators API","value":6.341385,"year":"2025"},"credit":{"indicator":"FS.AST.PRVT.GD.ZS","source":"World Bank Indicators API","value":92.024435,"year":"2024"},"gdp":{"indicator":"NY.GDP.MKTP.KD.ZG","source":"World Bank Indicators API","value":0.173445,"year":"2025"},"inflation":{"indicator":"FP.CPI.TOTL.ZG","source":"World Bank Indicators API","value":0.332787,"year":"2025"},"npl":{"indicator":"FB.AST.NPER.ZS","source":"World Bank Indicators API","value":1.41371,"year":"2025"},"unemployment":{"indicator":"SL.UEM.TOTL.ZS","source":"World Bank Indicators API","value":9.461,"year":"2025"}},"ISL":{"capital":{"indicator":"FB.BNK.CAPA.ZS","source":"World Bank Indicators API","value":12.983309,"year":"2025"},"credit":{"indicator":"FS.AST.PRVT.GD.ZS","source":"World Bank Indicators API","value":88.647385,"year":"2025"},"gdp":{"indicator":"NY.GDP.MKTP.KD.ZG","source":"World Bank Indicators API","value":1.279462,"year":"2025"},"inflation":{"indicator":"FP.CPI.TOTL.ZG","source":"World Bank Indicators API","value":4.090851,"year":"2025"},"npl":{"indicator":"FB.AST.NPER.ZS","source":"World Bank Indicators API","value":1.561314,"year":"2025"},"unemployment":{"indicator":"SL.UEM.TOTL.ZS","source":"World Bank Indicators API","value":3.625,"year":"2025"}},"NOR":{"capital":{"indicator":"FB.BNK.CAPA.ZS","source":"World Bank Indicators API","value":7.767857,"year":"2025"},"credit":{"indicator":"FS.AST.PRVT.GD.ZS","source":"World Bank Indicators API","value":124.389622,"year":"2024"},"gdp":{"indicator":"NY.GDP.MKTP.KD.ZG","source":"World Bank Indicators API","value":1.085282,"year":"2025"},"inflation":{"indicator":"FP.CPI.TOTL.ZG","source":"World Bank Indicators API","value":3.03967,"year":"2025"},"npl":{"indicator":"FB.AST.NPER.ZS","source":"World Bank Indicators API","value":0.448877,"year":"2025"},"unemployment":{"indicator":"SL.UEM.TOTL.ZS","source":"World Bank Indicators API","value":4.637,"year":"2025"}},"SWE":{"capital":{"indicator":"FB.BNK.CAPA.ZS","source":"World Bank Indicators API","value":5.828295,"year":"2025"},"credit":{"indicator":"FS.AST.PRVT.GD.ZS","source":"World Bank Indicators API","value":125.289615,"year":"2024"},"gdp":{"indicator":"NY.GDP.MKTP.KD.ZG","source":"World Bank Indicators API","value":1.543164,"year":"2025"},"inflation":{"indicator":"FP.CPI.TOTL.ZG","source":"World Bank Indicators API","value":0.679015,"year":"2025"},"npl":{"indicator":"FB.AST.NPER.ZS","source":"World Bank Indicators API","value":0.425544,"year":"2025"},"unemployment":{"indicator":"SL.UEM.TOTL.ZS","source":"World Bank Indicators API","value":8.694,"year":"2025"}}}};
-let records=EMBEDDED_DATA.countries,metadata=EMBEDDED_DATA;
-const coverage=d=>Object.values(d?.countries||{}).reduce((n,r)=>n+FACTORS.filter(([k])=>Number.isFinite(r?.[k]?.value)).length,0);
-const clamp=x=>Math.max(0,Math.min(100,x));const fmt=x=>x==null?'—':Number(x).toFixed(1);
-function factorScore(k,v){if(v==null)return null;return {unemployment:clamp((v-2)/10*100),inflation:clamp(Math.abs(v)/12*100),gdp:clamp(-v/8*100),credit:clamp((v-40)/160*100),npl:clamp(v/15*100),capital:clamp((8-v)/8*100)}[k]}
-function composite(r){const vals=FACTORS.map(([k])=>factorScore(k,r?.[k]?.value)).filter(x=>x!=null);return {n:vals.length,score:vals.length>=4?vals.reduce((a,b)=>a+b,0)/vals.length:null}}
-function render(){document.getElementById('cards').innerHTML=COUNTRIES.map(([code,name,flag])=>{const z=composite(records[code]);return '<article class="panel"><div class="label">'+flag+' '+name+'</div><div class="big">'+(z.score==null?'N/A':z.score.toFixed(1))+'</div><div class="label">Illustrative risk score / 100</div><div class="bar"><span style="width:'+(z.score??0)+'%"></span></div><div class="status">COVERAGE '+z.n+'/6 · '+(z.score==null?'INSUFFICIENT DATA':'DESCRIPTIVE ONLY')+'</div></article>'}).join('');
-document.getElementById('table').innerHTML=COUNTRIES.map(([code,name,flag])=>{const r=records[code]||{},z=composite(r);return '<tr><td>'+flag+' '+name+'</td>'+FACTORS.map(([k])=>'<td>'+fmt(r[k]?.value)+'<div class="label">'+(r[k]?.year??'not available')+'</div></td>').join('')+'<td>'+z.n+'/6</td></tr>'}).join('');renderStress()}
-function renderStress(){const code=document.getElementById('country').value,r=records[code];const u=+document.getElementById('u').value,i=+document.getElementById('i').value,c=+document.getElementById('c').value;document.getElementById('uout').textContent='+'+u.toFixed(2)+' pp';document.getElementById('iout').textContent='+'+i.toFixed(2)+' pp';document.getElementById('cout').textContent=c.toFixed(0)+'% contraction';if(!r){document.getElementById('stress').textContent='—';return}const s=JSON.parse(JSON.stringify(r));if(s.unemployment?.value!=null)s.unemployment.value+=u;if(s.inflation?.value!=null)s.inflation.value+=i;/* Credit contraction is a flow stress, not an immediate reduction in the stock-based vulnerability index. */const before=composite(r),after=composite(s);document.getElementById('stress').textContent=after.score==null?'N/A':after.score.toFixed(1)+' / 100';document.getElementById('stressnote').textContent='Baseline '+(before.score==null?'unavailable':before.score.toFixed(1))+' · shock change '+(before.score==null||after.score==null?'unavailable':(after.score-before.score).toFixed(1)+' index points')+' · '+after.n+'/6 factors available. Credit contraction '+c.toFixed(0)+'% is a separate adverse flow scenario, not netted against the credit stock score.'}
-async function load(){document.getElementById('stamp').textContent='Loading latest published observations…';try{const resp=await fetch('./data.json?ts='+Date.now(),{cache:'no-store'});if(!resp.ok)throw Error('HTTP '+resp.status);const data=await resp.json();if(!data.countries)throw Error('No country data');if(coverage(data)>=coverage(metadata)){records=data.countries;metadata=data;}document.getElementById('stamp').textContent='Source check '+(metadata.checked_at||'unknown')+' · World Bank API · Latest available reference years vary';document.getElementById('provenance').textContent='Refresh outcome: '+(metadata.status||'unknown')+'; last successful source fetch: '+(metadata.last_success||'not recorded')+'. Individual reference years appear in the country table.';render()}catch(e){document.getElementById('stamp').textContent='Using verified embedded source snapshot ('+(metadata.checked_at||'unknown')+'); live refresh unavailable: '+e.message;document.getElementById('provenance').textContent='Displaying embedded World Bank source observations with reference years; online refresh unavailable.';render()}}
+  <section class="panel" id="early-warning">
+    <div class="row">
+      <h2>Early-warning intelligence</h2>
+      <div class="mx-filters">
+        <label>Market<select id="radar-country"></select></label>
+        <label>Analytical lens<select id="radar-factor">
+          <option value="all">All six indicators</option>
+          <option value="macro">Macro conditions</option>
+          <option value="bank">Credit and banking</option>
+        </select></label>
+      </div>
+    </div>
+    <p class="muted">Compare the observed factors before any scenario adjustments. Higher scores indicate greater vulnerability under the index assumptions.</p>
+    <div class="mx-three">
+      <div class="mx-tile"><div class="mx-label">Observed vulnerability</div><div class="mx-number" id="radar-score">—</div><p class="muted" id="radar-coverage"></p></div>
+      <div class="mx-tile"><div class="mx-label">Largest contribution</div><div class="mx-number" id="radar-driver">—</div><p class="muted" id="radar-driver-note"></p></div>
+      <div class="mx-tile"><div class="mx-label">Reference years</div><div class="mx-number" id="radar-vintage">—</div><p class="muted">Annual source observations</p></div>
+    </div>
+    <h3>Risk-factor decomposition</h3>
+    <div id="factor-bars" aria-live="polite"></div>
+    <p class="fine">The bars show directional scores on a 0–100 scale. The monitor averages available scores when at least four of six factors are present, or two of three for a narrower lens. These descriptive scores cannot establish causality or predict defaults.</p>
+  </section>
 
-// Institutional extension: all computations local, transparent, and non-predictive.
-const FACTOR_LABELS={unemployment:'Unemployment',inflation:'CPI inflation',gdp:'GDP growth',credit:'Private credit / GDP',npl:'Bank non-performing loans',capital:'Bank capital / assets'};
-function renderRadar(){const code=document.getElementById('radar-country').value,lens=document.getElementById('radar-factor').value,r=records[code]||{};const keys=lens==='macro'?['unemployment','inflation','gdp']:lens==='bank'?['credit','npl','capital']:FACTORS.map(x=>x[0]);const vals=keys.map(k=>({key:k,value:r[k]?.value,year:r[k]?.year,score:factorScore(k,r[k]?.value)}));const valid=vals.filter(x=>x.score!=null),avg=valid.length>=Math.ceil(keys.length*2/3)?valid.reduce((a,b)=>a+b.score,0)/valid.length:null,driver=valid.slice().sort((a,b)=>b.score-a.score)[0],years=valid.map(x=>+x.year).filter(Number.isFinite);document.getElementById('radar-score').textContent=avg==null?'N/A':avg.toFixed(1)+' / 100';document.getElementById('radar-coverage').textContent=valid.length+'/'+keys.length+' observed factors · '+(avg==null?'INSUFFICIENT COVERAGE':'descriptive only');document.getElementById('radar-driver').textContent=avg!=null&&driver?FACTOR_LABELS[driver.key]:'N/A';document.getElementById('radar-driver-note').textContent=avg!=null&&driver?'Directional score '+driver.score.toFixed(1)+' / 100':'Insufficient observations';document.getElementById('radar-vintage').textContent=years.length?Math.min(...years)+(Math.min(...years)===Math.max(...years)?'':'–'+Math.max(...years)):'N/A';document.getElementById('factor-bars').innerHTML=vals.map(v=>'<div class="rankrow"><span class="micro">'+FACTOR_LABELS[v.key]+'</span><div class="ranktrack"><div class="rankfill" style="width:'+(v.score??0)+'%"></div></div><span class="micro">'+(v.score==null?'N/A':v.score.toFixed(1))+'</span></div>').join('')}
-const SCENARIOS={base:{rate:100,spread:75,outflow:8},adverse:{rate:200,spread:175,outflow:14},severe:{rate:350,spread:300,outflow:22}};
-function renderALM(){const num=id=>Math.max(0,Number(document.getElementById(id).value)||0),assets=num('alm-assets'),liab=num('alm-liab'),ab=num('alm-asset-beta')/100,lb=num('alm-liab-beta')/100,rate=Number(document.getElementById('alm-rate').value),spread=num('alm-spread'),wh=Math.min(1,num('alm-wholesale')/100),liquid=num('alm-liquidity'),outflow=num('alm-outflow'),roll=Math.min(1,num('alm-rollover')/100);const nii=(assets*ab-liab*lb)*rate/10000,cost=liab*wh*spread/10000,buffer=liquid-outflow,maturing=liab*wh*roll;document.getElementById('alm-nii').textContent=(nii>=0?'+':'')+nii.toFixed(3);document.getElementById('alm-cost').textContent=cost.toFixed(3);document.getElementById('alm-buffer').textContent=buffer.toFixed(2);document.getElementById('alm-roll').textContent=maturing.toFixed(2);document.getElementById('alm-rate-out').textContent=(rate>=0?'+':'')+rate+' bp';document.getElementById('alm-spread-out').textContent='+'+spread+' bp'}
-function applyScenario(name){const z=SCENARIOS[name];if(!z)return;document.getElementById('alm-rate').value=z.rate;document.getElementById('alm-spread').value=z.spread;document.getElementById('alm-outflow').value=z.outflow;document.querySelectorAll('[data-scenario]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scenario===name)));renderALM()}
-['radar-country','radar-factor'].forEach(id=>document.getElementById(id).addEventListener('change',renderRadar));document.querySelectorAll('[id^="alm-"]').forEach(el=>el.addEventListener('input',()=>{document.querySelectorAll('[data-scenario]').forEach(b=>b.setAttribute('aria-pressed','false'));renderALM()}));document.querySelectorAll('[data-scenario]').forEach(b=>b.addEventListener('click',()=>applyScenario(b.dataset.scenario)));const oldRender=render;render=function(){oldRender();renderRadar()};renderALM();
-['country','u','i','c'].forEach(id=>document.getElementById(id).addEventListener('input',renderStress));document.getElementById('refresh').addEventListener('click',load);render();load();
-</script></body></html>
+  <section class="panel" id="transmission-lab">
+    <div class="row"><h2>Transmission laboratory</h2><label class="mx-select">Market<select id="mx-country"></select></label></div>
+    <p class="muted">The market and macroeconomic shocks follow your choices in the vulnerability profile. Change the credit flow assumption independently.</p>
+    <div class="mx-two">
+      <div class="mx-sliders">
+        <div class="row"><label for="mx-u">Unemployment shock</label><output for="mx-u" id="mx-uout"></output></div>
+        <input id="mx-u" type="range" min="0" max="5" step=".25" value="1">
+        <div class="row"><label for="mx-i">Inflation shock</label><output for="mx-i" id="mx-iout"></output></div>
+        <input id="mx-i" type="range" min="0" max="6" step=".25" value="1">
+        <div class="row"><label for="mx-c">Credit contraction</label><output for="mx-c" id="mx-cout"></output></div>
+        <input id="mx-c" type="range" min="0" max="25" step="1" value="5">
+      </div>
+      <div class="mx-tile mx-result" aria-live="polite">
+        <div class="mx-label" id="mx-stress-market">Scenario score</div>
+        <div class="mx-number" id="mx-stress">—</div>
+        <p id="mx-stressnote" class="muted"></p>
+        <p class="fine" id="mx-flownote"></p>
+      </div>
+    </div>
+    <p class="fine">The shifts in unemployment and inflation are percentage points (pp) added to the latest observations. GDP growth, the stock of outstanding credit, capital and non-performing loans stay fixed. The scenario assumes direct shifts without estimating economic transmission elasticities.</p>
+  </section>
+
+  <section class="panel" id="transmission">
+    <h2>Transmission pathways &amp; competing explanations</h2>
+    <p class="muted">What could explain an observed change? Each mechanism requires independent evidence and controls for timing and common shocks.</p>
+    <div class="mx-three">
+      <article class="mx-tile"><h3>Rates and households</h3><p>Higher policy and market rates can raise payments when loans reprice, leaving less income to absorb unexpected expenses.</p><p class="muted">Check income growth, fixed-rate contracts, tax relief and savings before attributing arrears to rates.</p></article>
+      <article class="mx-tile"><h3>Property and collateral</h3><p>Falling property values can increase loss given default and constrain new lending.</p><p class="muted">Check whether conservative initial loan-to-value ratios, amortisation and guarantees absorb the decline.</p></article>
+      <article class="mx-tile"><h3>Funding and liquidity</h3><p>Rising wholesale funding spreads and shorter maturities can increase refinancing pressure.</p><p class="muted">Check deposit stability, central-bank facilities and existing liquidity buffers.</p></article>
+    </div>
+  </section>
+
+  <section class="panel" id="treasury">
+    <div class="row">
+      <h2>Treasury &amp; ALM sensitivity laboratory</h2>
+      <div class="segment" id="scenario-tabs" role="group" aria-label="Hypothetical balance sheet scenarios">
+        <button type="button" data-scenario="base" aria-pressed="true">Base case</button>
+        <button type="button" data-scenario="adverse" aria-pressed="false">Adverse</button>
+        <button type="button" data-scenario="severe" aria-pressed="false">Severe</button>
+      </div>
+    </div>
+    <p class="muted">Test the effect of a parallel rate shift, a change in wholesale spreads and a cash outflow on a hypothetical bank. Presets change only these three assumptions.</p>
+    <div class="mx-two">
+      <div class="mx-inputs">
+        <label>Interest-earning assets (NOK bn)<input id="alm-assets" type="number" min="0" step="1" value="100"></label>
+        <label>Interest-bearing liabilities (NOK bn)<input id="alm-liab" type="number" min="0" step="1" value="90"></label>
+        <label>Asset repricing pass-through (%)<input id="alm-asset-beta" type="number" min="0" max="200" step="5" value="60"></label>
+        <label>Liability repricing pass-through (%)<input id="alm-liab-beta" type="number" min="0" max="200" step="5" value="85"></label>
+        <div><label for="alm-rate">Rate shock (basis points)</label><input id="alm-rate" type="range" min="-300" max="400" step="25" value="100"><output for="alm-rate" id="alm-rate-out">+100 bp</output></div>
+        <div><label for="alm-spread">Wholesale spread shock (basis points)</label><input id="alm-spread" type="range" min="0" max="400" step="25" value="75"><output for="alm-spread" id="alm-spread-out">+75 bp</output></div>
+        <label>Wholesale share of liabilities (%)<input id="alm-wholesale" type="number" min="0" max="100" value="35"></label>
+        <label>Initial liquid asset buffer (NOK bn)<input id="alm-liquidity" type="number" min="0" step="1" value="20"></label>
+        <label>Stress cash outflow (NOK bn)<input id="alm-outflow" type="number" min="0" step="1" value="8"></label>
+        <label>Wholesale maturities in horizon (%)<input id="alm-rollover" type="number" min="0" max="100" value="20"></label>
+      </div>
+      <div class="mx-tile mx-results" aria-live="polite">
+        <div><div class="mx-label">Annualised net interest income sensitivity</div><div class="mx-number" id="alm-nii">—</div><p class="muted">NOK bn per year from rate repricing</p></div>
+        <div><div class="mx-label">Incremental wholesale funding cost</div><div class="mx-number" id="alm-cost">—</div><p class="muted">NOK bn per year from the spread shock</p></div>
+        <div><div class="mx-label">Liquidity buffer after outflow</div><div class="mx-number" id="alm-buffer">—</div><p class="muted">NOK bn after the assumed cash outflow</p></div>
+        <div><div class="mx-label">Wholesale maturities exposed</div><div class="mx-number" id="alm-roll">—</div><p class="muted">NOK bn over the chosen horizon</p></div>
+      </div>
+    </div>
+    <p class="fine">Check for overlapping exposures before combining funding cost and interest income effects. This simplified calculation omits the repricing ladder, behavioural deposit modelling, collateral, haircuts and regulatory cash-flow weights. It cannot establish a bank’s economic value of equity, LCR, NSFR, liquidity survival horizon or future earnings.</p>
+  </section>
+
+  <section class="panel" id="decision">
+    <h2>Institutional decision intelligence</h2>
+    <p class="muted">Questions for the asset and liability committee, risk committee and investment committee to investigate before taking action.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Potential triggers and decision questions">
+      <table class="mx-prose">
+        <thead><tr><th>Potential trigger</th><th>Interpretation to test</th><th>Decision question</th><th>Required confirmation</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Funding spread widening</th><td>Market repricing or a liquidity premium?</td><td>Should the bank revisit its maturity ladder and funding diversification?</td><td>Issuer spreads, deposit flows and funding maturities</td></tr>
+          <tr><th scope="row">Household debt-service pressure</th><td>Higher payments or lower income?</td><td>Should the bank revise affordability assumptions and early-arrears triggers?</td><td>Debt-service ratios, income, arrears and repricing cohorts</td></tr>
+          <tr><th scope="row">Real-estate weakness</th><td>Collateral impairment or temporary repricing?</td><td>Should the bank reassess concentration limits and loss given default?</td><td>Transaction prices, loan-to-value distributions and losses by vintage</td></tr>
+          <tr><th scope="row">Cross-border divergence</th><td>Country-specific shock or common factor?</td><td>Should the bank review geographic limits and correlation assumptions?</td><td>BIS exposures, currency basis and sector exposures</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel" id="model-governance">
+    <h2>Research integrity &amp; model assurance</h2>
+    <p class="muted">Annual World Bank observations inform a descriptive comparison. The index uses judgement-based weights and bounds. It cannot assign a bank rating, default probability or probability of crisis.</p>
+    <details>
+      <summary>Six-factor methodology and source integrity</summary>
+      <p>The index assigns each available factor a score between 0 and 100, then takes the arithmetic mean when at least four of the six inputs are present. Compare coverage and reference years before comparing countries.</p>
+      <p>Scores rise with unemployment from 2% to 12%, absolute CPI inflation from 0% to 12%, GDP contraction from 0% to 8%, private credit as a share of GDP from 40% to 200% and the non-performing loan ratio from 0% to 15%. Positive GDP growth scores zero. The inflation calculation uses the absolute magnitude of a price change.</p>
+      <p>The capital score rises as the capital-to-assets ratio falls from 8% to zero. The 8% reference is an illustrative accounting assumption, with no regulatory CET1 interpretation. A contraction in credit flows does not immediately reduce the outstanding credit stock.</p>
+      <p>The <a href="https://api.worldbank.org/v2/">World Bank Indicators API</a> consolidates upstream statistical series. The country table links each indicator to its source and gives the reference year. Statistical agencies can revise historical values.</p>
+      <p><a href="./data.json">Published observations and update status</a> · <a href="./refresh.py">Source retrieval script</a></p>
+    </details>
+    <details>
+      <summary>Methodology &amp; model governance · Detailed assurance register</summary>
+      <div class="scroll" tabindex="0" role="region" aria-label="Model assurance register">
+        <table class="mx-prose">
+          <thead><tr><th>Assurance dimension</th><th>Current evidence and limitation</th><th>Classification</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Source traceability</th><td>Indicator codes and reference years are disclosed. Individual upstream series still require reconciliation.</td><td>Source documented</td></tr>
+            <tr><th scope="row">Point-in-time comparability</th><td>Each series uses its latest available observation. Country and indicator dates can differ.</td><td>Check reporting vintages</td></tr>
+            <tr><th scope="row">Independent sources</th><td>Central banks and the IMF provide reference material for a future comparison.</td><td>Reconciliation pending</td></tr>
+            <tr><th scope="row">Weights and thresholds</th><td>The equal weights and fixed bounds require tests under alternative specifications.</td><td>Sensitivity testing required</td></tr>
+            <tr><th scope="row">Predictive performance</th><td>Assessment requires an event-labelled historical panel, walk-forward testing, discrimination and calibration analysis.</td><td>Predictive validation pending</td></tr>
+            <tr><th scope="row">ALM and interest-rate risk</th><td>Annualised parallel-rate arithmetic omits the repricing ladder, behavioural deposits and economic value of equity.</td><td>Scenario sensitivity</td></tr>
+            <tr><th scope="row">Liquidity analysis</th><td>Subtracting cash outflows from an initial buffer cannot determine regulatory liquidity ratios.</td><td>Simplified liquidity analysis</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>Credit stocks, lending flows and banking losses measure distinct phenomena. Shared macroeconomic drivers can produce co-movement. Assess the underlying evidence, assumptions and independent risk assessments before drawing conclusions.</p>
+    </details>
+  </section>
+
+  <section class="panel" id="validation">
+    <h2>Validation &amp; independent-source register</h2>
+    <div class="mx-three">
+      <article class="mx-tile"><h3>Available evidence</h3><p>Country-level observations, dates, indicator codes and scenario arithmetic are available for inspection and reproduction.</p></article>
+      <article class="mx-tile"><h3>Open questions</h3><p>Predictive accuracy, real-time data vintages, independent reconciliation, crisis calibration, cross-border contagion and causal mechanisms remain unverified.</p></article>
+      <article class="mx-tile"><h3>Required tests</h3><p>Use rolling-origin backtests, simple benchmark models, missingness diagnostics, alternative weights and thresholds, revision tests and uncertainty intervals.</p></article>
+    </div>
+    <p>These references support future cross-checks. Different publishers can share underlying series. Independent validation and forecast accuracy remain unestablished.</p>
+    <div class="mx-links" aria-label="Independent reference sources">
+      <a href="https://data.bis.org/">BIS statistics</a><a href="https://data.imf.org/">IMF Data</a><a href="https://ec.europa.eu/eurostat">Eurostat</a><a href="https://www.oecd.org/en/data.html">OECD Data</a>
+      <a href="https://www.norges-bank.no/en/">Norges Bank</a><a href="https://www.riksbank.se/en-gb/">Sveriges Riksbank</a><a href="https://www.nationalbanken.dk/en">Danmarks Nationalbank</a>
+      <a href="https://www.suomenpankki.fi/en/">Bank of Finland</a><a href="https://www.cb.is/">Central Bank of Iceland</a>
+    </div>
+  </section>
+</div>
+
+<footer><a href="data.json" id="rawJson">Source observations</a><a href="refresh.py">Reproduce data extract</a><a href="../#nordic">Nordic dashboards</a></footer>
+</main>
+<dialog id="notes" aria-labelledby="noteTitle">
+<div class="row"><h2 id="noteTitle">Sources &amp; methodology</h2><button id="close" aria-label="Close"><svg class="icon"><use href="#cross"/></svg></button></div>
+<div id="explain"></div>
+</dialog>
+<noscript>Enable JavaScript to explore these dashboards.</noscript>
+</body>
+</html>

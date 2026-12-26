@@ -1,0 +1,71 @@
+/* The annual comparisons and module-specific diagnostics share the main chart palette. */
+#moduleDetail{min-width:0;scroll-margin-top:1rem}
+#moduleDetail .panel{margin-top:var(--gap)}
+#moduleDetail .row{flex-wrap:wrap}
+#moduleDetail .muted{max-width:91ch}
+#moduleDetail .fine{font-size:.88rem;line-height:1.57}
+#moduleDetail .gold,#moduleDetail .blue{color:var(--accent)}
+#moduleDetail label{font-size:.9rem;display:grid;gap:7px;color:var(--muted)}
+#moduleDetail input,#moduleDetail select{font-size:1rem;padding:10px 12px;color:var(--fg);background:#081a2f;border:1px solid var(--border);border-radius:9px;min-width:0;min-height:42px}
+#moduleDetail input{cursor:text;width:100%;font-variant-numeric:tabular-nums}
+#moduleDetail input:invalid{border-color:#f4b878}
+#moduleDetail label.cd-year{display:flex;align-items:center;gap:12px}
+#moduleDetail select{appearance:none;min-width:95px;cursor:pointer;padding-right:37px;background:#081a2f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23f3ce8b' stroke-width='2' d='m5 9 7 7 7-7'/%3E%3C/svg%3E") no-repeat right 12px center}
+#moduleDetail table{font-size:.935rem}
+#moduleDetail .scroll:focus-visible,#moduleDetail summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#moduleDetail th,#moduleDetail td{padding:13px 15px}
+#moduleDetail th:first-child{padding-left:0;text-align:left;white-space:normal}
+#moduleDetail tr>:last-child{padding-right:3px}
+#moduleDetail thead th{font-size:.89rem}
+#moduleDetail tbody th{border-top:1px solid var(--faint);font-weight:400;color:var(--fg)}
+#moduleDetail tbody tr:hover td,#moduleDetail .cd-selected td{background:#adcff509}
+#moduleDetail .cd-series{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#moduleDetail .cd-series button{flex:1;text-align:left;justify-content:flex-start;min-height:32px;line-height:1.4}
+#moduleDetail .cd-series a{color:var(--muted);display:grid;place-items:center;min-width:32px;height:32px}
+#moduleDetail .cd-series a:hover,#moduleDetail .cd-series button[aria-pressed=true],#moduleDetail button[aria-current=true]{color:var(--gold)}
+#moduleDetail .cd-series .icon{width:17px;height:17px}
+#moduleDetail .cd-delta{color:#c5d4e5}
+#moduleDetail details{margin-top:18px;padding-top:16px;border-top:1px solid var(--faint)}
+#moduleDetail summary{cursor:pointer;color:var(--gold);font-size:1rem;line-height:1.6}
+#moduleDetail details[open] summary{margin-bottom:10px}
+#moduleDetail details td,#moduleDetail details tbody th{padding-block:8px}
+#moduleDetail [data-cd-year]{min-height:32px;padding-inline:4px}
+#moduleDetail .cd-coverage,#moduleDetail .cd-coeff{display:inline-block;min-width:85px}
+#moduleDetail .cd-coeff small{color:var(--muted);font-size:.83rem}
+#moduleDetail .cd-track{display:block;position:relative;height:5px;margin-top:6px;border-radius:4px;background:#ffffff15;overflow:hidden}
+#moduleDetail .cd-track i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--accent,#c1cedb)}
+#moduleDetail .cd-pearson:before{content:"";position:absolute;width:1px;background:#b8c6da;inset:0 auto 0 50%}
+#moduleDetail .cd-notice{margin-top:14px;color:var(--gold);line-height:1.6}
+#moduleDetail .cd-threshold{display:grid;grid-template-columns:minmax(180px,1fr) 2fr;gap:24px;align-items:center;margin-top:22px}
+#moduleDetail #scenario{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 24px;margin-block:24px}
+#moduleDetail output{font-size:.96rem;color:var(--fg)}
+#moduleDetail output:not(:has(>span)){display:block;color:var(--gold)}
+#moduleDetail #breaches:has(>span),#moduleDetail #loss:has(>span){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;color:var(--muted);font-size:.9rem}
+#moduleDetail #loss:has(>span){grid-template-columns:repeat(3,minmax(0,1fr));padding-block:20px;border-block:1px solid var(--faint)}
+#moduleDetail output>span{padding-left:16px;border-left:1px solid var(--border);line-height:1.5;overflow-wrap:anywhere}
+#moduleDetail output strong{display:block;font-size:clamp(1.45rem,2.3vw,2rem);color:var(--accent,var(--fg));font-weight:400;letter-spacing:-.025em}
+#moduleDetail output .cd-effects{grid-column:1/-1;padding:0;border:0;font-size:.965rem;color:var(--fg)}
+#moduleDetail .cd-reset{margin-top:13px}
+#moduleDetail #resetLoss{color:var(--gold);font-size:.92rem;min-height:38px;border-radius:8px;padding:7px 12px;border:1px solid var(--border)}
+#moduleDetail #resetLoss:hover{background:#ffffff09}
+@media(max-width:925px){
+  #moduleDetail .cd-series{width:clamp(190px,30vw,280px);gap:3px}
+  #moduleDetail th,#moduleDetail td{padding:10px}
+  #moduleDetail .cd-threshold{grid-template-columns:1fr;gap:14px}
+  #moduleDetail .cd-threshold label{max-width:245px}
+}
+@media(max-width:620px){
+  #moduleDetail .cd-series{display:block;width:clamp(110px,31vw,170px)}
+  #moduleDetail .cd-series button{display:block;min-height:0;overflow-wrap:anywhere}
+  #moduleDetail .cd-series a{display:inline-grid;justify-content:start;margin-top:3px}
+  #moduleDetail table,#moduleDetail thead th{font-size:.875rem}
+  #moduleDetail th,#moduleDetail td{padding:11px 9px}
+  #moduleDetail #scenario{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px}
+  #moduleDetail #scenario label{display:flex;flex-direction:column;justify-content:space-between}
+  #moduleDetail output>span{padding-left:9px}
+  #moduleDetail #loss:has(>span){gap:9px}
+  #moduleDetail output strong{font-size:clamp(1rem,4.8vw,1.35rem)}
+  #moduleDetail .cd-comparison>.row{margin-bottom:9px}
+  #moduleDetail label.cd-year{justify-content:space-between;flex:1;white-space:nowrap}
+  #moduleDetail .cd-year select{margin-left:auto}
+}

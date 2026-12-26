@@ -1,0 +1,49 @@
+name: Nordic Credit Risk Architecture — annual observations
+on:
+  schedule:
+    - cron: '43 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nordic-credit-observations
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Retrieve and validate all 11 World Bank series
+        run: python nordic-credit-risk-architecture/refresh.py
+      - name: Commit the validated JSON and CSV together if changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir=nordic-credit-risk-architecture
+          git add -- "$dir/observations.json" "$dir/observations.csv"
+          if git diff --cached --quiet; then
+            echo "No change to the annual data."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh Nordic credit observations from the World Bank'
+          # Incorporate unrelated site updates, never overwrite competing data changes.
+          git fetch --no-tags origin main
+          if ! git diff --quiet HEAD^ FETCH_HEAD -- "$dir/refresh.py" "$dir/observations.json" "$dir/observations.csv"; then
+            echo "Credit data or source code changed during the run. Retry on the new revision."
+            exit 1
+          fi
+          git rebase FETCH_HEAD
+          git push origin HEAD:refs/heads/main
