@@ -3,6 +3,12 @@ on:
   schedule:
     - cron: '43 6 * * *'
   workflow_dispatch:
+  # Revalidate a changed collector immediately. Data-only commits never match.
+  push:
+    branches: [main]
+    paths:
+      - 'nordic-credit-risk-architecture/refresh.py'
+      - '.github/workflows/nordic-credit-observations.yml'
 
 permissions:
   contents: write
