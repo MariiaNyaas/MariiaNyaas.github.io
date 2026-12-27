@@ -575,27 +575,66 @@ option{color:white;background:#1c1d1f}
 <link rel="stylesheet" href="/assets/mechanics/chapters.css?v=6">
 <link rel="stylesheet" href="/assets/colophon/closing.css?v=8">
 <style>
-/* A third instrument beneath the cradle, using the existing type and rules. */
-#nordic .instrument:is(:hover,:focus-visible) .access{border-color:#f2f2ef;color:white}
-@media(min-width:761px){
- #nordic .instruments{padding-block:clamp(2rem,5svh,4rem) clamp(.75rem,1.8svh,2rem)}
- #nordic .laboratory{margin-top:clamp(.7rem,2.1svh,1.5rem)}
- #nordic .pendulums{width:min(100%,83svh);justify-self:center}
- #nordic .lab-book{display:grid;grid-template-columns:minmax(0,1.14fr) minmax(0,1fr) auto;column-gap:clamp(1.5rem,4vw,5rem);align-items:center;margin-top:clamp(1.2rem,3.3svh,2.5rem);padding:clamp(1.4rem,3.4svh,2.6rem) 0;border-block:1px solid var(--edge)}
- #nordic .lab-book .instrument-label{grid-column:1;margin:0 0 .72rem}
- #nordic .lab-book h3{grid-area:2/1;text-wrap:balance}
- #nordic .lab-book p{grid-area:1/2/3/3;max-width:28rem;margin:0;text-wrap:pretty}
- #nordic .lab-book .access{grid-area:1/3/3/4;justify-self:end;white-space:nowrap}
+/* A single, symmetric group around the cradle. */
+#nordic{background:radial-gradient(ellipse 40% 52% at 50% 42%,#1c1e21,#101113 60%,#08090a)}
+#nordic .instruments{padding-block:clamp(1.6rem,5svh,4rem) clamp(.9rem,2.4svh,2rem)}
+#nordic .laboratory{
+ grid-template-columns:minmax(0,1fr) minmax(0,1.66fr) minmax(0,1fr);
+ grid-template-rows:1fr auto auto 1fr auto;
+ gap:0 2%;margin-top:clamp(.75rem,2.4svh,2.25rem)
+}
+#nordic .pendulums{grid-area:1/2/5/3;width:min(100%,66svh);justify-self:center}
+#cradle-help{font-size:.82rem;min-height:1.35em;text-wrap:balance;color:#a9abb0}
+#nordic .instrument{align-items:center;text-align:center;min-width:0;border:0;padding:0}
+#nordic .credit-book{grid-area:1/1/5/2}
+#nordic .monitor-book{grid-area:1/3/5/4}
+#nordic .lab-book{grid-area:5/1/6/-1;justify-self:center;width:min(100%,31rem);margin-top:clamp(1.7rem,4svh,3rem)}
+#nordic .instrument-label{margin-bottom:.8rem;font-size:.76rem;line-height:1.35;letter-spacing:.16em;text-transform:uppercase}
+#nordic .instrument-label:before{content:none}
+#nordic .instrument h3{font-size:clamp(1.48rem,2.8vw,2.72rem);text-wrap:balance}
+#nordic .instrument p{font-size:clamp(.93rem,1.21vw,1.04rem);line-height:1.48;margin:1rem 0 1.25rem;max-width:18.75rem;text-wrap:balance}
+#nordic .lab-book p{max-width:100%}
+#nordic .access{display:inline-flex;align-items:center;gap:.65rem;border:0;padding:0;color:#e2e2e0;font-size:clamp(.91rem,1.16vw,1rem)}
+#nordic .diag{width:.57em;height:.57em}
+#nordic .instrument:is(:hover,:focus-visible) .diag{transform:translate(2px,-2px);color:#ef7a70}
+#nordic .instrument:is(:hover,:focus-visible) :is(h3,.access){color:white}
+@supports(grid-template-rows:subgrid){
+ #nordic :is(.credit-book,.monitor-book){display:grid;grid-template-rows:subgrid;align-self:stretch;justify-items:center}
+ #nordic :is(.credit-book,.monitor-book) .instrument-label{align-self:end}
+ #nordic :is(.credit-book,.monitor-book) .access{align-self:start}
 }
 @media(min-width:761px) and (max-height:800px){
- #nordic .pendulums{max-width:72svh}
- #nordic .instruments{padding-block:1.65rem .5rem}
- #nordic .laboratory{margin-top:.55rem}
- #nordic .lab-book{margin-top:1rem;padding-block:1.1rem}
+ #nordic .instruments{padding-block:1.45rem .55rem}
+ #nordic .laboratory{margin-top:.6rem}
+ #nordic .instrument-label{margin-bottom:.57rem}
+ #nordic .instrument p{margin:.72rem 0 .9rem}
+ #nordic .lab-book{margin-top:1.5rem}
+ #nordic .pendulums{width:min(100%,62svh)}
+ #nordic .finale{min-height:3.6rem;padding:0 0 .45rem}
 }
-@media(min-width:761px) and (max-width:1000px){
- #nordic .lab-book{column-gap:1.5rem;grid-template-columns:1.06fr 1fr auto}
- #nordic .lab-book p{font-size:.94rem}
+@media(max-width:760px){
+ #nordic{background:radial-gradient(ellipse 75% 32% at 50% 54%,#1c1e21,#101113 60%,#08090a)}
+ #nordic .instruments{padding-block:2rem 1.65rem}
+ #nordic .laboratory{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,auto);gap:0 5%;margin-top:1.95rem}
+ #nordic .monitor-book{grid-column:2/3}
+ #nordic .pendulums{grid-area:5/1/6/-1;width:min(96%,22rem);margin:1.25rem 0 0}
+ #nordic .lab-book{grid-row:6;margin-top:1.6rem}
+ #nordic .instrument-label{font-size:clamp(.64rem,2.7vw,.74rem);letter-spacing:.12em;margin-bottom:.6rem}
+ #nordic .instrument h3{font-size:clamp(1.08rem,5.1vw,1.85rem);line-height:1.07}
+ #nordic .instrument h3 br{display:initial}
+ #nordic .instrument p{font-size:clamp(.84rem,3.5vw,.97rem);line-height:1.42;margin:.78rem 0 .9rem}
+ #nordic .access{font-size:clamp(.79rem,3.45vw,.93rem);gap:.4rem}
+ #nordic .finale{border-top:0}
+}
+@media(max-width:380px){
+ #nordic .access-verb{display:none}
+}
+@media(max-width:760px) and (max-height:740px){
+ #nordic .instruments{padding-top:1.35rem}
+ #nordic .laboratory{margin-top:1.25rem}
+ #nordic .instrument p{margin:.58rem 0 .66rem}
+ #nordic .pendulums{width:min(96%,22rem,max(16rem,41svh));margin-top:.85rem}
+ #nordic .lab-book{margin-top:1.15rem}
 }
 </style>
 <script defer src="/assets/head/head.js?v=5"></script>
@@ -679,29 +718,29 @@ option{color:white;background:#1c1d1f}
    <h2 id="nordic-title"><span>Nordic <em>dashboards</em></span></h2>
    <p class="aside">Shocks have a way of travelling.</p>
    <div class="laboratory">
-    <div class="pendulums">
-     <button id="pendulum" type="button" aria-label="Release a ball on Newton’s cradle" aria-describedby="cradle-help"><canvas id="cradle" width="1000" height="600" aria-hidden="true"></canvas></button>
-     <span id="cradle-help">Drag an outer sphere or tap to release.</span>
-    </div>
     <a class="instrument credit-book" href="https://mariianyaas.github.io/nordic-credit-risk-architecture/" target="_blank" rel="noopener">
      <span class="instrument-label">Credit risk</span>
      <h3>Nordic Credit <br>Risk Architecture</h3>
      <p>Compare lending and loan performance across Denmark, Finland, Norway and Sweden.</p>
-     <span class="access">Explore 12 dashboards</span>
+     <span class="access"><span><span class="access-verb">Explore </span>12 dashboards</span><i class="diag" aria-hidden="true"></i></span>
     </a>
     <a class="instrument monitor-book" href="https://mariianyaas.github.io/nordic-systemic-risk-monitor/" target="_blank" rel="noopener">
      <span class="instrument-label">Systemic risk</span>
      <h3>Nordic Financial <br>Resilience Monitor</h3>
      <p>Trace six risk factors across five Nordic markets and test how a shock might spread.</p>
-     <span class="access">Open the monitor</span>
+     <span class="access">Open the monitor<i class="diag" aria-hidden="true"></i></span>
+    </a>
+    <div class="pendulums">
+     <button id="pendulum" type="button" aria-label="Release a ball on Newton’s cradle" aria-describedby="cradle-help"><canvas id="cradle" width="1000" height="600" aria-hidden="true"></canvas></button>
+     <span id="cradle-help">Drag an outer sphere or tap to release.</span>
+    </div>
+    <a class="instrument lab-book" href="https://mariianyaas.github.io/nordic-credit-appetite-lab/" target="_blank" rel="noopener">
+     <span class="instrument-label">Credit decisions</span>
+     <h3>Nordic Credit Appetite Lab</h3>
+     <p>Track loan quality across five Nordic markets, test a risk limit and prepare a credit committee brief.</p>
+     <span class="access">Open the lab<i class="diag" aria-hidden="true"></i></span>
     </a>
    </div>
-   <a class="instrument lab-book" href="https://mariianyaas.github.io/nordic-credit-appetite-lab/" target="_blank" rel="noopener">
-    <span class="instrument-label">Credit decisions</span>
-    <h3>Nordic Credit Appetite Lab</h3>
-    <p>Track loan quality across five Nordic markets, test a risk limit and prepare a credit committee brief.</p>
-    <span class="access">Open the lab</span>
-   </a>
  </div>
  <div class="shell interlude finale"><button type="button" class="motion-switch" aria-pressed="false">Pause motion</button><a href="#research"><span>Research <em>library</em></span></a></div>
 </section>
