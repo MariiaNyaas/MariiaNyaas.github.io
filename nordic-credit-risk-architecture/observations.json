@@ -8,7 +8,7 @@
   "series": {
     "FP.CPI.TOTL.ZG": {
       "label": "Consumer price inflation (annual %)",
-      "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/FP.CPI.TOTL.ZG?date=2008:2025&format=json&per_page=100",
+      "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/FP.CPI.TOTL.ZG?date=2008:2026&format=json&per_page=100",
       "source_updated": "2026-12-16",
       "countries": {
         "DNK": [
@@ -311,7 +311,7 @@
     },
     "NE.CON.PRVT.KD.ZG": {
       "label": "Household consumption growth (annual %)",
-      "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/NE.CON.PRVT.KD.ZG?date=2008:2025&format=json&per_page=100",
+      "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/NE.CON.PRVT.KD.ZG?date=2008:2026&format=json&per_page=100",
       "source_updated": "2026-12-16",
       "countries": {
         "DNK": [
@@ -614,7 +614,7 @@
     },
     "FR.INR.LEND": {
       "label": "Lending interest rate (%)",
-      "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/FR.INR.LEND?date=2008:2025&format=json&per_page=100",
+      "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/FR.INR.LEND?date=2008:2026&format=json&per_page=100",
       "source_updated": "2026-12-16",
       "countries": {
         "DNK": [
@@ -917,7 +917,7 @@
     },
     "NV.IND.MANF.ZS": {
       "label": "Manufacturing value added (% of GDP)",
-      "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/NV.IND.MANF.ZS?date=2008:2025&format=json&per_page=100",
+      "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/NV.IND.MANF.ZS?date=2008:2026&format=json&per_page=100",
       "source_updated": "2026-12-16",
       "countries": {
         "DNK": [
@@ -1220,7 +1220,7 @@
     },
     "NE.EXP.GNFS.ZS": {
       "label": "Exports of goods and services (% of GDP)",
-      "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/NE.EXP.GNFS.ZS?date=2008:2025&format=json&per_page=100",
+      "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/NE.EXP.GNFS.ZS?date=2008:2026&format=json&per_page=100",
       "source_updated": "2026-12-16",
       "countries": {
         "DNK": [
@@ -1523,7 +1523,7 @@
     },
     "FB.BNK.CAPA.ZS": {
       "label": "Bank capital to assets (%)",
-      "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/FB.BNK.CAPA.ZS?date=2008:2025&format=json&per_page=100",
+      "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/FB.BNK.CAPA.ZS?date=2008:2026&format=json&per_page=100",
       "source_updated": "2026-12-16",
       "countries": {
         "DNK": [
@@ -1826,7 +1826,7 @@
     },
     "EG.USE.COMM.FO.ZS": {
       "label": "Fossil fuel energy consumption (% of total)",
-      "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/EG.USE.COMM.FO.ZS?date=2008:2025&format=json&per_page=100",
+      "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/EG.USE.COMM.FO.ZS?date=2008:2026&format=json&per_page=100",
       "source_updated": "2026-12-16",
       "countries": {
         "DNK": [
@@ -2129,7 +2129,7 @@
     },
     "FB.AST.NPER.ZS": {
       "label": "Bank nonperforming loans (% of gross loans)",
-      "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/FB.AST.NPER.ZS?date=2008:2025&format=json&per_page=100",
+      "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/FB.AST.NPER.ZS?date=2008:2026&format=json&per_page=100",
       "source_updated": "2026-12-16",
       "countries": {
         "DNK": [
@@ -2432,7 +2432,7 @@
     },
     "SL.UEM.TOTL.ZS": {
       "label": "Unemployment (% of labour force, modelled ILO estimate)",
-      "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/SL.UEM.TOTL.ZS?date=2008:2025&format=json&per_page=100",
+      "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/SL.UEM.TOTL.ZS?date=2008:2026&format=json&per_page=100",
       "source_updated": "2026-12-16",
       "countries": {
         "DNK": [
@@ -2735,7 +2735,7 @@
     },
     "NY.GDP.MKTP.KD.ZG": {
       "label": "Real GDP growth (annual %)",
-      "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/NY.GDP.MKTP.KD.ZG?date=2008:2025&format=json&per_page=100",
+      "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/NY.GDP.MKTP.KD.ZG?date=2008:2026&format=json&per_page=100",
       "source_updated": "2026-12-16",
       "countries": {
         "DNK": [
@@ -3038,7 +3038,7 @@
     },
     "FS.AST.PRVT.GD.ZS": {
       "label": "Domestic credit to private sector by banks (% of GDP)",
-      "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/FS.AST.PRVT.GD.ZS?date=2008:2025&format=json&per_page=100",
+      "source": "https://api.worldbank.org/v2/country/DNK;FIN;NOR;SWE/indicator/FS.AST.PRVT.GD.ZS?date=2008:2026&format=json&per_page=100",
       "source_updated": "2026-12-16",
       "countries": {
         "DNK": [
