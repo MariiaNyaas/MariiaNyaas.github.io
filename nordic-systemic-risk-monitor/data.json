@@ -1,5 +1,5 @@
 {
-  "checked_at": "2027-01-02T11:42:38+00:00",
+  "checked_at": "2027-01-02T12:12:01+00:00",
   "countries": {
     "DNK": {
       "capital": {
@@ -202,7 +202,7 @@
     "npl": "FB.AST.NPER.ZS",
     "unemployment": "SL.UEM.TOTL.ZS"
   },
-  "last_success": "2027-01-02T11:42:38+00:00",
+  "last_success": "2027-01-02T12:12:01+00:00",
   "methodology": "Latest non-null observations per country and series. Annual vintages vary. No imputation, no predictive claims.",
   "source": "https://api.worldbank.org/v2/",
   "status": "ok",
